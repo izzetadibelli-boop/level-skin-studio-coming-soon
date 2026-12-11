@@ -30,16 +30,30 @@
       font-family: Outfit, "Helvetica Neue", Arial, sans-serif;
       font-weight: 300;
     }
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1.25rem 0.5rem;
+    }
     .wrap {
       display: grid;
-      min-height: 100vh;
+      flex: 1;
       max-width: 72rem;
       margin: 0 auto;
       align-items: center;
       gap: 2.5rem;
       padding: 1.5rem 1.25rem;
     }
-    .logo { width: 4rem; height: 4rem; display: block; }
+    /* The logo file is a square canvas with empty space above/below the mark.
+       The frame trims only that empty space (artwork spans ~8-92% width, ~31-69% height); the logo file itself is untouched. */
+    .logo-frame { position: relative; width: clamp(15rem, 62vw, 19rem); aspect-ratio: 540 / 268; overflow: hidden; }
+    .logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: calc(100% * 600 / 540); height: auto; aspect-ratio: 1 / 1; display: block; }
     .eyebrow {
       margin: 1.5rem 0 0;
       font-size: 11px;
@@ -83,17 +97,26 @@
       object-fit: contain;
     }
     @media (min-width: 1024px) {
-      .wrap { grid-template-columns: 1.05fr 0.95fr; gap: 4rem; padding: 2.5rem 2.5rem; }
-      .logo { width: 6rem; height: 6rem; }
-      .eyebrow { margin-top: 2.5rem; }
-      figure img { max-height: 82vh; }
+      .brand { padding: 2.25rem 2.5rem 0.25rem; }
+      .logo-frame { width: clamp(20rem, 24vw, 24rem); }
+      .wrap { grid-template-columns: 1.05fr 0.95fr; gap: 4rem; padding: 1.5rem 2.5rem 2.5rem; align-items: center; }
+      .eyebrow { margin-top: 0; }
+      figure img { max-height: 62vh; }
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .logo-frame { width: 20rem; }
+      .brand { padding-top: 2.5rem; }
+      .wrap { max-width: 44rem; }
     }
   </style>
 </head>
 <body>
+  <div class="page">
+  <header class="brand">
+    <div class="logo-frame"><img class="logo" src="./logo.svg" alt="LeVEL Skin Studio"></div>
+  </header>
   <main class="wrap">
     <div>
-      <img class="logo" src="./logo.svg" alt="LeVEL Skin Studio">
       <p class="eyebrow">Level Skin Studio</p>
       <h1>Opening Soon</h1>
       <div class="lede">
@@ -108,5 +131,6 @@
       <img src="./portrait.jpg" alt="Portrait au studio, veste ivoire" width="900" height="1600">
     </figure>
   </main>
+  </div>
 </body>
 </html>
