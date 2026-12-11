@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Level Skin Studio — Opening Soon</title>
+  <meta name="description" content="Level Skin Studio, Bruxelles. Opening Soon.">
+  <link rel="icon" href="./favicon.png">
+  <style>
+    @font-face {
+      font-family: "Cormorant Garamond";
+      src: url("./fonts/cormorant.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Outfit;
+      src: url("./fonts/outfit.woff2") format("woff2");
+      font-weight: 300;
+      font-style: normal;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      background: #f7f1e8;
+      color: #2a221c;
+      font-family: Outfit, "Helvetica Neue", Arial, sans-serif;
+      font-weight: 300;
+    }
+    .wrap {
+      display: grid;
+      min-height: 100vh;
+      max-width: 72rem;
+      margin: 0 auto;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 1.5rem 1.25rem;
+    }
+    .logo { width: 4rem; height: 4rem; display: block; }
+    .eyebrow {
+      margin: 1.5rem 0 0;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #8c7358;
+    }
+    h1 {
+      margin: 0.8rem 0 0;
+      max-width: 16ch;
+      font-family: "Cormorant Garamond", "Times New Roman", serif;
+      font-weight: 500;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      line-height: 0.92;
+    }
+    .lede {
+      max-width: 34rem;
+      margin: 1.4rem 0 0;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #4a3f36;
+    }
+    .meta { margin: 2.2rem 0 0; color: #5e5348; letter-spacing: 0.06em; }
+    .meta a { color: #2a221c; }
+    figure {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fbf7f2;
+      padding: 1.5rem 1rem;
+    }
+    figure img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: 42vh;
+      object-fit: contain;
+    }
+    @media (min-width: 1024px) {
+      .wrap { grid-template-columns: 1.05fr 0.95fr; gap: 4rem; padding: 2.5rem 2.5rem; }
+      .logo { width: 6rem; height: 6rem; }
+      .eyebrow { margin-top: 2.5rem; }
+      figure img { max-height: 82vh; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div>
+      <img class="logo" src="./logo.svg" alt="LeVEL Skin Studio">
+      <p class="eyebrow">Level Skin Studio</p>
+      <h1>Opening Soon</h1>
+      <p class="lede">Une adresse plus calme pour la peau. Le studio ouvrira prochainement ses portes.</p>
+      <p class="meta">Bruxelles<br><a href="mailto:info@levelskinstudio.be">info@levelskinstudio.be</a></p>
+    </div>
+    <figure>
+      <img src="./portrait.jpg" alt="Portrait au studio, veste ivoire" width="900" height="1600">
+    </figure>
+  </main>
+</body>
+</html>
