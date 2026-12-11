@@ -131,26 +131,30 @@
     .meta { margin: 1.3rem 0 0; color: #5A402E; letter-spacing: 0.06em; }
     .meta a { color: #4E3624; }
     figure {
-      margin: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(247, 240, 231, 0.72);
-      padding: 1.5rem 1rem;
+      --frame-pad: 11px;
+      margin: 0 auto;
+      justify-self: center;
+      width: min(100%, 17.5rem);
+      padding: var(--frame-pad);
+      background: rgba(255, 251, 245, 0.42);
+      border: 1px solid rgba(78, 54, 36, 0.24);
+      border-radius: 999px 999px 22px 22px;
+      box-shadow: 0 24px 60px rgba(78, 54, 36, 0.10);
     }
     figure img {
       display: block;
-      width: auto;
-      max-width: 100%;
+      width: 100%;
       height: auto;
-      max-height: 42vh;
-      object-fit: contain;
+      aspect-ratio: 9 / 15.2;
+      object-fit: cover;
+      object-position: center 15%;
+      border-radius: 999px 999px calc(22px - var(--frame-pad) - 1px) calc(22px - var(--frame-pad) - 1px);
     }
     @media (min-width: 1024px) {
       .logo-frame { width: clamp(20rem, 24vw, 24rem); }
       .wrap { grid-template-columns: 1.05fr 0.95fr; gap: 4rem; padding: 2.5rem 2.5rem; align-items: center; }
       .eyebrow { margin-top: 2rem; }
-      figure img { max-height: 62vh; }
+      figure { width: min(100%, calc(66vh * 9 / 15.2 + 24px)); }
     }
     @media (max-width: 1023px) {
       .bg-shadows { opacity: 0.7; }
