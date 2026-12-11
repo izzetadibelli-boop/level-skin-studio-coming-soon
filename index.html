@@ -98,6 +98,13 @@
       font-size: clamp(3rem, 8vw, 5.5rem);
       line-height: 0.92;
     }
+    .countdown { max-width: 34rem; margin: 1.6rem 0 0; color: #4E3624; }
+    .countdown-date { margin: 0 0 0.9rem; font-size: 0.66rem; letter-spacing: 0.3em; text-transform: uppercase; color: #5A402E; padding-left: 0.3em; text-align: center; }
+    .countdown-grid { display: flex; align-items: flex-start; justify-content: center; }
+    .countdown-grid .cd-unit { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+    .countdown-grid .cd-sep { width: 1px; height: 40px; margin-top: 0.35rem; background: rgba(78, 54, 36, 0.22); flex: none; }
+    .countdown-grid .cd-num { font-family: "Cormorant Garamond", "Times New Roman", serif; font-weight: 500; font-size: clamp(2.3rem, 6vw, 3.1rem); line-height: 1; font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+    .countdown-grid .cd-label { margin-top: 0.5rem; font-size: 0.6rem; letter-spacing: 0.24em; text-transform: uppercase; padding-left: 0.24em; color: #5A402E; }
     .lede {
       max-width: 34rem;
       margin: 1.4rem 0 0;
@@ -358,6 +365,17 @@
         <p>On a hâte de vous accueillir !</p>
         <p class="tagline">Take your skin to the next level.</p>
       </div>
+      <div class="countdown" role="timer" aria-label="Compte à rebours jusqu’à l’ouverture le 18 décembre 2026">
+        <div class="countdown-grid">
+          <div class="cd-unit"><span class="cd-num" data-cd="d">00</span><span class="cd-label">Jours</span></div>
+          <span class="cd-sep" aria-hidden="true"></span>
+          <div class="cd-unit"><span class="cd-num" data-cd="h">00</span><span class="cd-label">Heures</span></div>
+          <span class="cd-sep" aria-hidden="true"></span>
+          <div class="cd-unit"><span class="cd-num" data-cd="m">00</span><span class="cd-label">Minutes</span></div>
+          <span class="cd-sep" aria-hidden="true"></span>
+          <div class="cd-unit"><span class="cd-num" data-cd="s">00</span><span class="cd-label">Secondes</span></div>
+        </div>
+      </div>
       <div class="brands" aria-label="Marques partenaires">
         <div class="brand-col"><span class="meso">mesoestetic<sup>®</sup></span></div>
         <span class="sep" aria-hidden="true"></span>
@@ -370,5 +388,24 @@
       <img src="./portrait.jpg" alt="Portrait au studio, veste ivoire" width="900" height="1600">
     </figure>
   </main>
+  <script>
+    (function () {
+      var target = new Date('2026-12-18T00:00:00+01:00').getTime();
+      var el = {};
+      ['d', 'h', 'm', 's'].forEach(function (k) { el[k] = document.querySelector('[data-cd="' + k + '"]'); });
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function tick() {
+        var diff = Math.max(0, target - Date.now());
+        var t = Math.floor(diff / 1000);
+        el.d.textContent = pad(Math.floor(t / 86400));
+        el.h.textContent = pad(Math.floor(t / 3600) % 24);
+        el.m.textContent = pad(Math.floor(t / 60) % 60);
+        el.s.textContent = pad(t % 60);
+        if (diff === 0) clearInterval(timer);
+      }
+      var timer = setInterval(tick, 1000);
+      tick();
+    })();
+  </script>
 </body>
 </html>
