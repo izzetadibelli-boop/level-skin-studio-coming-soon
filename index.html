@@ -131,30 +131,25 @@
     .meta { margin: 1.3rem 0 0; color: #5A402E; letter-spacing: 0.06em; }
     .meta a { color: #4E3624; }
     figure {
-      --frame-pad: 11px;
       margin: 0 auto;
       justify-self: center;
-      width: min(100%, 17.5rem);
-      padding: var(--frame-pad);
-      background: rgba(255, 251, 245, 0.42);
-      border: 1px solid rgba(78, 54, 36, 0.24);
-      border-radius: 999px 999px 22px 22px;
-      box-shadow: 0 24px 60px rgba(78, 54, 36, 0.10);
+      width: min(100%, 18rem);
     }
     figure img {
       display: block;
       width: 100%;
       height: auto;
-      aspect-ratio: 9 / 15.2;
+      aspect-ratio: 9 / 14;
       object-fit: cover;
-      object-position: center 15%;
-      border-radius: 999px 999px calc(22px - var(--frame-pad) - 1px) calc(22px - var(--frame-pad) - 1px);
+      object-position: center 12%;
+      border-radius: 3px;
+      box-shadow: 0 32px 72px -18px rgba(58, 38, 24, 0.22), 0 12px 26px -10px rgba(58, 38, 24, 0.10);
     }
     @media (min-width: 1024px) {
       .logo-frame { width: clamp(20rem, 24vw, 24rem); }
       .wrap { grid-template-columns: 1.05fr 0.95fr; gap: 4rem; padding: 2.5rem 2.5rem; align-items: center; }
       .eyebrow { margin-top: 2rem; }
-      figure { width: min(100%, calc(66vh * 9 / 15.2 + 24px)); }
+      figure { width: min(100%, calc(76vh * 9 / 14)); }
     }
     @media (max-width: 1023px) {
       .bg-shadows { opacity: 0.7; }
