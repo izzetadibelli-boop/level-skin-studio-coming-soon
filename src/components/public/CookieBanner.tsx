@@ -79,7 +79,8 @@ export function CookieBanner({ locale }: { locale: Locale }) {
     // Hide immediately and persist client-side; no server call involved.
     setVisible(false);
     saveConsent(value);
-    document.querySelectorAll("#cookie-banner").forEach((node) => node.remove());
+    // Do not touch the DOM here: React removes its own banner node when visible=false.
+    // (Removing it manually makes React crash with a removeChild NotFoundError.)
   }
   return (
     <div id="cookie-banner" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-cream/95 p-4 backdrop-blur md:p-6">
