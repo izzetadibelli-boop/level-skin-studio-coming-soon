@@ -265,7 +265,7 @@ h1.font-serif {
   }
 }
 
-/* Full-site atmospheric background: the studio photo, soft, pale and blurred. */
+/* Full-site atmospheric background: the studio photo, softly blurred and clearly recognizable. */
 .site-bg {
   position: fixed;
   inset: 0;
@@ -281,9 +281,9 @@ h1.font-serif {
   max-width: none;
   object-fit: cover;
   object-position: center;
-  transform: scale(1.05);
-  filter: blur(9px) saturate(0.72) brightness(1.06);
-  opacity: 0.22;
+  transform: scale(1.03);
+  filter: blur(3px) saturate(0.88) brightness(1.03);
+  opacity: 0.46;
 }
 .site-bg::after {
   content: "";
@@ -291,9 +291,9 @@ h1.font-serif {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(251, 247, 242, 0.55) 0%,
-    rgba(251, 247, 242, 0.35) 50%,
-    rgba(251, 247, 242, 0.6) 100%
+    rgba(251, 247, 242, 0.36) 0%,
+    rgba(251, 247, 242, 0.24) 50%,
+    rgba(251, 247, 242, 0.42) 100%
   );
 }
 .site-shell {

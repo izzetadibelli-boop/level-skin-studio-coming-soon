@@ -150,7 +150,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
   const label = "eyebrow block text-ink-soft";
 
   return (
-    <section aria-labelledby="contact-form-title" className="border border-line bg-cream/55 p-5 backdrop-blur-sm sm:p-8">
+    <section aria-labelledby="contact-form-title" className="border border-line bg-cream/70 p-5 backdrop-blur-[2px] sm:p-8">
       <h2 id="contact-form-title" className="font-serif text-3xl sm:text-4xl">
         {t.title}
       </h2>

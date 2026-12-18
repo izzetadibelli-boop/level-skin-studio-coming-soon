@@ -136,7 +136,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="bg-cream/55">
+      <section className="bg-cream/40 backdrop-blur-[1px]">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-28">
           <SmartImage src={content.about.image} alt={content.about.imageAlt[locale]} sizes="(min-width: 768px) 46vw, 100vw" />
           <div>
@@ -198,7 +198,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </section>
       ) : null}
 
-      <section className="bg-deep">
+      <section className="bg-deep/70 backdrop-blur-[1px]">
         <div className="mx-auto flex max-w-6xl flex-col items-start gap-8 px-4 py-16 sm:px-6 md:flex-row md:items-end md:justify-between md:py-24">
           <div className="min-w-0">
             <h2 className="font-serif text-4xl leading-[0.95] sm:text-5xl md:text-6xl">{content.copy.home.ctaTitle[locale]}</h2>
