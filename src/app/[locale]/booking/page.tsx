@@ -1,3 +1,5 @@
+import { ReservationsPaused } from "@/components/public/ReservationsPaused";
+import { RESERVATIONS_ENABLED, reservationsPausedCopy } from "@/lib/features";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BookingWizard } from "@/components/booking/BookingWizard";
@@ -12,6 +14,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const content = await getContent();
+  if (!RESERVATIONS_ENABLED) return { title: `${reservationsPausedCopy.eyebrow[locale]} — Level Skin Studio` };
   return { title: content.copy.meta.booking[locale] };
 }
 
@@ -25,6 +28,8 @@ export default async function BookingPage({
   const { locale } = await params;
   const query = await searchParams;
   if (!isLocale(locale)) notFound();
+  // Reservations passive: show the polite notice instead (code below stays intact).
+  if (!RESERVATIONS_ENABLED) return <ReservationsPaused locale={locale} />;
   const [services, practitioners, session, content] = await Promise.all([
     prisma.service.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } }),
     prisma.practitioner.findMany({

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Logo } from "@/components/Logo";
 import { locales, type Locale } from "@/lib/i18n";
+import { RESERVATIONS_ENABLED } from "@/lib/features";
 
 export type HeaderViewer = { name: string; role: "ADMIN" | "CUSTOMER" } | null;
 
@@ -109,20 +110,28 @@ export function SiteHeader({
         </nav>
         <div className="flex items-center gap-1 sm:gap-2">
           <div className="hidden sm:block">{langs}</div>
+          {RESERVATIONS_ENABLED ? (
           <Link
             href={viewer ? accountHref : `/${locale}/account/login`}
             className={`btn-ghost btn hidden px-3 md:inline-flex ${active("/account/login") && !viewer ? "bg-ink text-paper" : ""}`}
           >
             {accountLabel}
           </Link>
+          ) : null}
           {viewer ? (
             <button type="button" className="hidden min-h-11 px-2 text-[11px] uppercase tracking-[0.14em] text-mute hover:text-ink xl:inline" onClick={() => void logout()}>
               {labels.logout}
             </button>
           ) : null}
+          {RESERVATIONS_ENABLED ? (
           <Link href={`/${locale}/booking`} className="btn hidden px-3 md:inline-flex">
             {labels.book}
           </Link>
+          ) : (
+          <Link href={`/${locale}/contact`} className="btn hidden px-3 md:inline-flex">
+            {labels.contact}
+          </Link>
+          )}
           <button
             type="button"
             className="inline-flex h-11 w-11 items-center justify-center border border-line xl:hidden"
@@ -149,9 +158,11 @@ export function SiteHeader({
           </div>
           <div className="mt-6 sm:hidden">{langs}</div>
           <nav className="mt-8 flex flex-col">
+            {RESERVATIONS_ENABLED ? (
             <Link href={viewer ? accountHref : `/${locale}/account/login`} onClick={() => setOpen(false)} className="inline-flex min-h-14 items-center font-serif text-4xl">
               {accountLabel}
             </Link>
+            ) : null}
             <Link href={`/${locale}`} onClick={() => setOpen(false)} className="inline-flex min-h-14 items-center font-serif text-4xl">
               {labels.home}
             </Link>
@@ -162,9 +173,11 @@ export function SiteHeader({
             ))}
           </nav>
           <div className="mt-8 flex flex-col gap-3">
+            {RESERVATIONS_ENABLED ? (
             <Link href={`/${locale}/booking`} onClick={() => setOpen(false)} className="btn w-full">
               {labels.book}
             </Link>
+            ) : null}
             {viewer ? (
               <button type="button" className="btn-ghost btn w-full" onClick={() => void logout()}>
                 {labels.logout}

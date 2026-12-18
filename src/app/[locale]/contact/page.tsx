@@ -4,6 +4,7 @@ import { getContent } from "@/lib/content";
 import { dayName, formatTime } from "@/lib/format";
 import { isLocale } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
+import { HIDE_DEMO_CONTENT } from "@/lib/features";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -17,8 +18,8 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   if (!isLocale(locale)) notFound();
   const [content, hours, closed] = await Promise.all([
     getContent(),
-    prisma.openingHour.findMany(),
-    prisma.closedDay.findMany({ orderBy: { date: "asc" }, take: 8 }),
+    HIDE_DEMO_CONTENT ? Promise.resolve([]) : prisma.openingHour.findMany(),
+    HIDE_DEMO_CONTENT ? Promise.resolve([]) : prisma.closedDay.findMany({ orderBy: { date: "asc" }, take: 8 }),
   ]);
   const contact = content.contact;
   const ordered = [...hours].sort((a, b) => ((a.weekday + 6) % 7) - ((b.weekday + 6) % 7));
@@ -35,14 +36,16 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           <br />
           {contact.country}
         </p>
-        <p className="mt-2 text-sm text-mute">{contact.addressNote[locale]}</p>
+        {contact.addressNote[locale] ? <p className="mt-2 text-sm text-mute">{contact.addressNote[locale]}</p> : null}
         <div className="mt-8 space-y-2 text-sm">
+          {contact.phoneDisplay ? (
           <p>
             <span className="eyebrow mr-3">{content.copy.contactPage.phone[locale]}</span>
             <a className="underline" href={`tel:${contact.phoneTel}`}>
               {contact.phoneDisplay}
             </a>
           </p>
+          ) : null}
           <p>
             <span className="eyebrow mr-3">{content.copy.contactPage.email[locale]}</span>
             <a className="underline" href={`mailto:${contact.email}`}>
@@ -50,15 +53,23 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             </a>
           </p>
         </div>
+        {contact.whatsapp || contact.instagram ? (
         <div className="mt-8 flex flex-wrap gap-3">
+          {contact.whatsapp ? (
           <a className="btn" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">
             {content.copy.contactPage.whatsapp[locale]}
           </a>
+          ) : null}
+          {contact.instagram ? (
           <a className="btn-ghost btn" href={contact.instagram} target="_blank" rel="noreferrer">
             {contact.instagramHandle}
           </a>
+          ) : null}
         </div>
+        ) : null}
         <p className="mt-8 max-w-md text-sm leading-relaxed text-mute">{contact.accessNote[locale]}</p>
+        {ordered.length > 0 ? (
+        <>
         <h2 className="mt-12 font-serif text-3xl">{content.copy.contactPage.hours[locale]}</h2>
         <ul className="mt-4 divide-y divide-line border-y border-line">
           {ordered.map((row) => (
@@ -68,6 +79,8 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
             </li>
           ))}
         </ul>
+        </>
+        ) : null}
         {closed.length > 0 ? (
           <ul className="mt-4 space-y-1 text-sm text-mute">
             {closed.map((day) => (

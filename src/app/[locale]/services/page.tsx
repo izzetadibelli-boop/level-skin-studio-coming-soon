@@ -6,6 +6,7 @@ import { getContent } from "@/lib/content";
 import { isLocale, l3 } from "@/lib/i18n";
 import { padIndex } from "@/lib/menu";
 import { prisma } from "@/lib/prisma";
+import { RESERVATIONS_ENABLED, reservationsPausedCopy } from "@/lib/features";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -77,9 +78,15 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
                     </p>
                     <p className="mt-4 text-[11px] uppercase tracking-[0.18em]">{content.copy.servicesPage.consult[locale]}</p>
                   </div>
+                  {RESERVATIONS_ENABLED ? (
                   <Link href={`/${locale}/booking?service=${service.id}`} className="btn w-full sm:w-auto">
                     {content.copy.servicesPage.book[locale]}
                   </Link>
+                  ) : (
+                  <Link href={`/${locale}/contact`} className="btn-ghost btn w-full sm:w-auto">
+                    {reservationsPausedCopy.contact[locale]}
+                  </Link>
+                  )}
                 </article>
               ))}
             </div>

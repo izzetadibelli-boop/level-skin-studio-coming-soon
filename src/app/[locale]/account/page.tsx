@@ -1,3 +1,5 @@
+import { ReservationsPaused } from "@/components/public/ReservationsPaused";
+import { RESERVATIONS_ENABLED } from "@/lib/features";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -18,6 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function AccountPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  // Reservations passive: show the polite notice instead (code below stays intact).
+  if (!RESERVATIONS_ENABLED) return <ReservationsPaused locale={locale} />;
   const [session, content] = await Promise.all([getSession(), getContent()]);
   if (!session) redirect(`/${locale}/account/login`);
   const user = await prisma.user.findUnique({ where: { id: session.uid } });

@@ -1,3 +1,5 @@
+import { ReservationsPaused } from "@/components/public/ReservationsPaused";
+import { RESERVATIONS_ENABLED } from "@/lib/features";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { AuthForm } from "@/components/auth/AuthForm";
@@ -23,6 +25,8 @@ export default async function LoginPage({
   const { locale } = await params;
   const query = await searchParams;
   if (!isLocale(locale)) notFound();
+  // Reservations passive: show the polite notice instead (code below stays intact).
+  if (!RESERVATIONS_ENABLED) return <ReservationsPaused locale={locale} />;
   const content = await getContent();
   const session = await getSession();
   if (session?.role === "ADMIN") redirect("/admin");

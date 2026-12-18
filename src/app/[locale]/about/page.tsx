@@ -4,6 +4,7 @@ import { SmartImage } from "@/components/StudioImage";
 import { getContent } from "@/lib/content";
 import { isLocale, l3 } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
+import { HIDE_DEMO_CONTENT } from "@/lib/features";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -17,7 +18,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   if (!isLocale(locale)) notFound();
   const [content, people] = await Promise.all([
     getContent(),
-    prisma.practitioner.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } }),
+    HIDE_DEMO_CONTENT ? Promise.resolve([]) : prisma.practitioner.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } }),
   ]);
   return (
     <div className="pb-24">
@@ -33,6 +34,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </div>
         <SmartImage src={content.about.image} alt={content.about.imageAlt[locale]} sizes="(min-width: 768px) 46vw, 100vw" />
       </div>
+      {people.length > 0 ? (
       <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
         <p className="eyebrow">{content.copy.aboutPage.team[locale]}</p>
         <h2 className="mt-3 font-serif text-4xl md:text-5xl">{content.copy.aboutPage.team[locale]}</h2>
@@ -54,6 +56,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           ))}
         </div>
       </section>
+      ) : null}
     </div>
   );
 }

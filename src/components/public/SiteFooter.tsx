@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/Logo";
 import { hourLines, type HourRow } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
+import { RESERVATIONS_ENABLED, SHOW_ADMIN_LINK } from "@/lib/features";
 
 export function SiteFooter({
   locale,
@@ -32,7 +33,7 @@ export function SiteFooter({
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 xl:grid-cols-4">
         <div>
           <Logo className="h-28 w-28" />
-          <p className="mt-2 max-w-xs text-sm leading-relaxed text-mute">{labels.note}</p>
+          {labels.note ? <p className="mt-2 max-w-xs text-sm leading-relaxed text-mute">{labels.note}</p> : null}
         </div>
         <div>
           <p className="eyebrow">{labels.visit}</p>
@@ -41,16 +42,21 @@ export function SiteFooter({
             <br />
             {postalCity}
           </p>
+          {phoneDisplay ? (
           <a className="mt-3 block text-sm hover:underline" href={`tel:${phoneTel}`}>
             {phoneDisplay}
           </a>
+          ) : null}
           <a className="mt-1 block text-sm hover:underline" href={`mailto:${email}`}>
             {email}
           </a>
+          {instagram ? (
           <a className="mt-1 block text-sm hover:underline" href={instagram} target="_blank" rel="noreferrer">
             {instagramHandle}
           </a>
+          ) : null}
         </div>
+        {lines.length > 0 ? (
         <div>
           <p className="eyebrow">{labels.hours}</p>
           <ul className="mt-4 space-y-2 text-sm">
@@ -59,6 +65,7 @@ export function SiteFooter({
             ))}
           </ul>
         </div>
+        ) : null}
         <div>
           <p className="eyebrow">{labels.legal}</p>
           <ul className="mt-4 space-y-2 text-sm">
@@ -72,16 +79,20 @@ export function SiteFooter({
                 {labels.cookies}
               </Link>
             </li>
+            {RESERVATIONS_ENABLED ? (
             <li>
               <Link href={`/${locale}/account`} className="hover:underline">
                 {labels.account}
               </Link>
             </li>
+            ) : null}
+            {SHOW_ADMIN_LINK ? (
             <li>
               <Link href="/admin" className="hover:underline">
                 {labels.admin}
               </Link>
             </li>
+            ) : null}
           </ul>
         </div>
       </div>

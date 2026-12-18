@@ -9,6 +9,7 @@ import { getSession } from "@/lib/auth";
 import { getContent } from "@/lib/content";
 import { isLocale } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
+import { HIDE_DEMO_CONTENT } from "@/lib/features";
 
 export const dynamic = "force-dynamic";
 
@@ -30,7 +31,7 @@ export default async function LocaleLayout({
       </>
     );
   }
-  const [hours, session] = await Promise.all([prisma.openingHour.findMany(), getSession()]);
+  const [hours, session] = await Promise.all([HIDE_DEMO_CONTENT ? Promise.resolve([]) : prisma.openingHour.findMany(), getSession()]);
   const user = session ? await prisma.user.findUnique({ where: { id: session.uid }, select: { name: true, role: true } }) : null;
   const viewer = user && (user.role === "ADMIN" || user.role === "CUSTOMER") ? { name: user.name, role: user.role as "ADMIN" | "CUSTOMER" } : null;
   return (
@@ -72,7 +73,7 @@ export default async function LocaleLayout({
           hours: content.copy.footer.hours[locale],
           legal: content.copy.footer.legal[locale],
           rights: content.copy.footer.rights[locale],
-          note: content.copy.footer.note[locale],
+          note: HIDE_DEMO_CONTENT ? "" : content.copy.footer.note[locale],
           closed: content.copy.contactPage.closed[locale],
           account: content.copy.nav.myAccount[locale],
           privacy: content.copy.footer.privacy[locale],

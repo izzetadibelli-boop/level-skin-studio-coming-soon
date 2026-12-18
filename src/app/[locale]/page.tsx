@@ -6,6 +6,7 @@ import { getContent } from "@/lib/content";
 import { isLocale, l3 } from "@/lib/i18n";
 import { padIndex } from "@/lib/menu";
 import { prisma } from "@/lib/prisma";
+import { HIDE_DEMO_CONTENT, RESERVATIONS_ENABLED, reservationsPausedCopy } from "@/lib/features";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -51,12 +52,25 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {content.hero.subtitle[locale]}
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
+            {RESERVATIONS_ENABLED ? (
+            <>
             <Link href={`/${locale}/booking`} className="btn">
               {content.copy.home.book[locale]}
             </Link>
             <Link href={`/${locale}/services`} className="btn btn-ghost">
               {content.copy.home.discover[locale]}
             </Link>
+            </>
+            ) : (
+            <>
+            <Link href={`/${locale}/services`} className="btn">
+              {reservationsPausedCopy.services[locale]}
+            </Link>
+            <Link href={`/${locale}/contact`} className="btn btn-ghost">
+              {reservationsPausedCopy.contact[locale]}
+            </Link>
+            </>
+            )}
           </div>
         </div>
         <SmartImage
@@ -96,11 +110,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <ol className="mt-6 divide-y divide-line border-y border-line">
                     {list.map((service, index) => (
                       <li key={service.id}>
-                        <Link href={`/${locale}/booking?service=${service.id}`} className="grid min-h-11 grid-cols-[3.25rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1 py-4">
+                        <ServiceRowLink enabled={RESERVATIONS_ENABLED} href={`/${locale}/booking?service=${service.id}`} className="grid min-h-11 grid-cols-[3.25rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1 py-4">
                           <span className="text-[11px] tracking-[0.14em] text-mute">{padIndex(index)} —</span>
                           <span className="font-serif text-xl leading-tight sm:text-2xl">{l3(locale, service.nameFr, service.nameNl, service.nameEn)}</span>
                           <span className="col-start-2 text-[11px] uppercase tracking-[0.14em] text-mute">{content.copy.servicesPage.consult[locale]}</span>
-                        </Link>
+                        </ServiceRowLink>
                       </li>
                     ))}
                   </ol>
@@ -141,6 +155,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
+      {!HIDE_DEMO_CONTENT && content.testimonials.length > 0 ? (
       <section className="mx-auto max-w-6xl px-6 py-24 md:py-32">
         <p className="eyebrow">{content.copy.home.stories[locale]}</p>
         <div className="mt-10 grid gap-12 md:grid-cols-3">
@@ -155,6 +170,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           ))}
         </div>
       </section>
+      ) : null}
 
       {gallery.length > 0 ? (
         <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
@@ -178,11 +194,27 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <h2 className="font-serif text-4xl leading-[0.95] sm:text-5xl md:text-6xl">{content.copy.home.ctaTitle[locale]}</h2>
             <p className="mt-4 max-w-md text-mute">{content.copy.home.ctaText[locale]}</p>
           </div>
+          {RESERVATIONS_ENABLED ? (
           <Link href={`/${locale}/booking`} className="btn">
             {content.copy.home.book[locale]}
           </Link>
+          ) : (
+          <Link href={`/${locale}/contact`} className="btn">
+            {reservationsPausedCopy.contact[locale]}
+          </Link>
+          )}
         </div>
       </section>
     </>
+  );
+}
+
+/** Service row: links to booking when reservations are active, plain row while they are passive. */
+function ServiceRowLink({ enabled, href, className, children }: { enabled: boolean; href: string; className: string; children: React.ReactNode }) {
+  if (!enabled) return <div className={className}>{children}</div>;
+  return (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
   );
 }

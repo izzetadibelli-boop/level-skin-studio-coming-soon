@@ -1,3 +1,5 @@
+import { ReservationsPaused } from "@/components/public/ReservationsPaused";
+import { RESERVATIONS_ENABLED } from "@/lib/features";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AuthForm } from "@/components/auth/AuthForm";
@@ -15,6 +17,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function SignupPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
+  // Reservations passive: show the polite notice instead (code below stays intact).
+  if (!RESERVATIONS_ENABLED) return <ReservationsPaused locale={locale} />;
   const content = await getContent();
   return (
     <div className="mx-auto max-w-md px-4 pb-24 pt-10 text-center sm:px-6">

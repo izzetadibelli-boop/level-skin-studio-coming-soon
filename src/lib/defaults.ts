@@ -117,9 +117,9 @@ export type SiteBundle = {
 };
 
 const privacyFr = `## Responsable du traitement
-Level Skin Studio — entreprise exemple, numéro BCE à compléter.
-Avenue Louise 000, 1050 Bruxelles, Belgique.
-Contact : bonjour@levelskinstudio.be
+Level Skin Studio.
+En plein cœur de Bruxelles, juste en face de la Place de la Monnaie, 1000 Bruxelles, Belgique.
+Contact : info@levelskinstudio.be
 
 ## Données collectées
 Identité, e-mail, téléphone, détails du rendez-vous, notes que vous nous laissez, et données techniques strictement nécessaires au fonctionnement du site : session de connexion, langue choisie et mémorisation de votre choix de cookies.
@@ -139,12 +139,12 @@ L'équipe du studio. Le prestataire d'e-mail (Resend) n'intervient que pour ache
 ## Vos droits
 Accès, rectification, effacement, limitation, opposition et portabilité. Vous pouvez introduire une réclamation auprès de l'Autorité de protection des données, rue de la Presse 35, 1000 Bruxelles — autoriteprotectiondonnees.be.
 
-Pour exercer vos droits : bonjour@levelskinstudio.be.`;
+Pour exercer vos droits : info@levelskinstudio.be.`;
 
 const privacyNl = `## Verwerkingsverantwoordelijke
-Level Skin Studio — voorbeeldonderneming, KBO-nummer aan te vullen.
-Louizalaan 000, 1050 Brussel, België.
-Contact: bonjour@levelskinstudio.be
+Level Skin Studio.
+In het hart van Brussel, recht tegenover het Muntplein, 1000 Brussel, België.
+Contact: info@levelskinstudio.be
 
 ## Welke gegevens
 Identiteit, e-mail, telefoon, details van de afspraak, notities die u nalaat, en technische gegevens die strikt nodig zijn voor de site: sessie, gekozen taal en het onthouden van uw cookiemelding.
@@ -164,12 +164,12 @@ Het team van het atelier. De e-mailprovider (Resend) wordt alleen gebruikt om tr
 ## Uw rechten
 Inzage, verbetering, wissing, beperking, bezwaar en overdraagbaarheid. U kunt een klacht indienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel — gegevensbeschermingsautoriteit.be.
 
-Voor uw rechten: bonjour@levelskinstudio.be.`;
+Voor uw rechten: info@levelskinstudio.be.`;
 
 const privacyEn = `## Controller
-Level Skin Studio — example business, company number to be completed.
-Avenue Louise 000, 1050 Brussels, Belgium.
-Contact: bonjour@levelskinstudio.be
+Level Skin Studio.
+In the heart of Brussels, right across from Place de la Monnaie, 1000 Brussels, Belgium.
+Contact: info@levelskinstudio.be
 
 ## Data we collect
 Identity, email, phone, appointment details, notes you leave us, and the technical data strictly required to run the site: sign-in session, chosen language, and remembering your cookie choice.
@@ -189,7 +189,7 @@ The studio team. The email provider (Resend) is used only to deliver transaction
 ## Your rights
 Access, rectification, erasure, restriction, objection and portability. You may lodge a complaint with the Belgian Data Protection Authority, rue de la Presse 35, 1000 Brussels — dataprotectionauthority.be.
 
-To exercise your rights: bonjour@levelskinstudio.be.`;
+To exercise your rights: info@levelskinstudio.be.`;
 
 const cookiesFr = `## Ce que nous déposons
 Un cookie de session, si vous vous connectez, pour vous reconnaître. Un cookie de langue, pour rouvrir le site dans la langue choisie. Une mémoire locale de votre choix sur cette bannière.
@@ -229,7 +229,7 @@ Either choice dismisses the banner. Refusing does not remove essential cookies, 
 
 export const defaults: SiteBundle = {
   notice: {
-    enabled: true,
+    enabled: false,
     text: {
       fr: "Contenu de démonstration — textes, tarifs, horaires et coordonnées sont des exemples, modifiables dans l'administration.",
       nl: "Demonstratie-inhoud — teksten, prijzen, uren en contactgegevens zijn voorbeelden en kunnen in het beheerpaneel worden aangepast.",
@@ -267,9 +267,9 @@ export const defaults: SiteBundle = {
       en: "Less noise. More skin.",
     },
     body: {
-      fr: "Level Skin Studio est un atelier de soins visage à Bruxelles. Le temps s'y pose : lumière basse, gestes lents, formules choisies pour votre peau et rien qui ne serve.\n\nOn y vient pour un éclat, un confort, un regard, ou simplement une heure sans écran. Chaque rendez-vous commence par regarder la peau du jour, pas un protocole figé.\n\nLes textes, tarifs et images de ce site sont des exemples à personnaliser.",
-      nl: "Level Skin Studio is een atelier voor gezichtszorg in Brussel. De tijd vertraagt er: laag licht, trage gebaren, formules gekozen voor uw huid en niets wat niet dient.\n\nU komt voor een gloed, comfort, een blik, of gewoon een uur zonder scherm. Elke afspraak begint bij de huid van die dag, niet bij een vast protocol.\n\nDe teksten, prijzen en beelden op deze site zijn voorbeelden om te personaliseren.",
-      en: "Level Skin Studio is a facial atelier in Brussels. Time slows here: low light, unhurried hands, formulas chosen for your skin and nothing that does not earn its place.\n\nCome for glow, comfort, the eye area, or simply an hour away from a screen. Each appointment begins with the skin of that day, not a fixed protocol.\n\nThe words, prices and images on this site are examples to be replaced.",
+      fr: "Level Skin Studio est un atelier de soins visage à Bruxelles. Le temps s'y pose : lumière basse, gestes lents, formules choisies pour votre peau et rien qui ne serve.\n\nOn y vient pour un éclat, un confort, un regard, ou simplement une heure sans écran. Chaque rendez-vous commence par regarder la peau du jour, pas un protocole figé.\n\nEn plein cœur de Bruxelles, juste en face de la Place de la Monnaie.",
+      nl: "Level Skin Studio is een atelier voor gezichtszorg in Brussel. De tijd vertraagt er: laag licht, trage gebaren, formules gekozen voor uw huid en niets wat niet dient.\n\nU komt voor een gloed, comfort, een blik, of gewoon een uur zonder scherm. Elke afspraak begint bij de huid van die dag, niet bij een vast protocol.\n\nIn het hart van Brussel, recht tegenover het Muntplein.",
+      en: "Level Skin Studio is a facial atelier in Brussels. Time slows here: low light, unhurried hands, formulas chosen for your skin and nothing that does not earn its place.\n\nCome for glow, comfort, the eye area, or simply an hour away from a screen. Each appointment begins with the skin of that day, not a fixed protocol.\n\nIn the heart of Brussels, right across from Place de la Monnaie.",
     },
     image: "/media/studio/portrait.jpg",
     imageAlt: {
@@ -279,26 +279,23 @@ export const defaults: SiteBundle = {
     },
   },
   contact: {
-    address: "Avenue Louise 000",
-    postalCity: "1050 Bruxelles",
+    address: "En plein cœur de Bruxelles",
+    postalCity: "Juste en face de la Place de la Monnaie",
     country: "Belgique",
-    addressNote: {
-      fr: "Adresse d'exemple, à remplacer.",
-      nl: "Voorbeeldadres, te vervangen.",
-      en: "Example address, to be replaced.",
-    },
-    phoneDisplay: "+32 2 000 00 00",
-    phoneTel: "+3220000000",
-    email: "bonjour@levelskinstudio.be",
-    whatsapp: "3220000000",
-    instagram: "https://instagram.com/levelskinstudio",
-    instagramHandle: "@levelskinstudio",
+    addressNote: { fr: "", nl: "", en: "" },
+    // No phone, WhatsApp or Instagram details have been supplied yet: left empty so the site does not show placeholder contacts.
+    phoneDisplay: "",
+    phoneTel: "",
+    email: "info@levelskinstudio.be",
+    whatsapp: "",
+    instagram: "",
+    instagramHandle: "",
     mapEmbed:
-      "https://www.openstreetmap.org/export/embed.html?bbox=4.3498%2C50.8248%2C4.3725%2C50.8372&layer=mapnik&marker=50.8310%2C4.3612",
+      "https://www.openstreetmap.org/export/embed.html?bbox=4.3460%2C50.8465%2C4.3600%2C50.8540&layer=mapnik&marker=50.8503%2C4.3530",
     accessNote: {
-      fr: "Accès d'exemple : tram vers Louise, puis quelques minutes à pied. Le repère sur la carte est provisoire.",
-      nl: "Voorbeeld van bereikbaarheid: tram naar Louiza, daarna enkele minuten te voet. De pin op de kaart is voorlopig.",
-      en: "Example directions: tram towards Louise, then a short walk. The map pin is provisional.",
+      fr: "En plein cœur de Bruxelles, juste en face de la Place de la Monnaie.",
+      nl: "In het hart van Brussel, recht tegenover het Muntplein.",
+      en: "In the heart of Brussels, right across from Place de la Monnaie.",
     },
   },
   testimonials: [
@@ -441,7 +438,7 @@ export const defaults: SiteBundle = {
     studioName: "Level Skin Studio",
   },
   comingSoon: {
-    enabled: true,
+    enabled: false,
     eyebrow: { fr: "Level Skin Studio", nl: "Level Skin Studio", en: "Level Skin Studio" },
     title: { fr: "Coming Soon", nl: "Coming Soon", en: "Coming Soon" },
     text: {
