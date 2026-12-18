@@ -175,7 +175,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
               <label htmlFor="cf-phone" className={label}>{t.phone} *</label>
               <input id="cf-phone" name="phone" type="tel" required autoComplete="tel" maxLength={40} className={field} />
             </div>
-            <div>
+            <div className="sm:col-span-2">
               <label htmlFor="cf-address" className={label}>{t.address}</label>
               <input id="cf-address" name="address" type="text" autoComplete="street-address" placeholder={t.addressPh} maxLength={200} className={field} />
             </div>
