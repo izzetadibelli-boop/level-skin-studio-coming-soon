@@ -1,29 +1,34 @@
+databases:
+  - name: level-skin-studio-db
+    databaseName: level_skin_studio_db
+    user: level_skin_studio_db_user
+    plan: basic-256mb
+    region: frankfurt
+    postgresMajorVersion: "17"
+
 services:
   - type: web
-    name: level-skin-studio
+    name: level-skin-studio-app
     runtime: node
+    region: frankfurt
     plan: starter
-    buildCommand: npm ci && npx prisma generate && npx prisma migrate deploy && npm run build
-    startCommand: npm start
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build
+    startCommand: npx prisma db push && npx tsx prisma/seed.ts && npm run start
     healthCheckPath: /api/health
-    disk:
-      name: data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: DATABASE_URL
-        value: file:/var/data/prod.db
+        fromDatabase:
+          name: level-skin-studio-db
+          property: connectionString
       - key: NODE_ENV
         value: production
+      - key: SESSION_SECRET
+        generateValue: true
       - key: AUTH_SECRET
         generateValue: true
       - key: CRON_SECRET
         generateValue: true
-      - key: RESEND_API_KEY
-        sync: false
-      - key: EMAIL_FROM
-        value: Level Skin Studio <onboarding@resend.dev>
-      - key: ADMIN_EMAIL
-        value: admin@levelskinstudio.be
-      - key: NEXT_PUBLIC_SITE_URL
+      - key: OWNER_ADMIN_EMAIL
+        value: info@levelskinstudio.be
+      - key: OWNER_ADMIN_PASSWORD
         sync: false

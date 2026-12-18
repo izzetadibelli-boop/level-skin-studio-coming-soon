@@ -32,7 +32,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             ))}
           </div>
         </div>
-        <SmartImage src={content.about.image} alt={content.about.imageAlt[locale]} sizes="(min-width: 768px) 46vw, 100vw" />
+        <SmartImage src={content.about.image} alt={content.about.imageAlt[locale]} sizes="(min-width: 768px) 46vw, 100vw" className="aspect-[3/2] object-cover object-[center_20%]" />
       </div>
       {people.length > 0 ? (
       <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">

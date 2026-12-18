@@ -139,7 +139,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <section className="bg-cream/40 backdrop-blur-[1px]">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-28">
-          <SmartImage src={content.about.image} alt={content.about.imageAlt[locale]} sizes="(min-width: 768px) 46vw, 100vw" />
+          <SmartImage src={content.about.image} alt={content.about.imageAlt[locale]} sizes="(min-width: 768px) 46vw, 100vw" className="aspect-[3/2] object-cover object-[center_20%]" />
           <div>
             <p className="eyebrow">{content.about.eyebrow[locale]}</p>
             <h2 className="mt-3 font-serif text-4xl leading-[1] md:text-5xl xl:text-6xl">{content.about.title[locale]}</h2>

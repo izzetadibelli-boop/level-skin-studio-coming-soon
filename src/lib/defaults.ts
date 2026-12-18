@@ -274,7 +274,7 @@ export const defaults: SiteBundle = {
       nl: "Level Skin Studio is een atelier voor gezichtszorg in Brussel. De tijd vertraagt er: laag licht, trage gebaren, formules gekozen voor uw huid en niets wat niet dient.\n\nU komt voor een gloed, comfort, een blik, of gewoon een uur zonder scherm. Elke afspraak begint bij de huid van die dag, niet bij een vast protocol.\n\nIn het hart van Brussel, recht tegenover het Muntplein.",
       en: "Level Skin Studio is a facial atelier in Brussels. Time slows here: low light, unhurried hands, formulas chosen for your skin and nothing that does not earn its place.\n\nCome for glow, comfort, the eye area, or simply an hour away from a screen. Each appointment begins with the skin of that day, not a fixed protocol.\n\nIn the heart of Brussels, right across from Place de la Monnaie.",
     },
-    image: "/media/studio/portrait.jpg",
+    image: "/media/le-studio.jpg",
     imageAlt: {
       fr: "Portrait au studio, veste ivoire",
       nl: "Portret in het atelier, ivoorkleurige blazer",
