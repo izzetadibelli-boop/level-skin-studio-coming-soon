@@ -29,7 +29,7 @@ export function SiteFooter({
 }) {
   const lines = hourLines(hours, locale, labels.closed);
   return (
-    <footer className="border-t border-line bg-cream">
+    <footer className="border-t border-line bg-cream/60">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 xl:grid-cols-4">
         <div>
           <Logo className="h-28 w-28" />

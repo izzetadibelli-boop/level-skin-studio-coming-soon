@@ -61,7 +61,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <p className="rise rise-delay-2 mt-6 max-w-md text-base font-light leading-relaxed text-mute">
             {content.hero.subtitle[locale]}
           </p>
-          <div className="mt-10 flex flex-wrap gap-3">
+          <div className="hero-cta mt-10 flex flex-wrap gap-3">
             {RESERVATIONS_ENABLED ? (
             <>
             <Link href={`/${locale}/booking`} className="btn">
@@ -136,7 +136,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="bg-cream">
+      <section className="bg-cream/55">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 md:py-28">
           <SmartImage src={content.about.image} alt={content.about.imageAlt[locale]} sizes="(min-width: 768px) 46vw, 100vw" />
           <div>

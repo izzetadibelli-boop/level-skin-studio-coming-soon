@@ -12,8 +12,8 @@
 }
 
 @theme inline {
-  --font-serif: var(--font-cormorant), "Times New Roman", serif;
-  --font-sans: var(--font-outfit), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-display), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
 }
 
 html {
@@ -23,8 +23,8 @@ html {
 body {
   background: var(--color-paper);
   color: var(--color-ink);
-  font-family: var(--font-outfit), "Helvetica Neue", Arial, sans-serif;
-  font-weight: 300;
+  font-family: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
   text-rendering: optimizeLegibility;
   padding-bottom: var(--banner, 0px);
 }
@@ -214,7 +214,7 @@ a {
 
 .prose-legal h2 {
   margin-top: 2.4rem;
-  font-family: var(--font-cormorant), "Times New Roman", serif;
+  font-family: var(--font-display), "Helvetica Neue", Arial, sans-serif;
   font-size: 2rem;
   font-weight: 500;
   line-height: 1.1;
@@ -225,4 +225,79 @@ a {
   font-size: 1.02rem;
   line-height: 1.7;
   color: #4a3f36;
+}
+
+/* Modern geometric display typography (Outfit headings + Inter body). */
+.font-serif,
+.prose-legal h2 {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  font-style: normal;
+}
+
+h1.font-serif {
+  font-weight: 200;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.italic {
+  font-style: normal;
+}
+
+.eyebrow {
+  letter-spacing: 0.24em;
+}
+
+/* Hero CTAs: keep both buttons side by side on narrow phones (Inter is wider than Outfit). */
+@media (max-width: 639px) {
+  .hero-cta {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+  .hero-cta .btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    letter-spacing: 0.1em;
+    font-size: 10.5px;
+  }
+}
+
+/* Full-site atmospheric background: the studio photo, soft, pale and blurred. */
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--color-cream);
+}
+.site-bg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.05);
+  filter: blur(9px) saturate(0.72) brightness(1.06);
+  opacity: 0.22;
+}
+.site-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(251, 247, 242, 0.55) 0%,
+    rgba(251, 247, 242, 0.35) 50%,
+    rgba(251, 247, 242, 0.6) 100%
+  );
+}
+.site-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
 }

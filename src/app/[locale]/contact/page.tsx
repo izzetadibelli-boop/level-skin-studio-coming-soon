@@ -5,6 +5,7 @@ import { dayName, formatTime } from "@/lib/format";
 import { isLocale } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
 import { HIDE_DEMO_CONTENT } from "@/lib/features";
+import { ContactForm } from "@/components/public/ContactForm";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -24,7 +25,8 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   const contact = content.contact;
   const ordered = [...hours].sort((a, b) => ((a.weekday + 6) % 7) - ((b.weekday + 6) % 7));
   return (
-    <div className="mx-auto grid max-w-6xl gap-12 px-4 pb-24 pt-12 sm:px-6 md:grid-cols-2 md:pt-20">
+    <div className="mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6 md:pt-20">
+      <div className="grid gap-12 md:grid-cols-2">
       <div className="min-w-0">
         <p className="eyebrow">Contact</p>
         <h1 className="mt-3 font-serif text-4xl sm:text-5xl xl:text-7xl">{content.copy.nav.contact[locale]}</h1>
@@ -91,7 +93,11 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           </ul>
         ) : null}
       </div>
-      <div>
+      <div className="min-w-0">
+        <ContactForm locale={locale} />
+      </div>
+      </div>
+      <div className="mt-12">
         <iframe title={content.copy.contactPage.map[locale]} src={contact.mapEmbed} className="h-[320px] w-full max-w-full border border-line sm:h-[520px]" loading="lazy" />
       </div>
     </div>

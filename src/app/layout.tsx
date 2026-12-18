@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Outfit } from "next/font/google";
+import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 
-const serif = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
+// Modern geometric display font for headings (replaces Cormorant Garamond).
+const display = Outfit({
+  subsets: ["latin", "latin-ext"],
+  weight: ["200", "300", "400", "500"],
+  variable: "--font-display",
   display: "swap",
 });
 
-const sans = Outfit({
-  subsets: ["latin"],
+// Crisp body / UI font.
+const sans = Inter({
+  subsets: ["latin", "latin-ext"],
   weight: ["300", "400", "500", "600"],
-  variable: "--font-outfit",
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -31,8 +32,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${serif.variable} ${sans.variable}`}>
-      <body className="min-h-screen bg-paper font-sans text-ink antialiased">{children}</body>
+    <html lang="fr" className={`${display.variable} ${sans.variable}`}>
+      <body className="min-h-screen bg-paper font-sans text-ink antialiased">
+        {/* Soft, pale, blurred studio photo as full-site atmosphere (fixed, behind all content). */}
+        <div className="site-bg" aria-hidden="true">
+          <img src="/media/studio-bg.jpg" alt="" decoding="async" />
+        </div>
+        <div className="site-shell">{children}</div>
+      </body>
     </html>
   );
 }
