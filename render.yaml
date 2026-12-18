@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: level-skin-studio
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npx prisma generate && npx prisma migrate deploy && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_URL
+        value: file:/var/data/prod.db
+      - key: NODE_ENV
+        value: production
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: CRON_SECRET
+        generateValue: true
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        value: Level Skin Studio <onboarding@resend.dev>
+      - key: ADMIN_EMAIL
+        value: admin@levelskinstudio.be
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false

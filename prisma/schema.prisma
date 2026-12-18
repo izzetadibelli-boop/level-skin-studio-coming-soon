@@ -1,0 +1,184 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  username     String?       @unique
+  passwordHash String?
+  name         String
+  phone        String        @default("")
+  role         String        @default("CUSTOMER")
+  locale       String          @default("fr")
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  appointments Appointment[]
+  passwordResets PasswordReset[]
+}
+
+model PasswordReset {
+  id        String   @id @default(cuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Service {
+  id             String                @id @default(cuid())
+  slug           String                @unique
+  nameFr         String
+  nameNl         String
+  nameEn         String
+  descriptionFr  String
+  descriptionNl  String
+  descriptionEn  String
+  categoryFr     String
+  categoryNl     String
+  categoryEn     String
+  pointsFr       String   @default("")
+  pointsNl       String   @default("")
+  pointsEn       String   @default("")
+  priceCents     Int
+  durationMin    Int
+  imageUrl       String                @default("")
+  active         Boolean               @default(true)
+  featured       Boolean               @default(false)
+  sortOrder      Int                   @default(0)
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+  practitioners  PractitionerService[]
+  appointments   Appointment[]
+}
+
+model Practitioner {
+  id           String                @id @default(cuid())
+  name         String
+  titleFr      String
+  titleNl      String
+  titleEn      String
+  bioFr        String
+  bioNl        String
+  bioEn        String
+  imageUrl     String                @default("")
+  active       Boolean               @default(true)
+  sortOrder    Int                   @default(0)
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+  services     PractitionerService[]
+  hours        PractitionerHour[]
+  appointments Appointment[]
+}
+
+model PractitionerService {
+  practitionerId String
+  serviceId      String
+  practitioner   Practitioner @relation(fields: [practitionerId], references: [id], onDelete: Cascade)
+  service        Service      @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@id([practitionerId, serviceId])
+}
+
+model PractitionerHour {
+  id             String       @id @default(cuid())
+  practitionerId String
+  weekday        Int
+  startMin       Int
+  endMin         Int
+  practitioner   Practitioner @relation(fields: [practitionerId], references: [id], onDelete: Cascade)
+
+  @@index([practitionerId, weekday])
+}
+
+model OpeningHour {
+  weekday  Int     @id
+  closed   Boolean @default(false)
+  startMin Int     @default(600)
+  endMin   Int     @default(1140)
+}
+
+model ClosedDay {
+  id     String @id @default(cuid())
+  date   String @unique
+  reason String @default("")
+}
+
+model Appointment {
+  id             String         @id @default(cuid())
+  serviceId      String
+  practitionerId String?
+  customerId     String?
+  customerName   String
+  customerEmail  String
+  customerPhone  String
+  date           String
+  startMin       Int
+  endMin         Int
+  status         String         @default("CONFIRMED")
+  notes          String         @default("")
+  locale         String         @default("fr")
+  manageToken    String         @unique
+  reminderSentAt DateTime?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  service        Service        @relation(fields: [serviceId], references: [id])
+  practitioner   Practitioner?  @relation(fields: [practitionerId], references: [id])
+  customer       User?          @relation(fields: [customerId], references: [id])
+  notifications  Notification[]
+
+  @@index([date, status])
+  @@index([practitionerId, date])
+  @@index([customerId])
+  @@index([customerEmail])
+}
+
+model Notification {
+  id            String       @id @default(cuid())
+  type          String
+  title         String
+  body          String
+  appointmentId String?
+  read          Boolean      @default(false)
+  createdAt     DateTime     @default(now())
+  appointment   Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+
+  @@index([read, createdAt])
+}
+
+model SiteContent {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model GalleryImage {
+  id        String   @id @default(cuid())
+  url       String
+  altFr     String
+  altNl     String
+  altEn     String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model EmailLog {
+  id        String   @id @default(cuid())
+  to        String
+  subject   String
+  kind      String
+  status    String
+  detail    String   @default("")
+  preview   String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

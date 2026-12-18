@@ -1,0 +1,92 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { SmartImage } from "@/components/StudioImage";
+import { getContent } from "@/lib/content";
+import { isLocale, l3 } from "@/lib/i18n";
+import { padIndex } from "@/lib/menu";
+import { prisma } from "@/lib/prisma";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const content = await getContent();
+  return { title: content.copy.meta.services[locale] };
+}
+
+export default async function ServicesPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const [services, content] = await Promise.all([
+    prisma.service.findMany({ where: { active: true }, orderBy: [{ sortOrder: "asc" }] }),
+    getContent(),
+  ]);
+  const categories = [...new Set(services.map((service) => service.categoryFr))];
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6 md:pt-20">
+      <p className="eyebrow">{content.copy.meta.services[locale]}</p>
+      <h1 className="mt-3 max-w-3xl font-serif text-4xl leading-[0.95] sm:text-5xl xl:text-7xl">{content.copy.home.servicesTitle[locale]}</h1>
+      <p className="mt-6 max-w-xl text-base leading-relaxed text-mute">{content.copy.servicesPage.lede[locale]}</p>
+      {services.length === 0 ? <p className="mt-12">{content.copy.servicesPage.empty[locale]}</p> : null}
+      {categories.map((categoryFr) => {
+        const list = services.filter((service) => service.categoryFr === categoryFr);
+        const first = list[0];
+        const note = content.categoryBlocks.find((block) => block.matchFr === categoryFr);
+        const title = l3(locale, first.categoryFr, first.categoryNl, first.categoryEn);
+        return (
+          <section key={categoryFr} className="mt-20">
+            {note?.kicker ? <p className="eyebrow">{note.kicker[locale]}</p> : null}
+            <h2 className="mt-3 font-serif text-3xl leading-[1.05] sm:text-4xl lg:text-5xl">{title}</h2>
+            {note?.intro ? <p className="mt-5 max-w-2xl text-base leading-relaxed text-mute">{note.intro[locale]}</p> : null}
+            <div className="mt-8 divide-y divide-line border-y border-line">
+              {list.map((service, index) => (
+                <article key={service.id} className="grid min-w-0 gap-6 py-8 lg:grid-cols-[minmax(0,200px)_minmax(0,1fr)_auto] lg:items-center">
+                  {service.imageUrl ? (
+                    <SmartImage
+                      src={service.imageUrl}
+                      alt={l3(locale, service.nameFr, service.nameNl, service.nameEn)}
+                      sizes="200px"
+                      className="bg-cream"
+                    />
+                  ) : (
+                    <span />
+                  )}
+                  <div>
+                    <p className="text-[11px] font-medium tracking-[0.22em] text-mute">{padIndex(index)} —</p>
+                    <h3 className="mt-2 font-serif text-2xl leading-tight sm:text-3xl">{l3(locale, service.nameFr, service.nameNl, service.nameEn)}</h3>
+                    {l3(locale, service.pointsFr, service.pointsNl, service.pointsEn)
+                      .split("\n")
+                      .map((point) => point.trim())
+                      .filter(Boolean).length > 0 ? (
+                      <>
+                        <p className="mt-3 text-sm text-mute">{content.copy.servicesPage.concerns[locale]}</p>
+                        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-mute">
+                          {l3(locale, service.pointsFr, service.pointsNl, service.pointsEn)
+                            .split("\n")
+                            .map((point) => point.trim())
+                            .filter(Boolean)
+                            .map((point) => (
+                              <li key={point}>{point}</li>
+                            ))}
+                        </ul>
+                      </>
+                    ) : null}
+                    <p className="mt-3 max-w-xl text-sm leading-relaxed text-mute">
+                      {l3(locale, service.descriptionFr, service.descriptionNl, service.descriptionEn)}
+                    </p>
+                    <p className="mt-4 text-[11px] uppercase tracking-[0.18em]">{content.copy.servicesPage.consult[locale]}</p>
+                  </div>
+                  <Link href={`/${locale}/booking?service=${service.id}`} className="btn w-full sm:w-auto">
+                    {content.copy.servicesPage.book[locale]}
+                  </Link>
+                </article>
+              ))}
+            </div>
+            {note?.note ? <p className="mt-6 max-w-2xl text-sm leading-relaxed text-mute">{note.note[locale]}</p> : null}
+          </section>
+        );
+      })}
+    </div>
+  );
+}

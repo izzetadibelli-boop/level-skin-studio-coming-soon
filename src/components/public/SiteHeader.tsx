@@ -1,0 +1,180 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { Logo } from "@/components/Logo";
+import { locales, type Locale } from "@/lib/i18n";
+
+export type HeaderViewer = { name: string; role: "ADMIN" | "CUSTOMER" } | null;
+
+export function SiteHeader({
+  locale,
+  notice,
+  viewer,
+  labels,
+}: {
+  locale: Locale;
+  notice: string | null;
+  viewer: HeaderViewer;
+  labels: {
+    home: string;
+    services: string;
+    about: string;
+    gallery: string;
+    contact: string;
+    book: string;
+    signIn: string;
+    myAccount: string;
+    adminLink: string;
+    logout: string;
+    menu: string;
+    close: string;
+  };
+}) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+  const links = [
+    ["services", labels.services],
+    ["about", labels.about],
+    ["gallery", labels.gallery],
+    ["contact", labels.contact],
+  ] as const;
+  const accountHref = viewer?.role === "ADMIN" ? "/admin" : `/${locale}/account`;
+  const accountLabel = viewer ? (viewer.role === "ADMIN" ? labels.adminLink : labels.myAccount) : labels.signIn;
+
+  function hrefFor(next: Locale) {
+    const parts = pathname.split("/");
+    parts[1] = next;
+    return parts.join("/") || `/${next}`;
+  }
+
+  function active(path: string) {
+    return pathname === `/${locale}${path}` || pathname.startsWith(`/${locale}${path}/`);
+  }
+
+  async function logout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    window.location.href = `/${locale}`;
+  }
+
+  const langs = (
+    <div className="flex items-center gap-1 text-[11px] font-medium tracking-[0.14em]">
+      {locales.map((item) => (
+        <Link
+          key={item}
+          href={hrefFor(item)}
+          hrefLang={item}
+          onClick={() => {
+            document.cookie = `lss_locale=${item};path=/;max-age=31536000;samesite=lax`;
+            setOpen(false);
+          }}
+          className={`inline-flex h-11 w-11 items-center justify-center ${item === locale ? "text-ink" : "text-mute hover:text-ink"}`}
+          aria-current={item === locale ? "true" : undefined}
+        >
+          {item.toUpperCase()}
+        </Link>
+      ))}
+    </div>
+  );
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-md">
+      {notice ? (
+        <p className="bg-ink px-4 py-2 text-center text-[11px] leading-relaxed text-paper">{notice}</p>
+      ) : null}
+      <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 sm:px-5">
+        <Link href={`/${locale}`} className="shrink-0" aria-label="Level Skin Studio">
+          <Logo className="h-20 w-20 sm:h-24 sm:w-24 xl:h-28 xl:w-28" />
+        </Link>
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 xl:flex" aria-label="Principale">
+          {links.map(([path, label]) => (
+            <Link
+              key={path}
+              href={`/${locale}/${path}`}
+              className={`inline-flex min-h-11 items-center text-[11px] font-medium uppercase tracking-[0.18em] ${active(`/${path}`) ? "text-ink" : "text-mute hover:text-ink"}`}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <div className="flex items-center gap-1 sm:gap-2">
+          <div className="hidden sm:block">{langs}</div>
+          <Link
+            href={viewer ? accountHref : `/${locale}/account/login`}
+            className={`btn-ghost btn hidden px-3 md:inline-flex ${active("/account/login") && !viewer ? "bg-ink text-paper" : ""}`}
+          >
+            {accountLabel}
+          </Link>
+          {viewer ? (
+            <button type="button" className="hidden min-h-11 px-2 text-[11px] uppercase tracking-[0.14em] text-mute hover:text-ink xl:inline" onClick={() => void logout()}>
+              {labels.logout}
+            </button>
+          ) : null}
+          <Link href={`/${locale}/booking`} className="btn hidden px-3 md:inline-flex">
+            {labels.book}
+          </Link>
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center border border-line xl:hidden"
+            aria-expanded={open}
+            aria-label={open ? labels.close : labels.menu}
+            onClick={() => setOpen((value) => !value)}
+          >
+            <span className="flex w-4 flex-col gap-1.5" aria-hidden="true">
+              <span className="h-px bg-ink" />
+              <span className="h-px bg-ink" />
+              <span className="h-px bg-ink" />
+            </span>
+          </button>
+        </div>
+      </div>
+      {open && mounted
+        ? createPortal(
+        <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-paper px-5 pb-12 pt-4 xl:hidden">
+          <div className="flex items-center justify-between">
+            <Logo className="h-20 w-20" />
+            <button type="button" className="inline-flex h-11 items-center px-3 text-[11px] uppercase tracking-[0.18em]" onClick={() => setOpen(false)}>
+              {labels.close}
+            </button>
+          </div>
+          <div className="mt-6 sm:hidden">{langs}</div>
+          <nav className="mt-8 flex flex-col">
+            <Link href={viewer ? accountHref : `/${locale}/account/login`} onClick={() => setOpen(false)} className="inline-flex min-h-14 items-center font-serif text-4xl">
+              {accountLabel}
+            </Link>
+            <Link href={`/${locale}`} onClick={() => setOpen(false)} className="inline-flex min-h-14 items-center font-serif text-4xl">
+              {labels.home}
+            </Link>
+            {links.map(([path, label]) => (
+              <Link key={path} href={`/${locale}/${path}`} onClick={() => setOpen(false)} className="inline-flex min-h-14 items-center font-serif text-4xl">
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <div className="mt-8 flex flex-col gap-3">
+            <Link href={`/${locale}/booking`} onClick={() => setOpen(false)} className="btn w-full">
+              {labels.book}
+            </Link>
+            {viewer ? (
+              <button type="button" className="btn-ghost btn w-full" onClick={() => void logout()}>
+                {labels.logout}
+              </button>
+            ) : null}
+          </div>
+        </div>,
+        document.body,
+      )
+        : null}
+    </header>
+  );
+}
