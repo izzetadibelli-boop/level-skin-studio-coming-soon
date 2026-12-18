@@ -7,7 +7,7 @@ function randomSecret() {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-const OWNER_EMAIL = "info@levelskinstudio.be";
+const OWNER_EMAIL = (process.env.OWNER_ADMIN_EMAIL || "info@levelskinstudio.be").trim().toLowerCase();
 const OWNER_USERNAME = "izzet";
 const DEMO_ADMIN_EMAIL = "admin@levelskinstudio.be";
 
@@ -30,7 +30,7 @@ export async function ensureOwnerAdmin() {
 }
 
 export async function disablePublishedDemoAdmin() {
-  if (process.env.PREVIEW_MODE !== "1") return;
+  if (process.env.PREVIEW_MODE !== "1" && process.env.NODE_ENV !== "production") return;
   const passwordHash = hashSync(randomSecret(), 10);
   await prisma.user.updateMany({
     where: { email: DEMO_ADMIN_EMAIL },

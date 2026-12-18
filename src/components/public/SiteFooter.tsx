@@ -6,6 +6,7 @@ import { RESERVATIONS_ENABLED, SHOW_ADMIN_LINK } from "@/lib/features";
 
 export function SiteFooter({
   locale,
+  reservationsEnabled = RESERVATIONS_ENABLED,
   address,
   postalCity,
   phoneDisplay,
@@ -17,6 +18,7 @@ export function SiteFooter({
   labels,
 }: {
   locale: Locale;
+  reservationsEnabled?: boolean;
   address: string;
   postalCity: string;
   phoneDisplay: string;
@@ -79,7 +81,7 @@ export function SiteFooter({
                 {labels.cookies}
               </Link>
             </li>
-            {RESERVATIONS_ENABLED ? (
+            {reservationsEnabled ? (
             <li>
               <Link href={`/${locale}/account`} className="hover:underline">
                 {labels.account}

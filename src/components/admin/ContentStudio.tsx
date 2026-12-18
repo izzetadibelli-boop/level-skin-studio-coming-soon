@@ -241,6 +241,55 @@ export function ContentStudio({ initial, gallery }: { initial: SiteBundle; galle
       {error ? <p className="text-sm">{error}</p> : null}
 
       <details open className="border border-line bg-cream p-5">
+        <summary className="cursor-pointer font-serif text-3xl">Arrière-plan du site (Photo, opacité & flou)</summary>
+        <div className="mt-4 space-y-4">
+          <ImageSlot
+            label="Photo d’arrière-plan du site"
+            value={data.background.image}
+            onChange={(value) => setData({ ...data, background: { ...data.background, image: value } })}
+            gallery={gallery}
+          />
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="block text-sm">
+              <span className="label">Opacité de la photo ({Math.round(data.background.opacity * 100)}%)</span>
+              <input
+                type="range"
+                min="0.05"
+                max="0.85"
+                step="0.01"
+                value={data.background.opacity}
+                onChange={(e) => setData({ ...data, background: { ...data.background, opacity: Number(e.target.value) } })}
+                className="mt-2 w-full"
+              />
+            </label>
+            <label className="block text-sm">
+              <span className="label">Flou / Flu ({data.background.blur}px)</span>
+              <input
+                type="range"
+                min="0"
+                max="14"
+                step="0.5"
+                value={data.background.blur}
+                onChange={(e) => setData({ ...data, background: { ...data.background, blur: Number(e.target.value) } })}
+                className="mt-2 w-full"
+              />
+            </label>
+          </div>
+          <div className="relative h-32 overflow-hidden border border-line bg-cream">
+            <img
+              src={data.background.image || "/media/studio-bg.jpg"}
+              alt="Aperçu"
+              className="h-full w-full object-cover"
+              style={{ opacity: data.background.opacity, filter: `blur(${data.background.blur}px) saturate(0.88) brightness(1.03)` }}
+            />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="font-serif text-2xl text-ink">Aperçu du fond</span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details className="border border-line bg-cream p-5">
         <summary className="cursor-pointer font-serif text-3xl">Bandeau du haut</summary>
         <div className="mt-4 space-y-3">
           <label className="flex gap-2 text-sm">
@@ -448,13 +497,23 @@ export function ContentStudio({ initial, gallery }: { initial: SiteBundle; galle
 
       <details className="border border-line bg-cream p-5">
         <summary className="cursor-pointer font-serif text-3xl">Réglages de réservation</summary>
-        <div className="mt-4 grid gap-3 md:grid-cols-2">
+        <div className="mt-4 space-y-4">
+          <label className="flex items-center gap-3 border border-line bg-paper/60 p-3 text-sm">
+            <input
+              type="checkbox"
+              checked={data.settings.reservationsEnabled}
+              onChange={(e) => setData({ ...data, settings: { ...data.settings, reservationsEnabled: e.target.checked } })}
+            />
+            <span>Activer les réservations en ligne sur le site public (désactivé par défaut)</span>
+          </label>
+        <div className="grid gap-3 md:grid-cols-2">
           <Field label="Nom du studio" value={data.settings.studioName} onChange={(value) => setData({ ...data, settings: { ...data.settings, studioName: value } })} />
           <Field label="Annulation possible jusqu’à (heures)" value={String(data.settings.cancellationHours)} onChange={(value) => setData({ ...data, settings: { ...data.settings, cancellationHours: Number(value) } })} />
           <Field label="Rappel (heures avant)" value={String(data.settings.reminderHours)} onChange={(value) => setData({ ...data, settings: { ...data.settings, reminderHours: Number(value) } })} />
           <Field label="Délai minimum avant un rendez-vous (minutes)" value={String(data.settings.minLeadMinutes)} onChange={(value) => setData({ ...data, settings: { ...data.settings, minLeadMinutes: Number(value) } })} />
           <Field label="Pas des créneaux (minutes)" value={String(data.settings.slotStepMin)} onChange={(value) => setData({ ...data, settings: { ...data.settings, slotStepMin: Number(value) } })} />
           <Field label="Jours visibles à l’avance" value={String(data.settings.horizonDays)} onChange={(value) => setData({ ...data, settings: { ...data.settings, horizonDays: Number(value) } })} />
+        </div>
         </div>
       </details>
 

@@ -5,6 +5,7 @@ export type Testimonial = { name: string; role: L10n; quote: L10n };
 
 export type SiteBundle = {
   notice: { enabled: boolean; text: L10n };
+  background: { image: string; opacity: number; blur: number };
   hero: { eyebrow: L10n; title: L10n; subtitle: L10n; image: string; imageAlt: L10n };
   about: { eyebrow: L10n; title: L10n; body: L10n; image: string; imageAlt: L10n };
   contact: {
@@ -103,6 +104,7 @@ export type SiteBundle = {
     slotStepMin: number;
     horizonDays: number;
     studioName: string;
+    reservationsEnabled: boolean;
   };
   comingSoon: {
     enabled: boolean;
@@ -228,6 +230,7 @@ The session lasts fourteen days. The language choice is kept for one year. Your 
 Either choice dismisses the banner. Refusing does not remove essential cookies, without which sign-in and language cannot be remembered. You can also delete them in your browser.`;
 
 export const defaults: SiteBundle = {
+  background: { image: "/media/studio-bg.jpg", opacity: 0.46, blur: 3 },
   notice: {
     enabled: false,
     text: {
@@ -436,6 +439,7 @@ export const defaults: SiteBundle = {
     slotStepMin: 15,
     horizonDays: 60,
     studioName: "Level Skin Studio",
+    reservationsEnabled: false,
   },
   comingSoon: {
     enabled: false,

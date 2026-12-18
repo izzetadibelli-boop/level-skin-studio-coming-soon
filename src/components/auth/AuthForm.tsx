@@ -102,7 +102,7 @@ export function AuthForm({
       <button className="btn w-full" disabled={pending} type="submit">
         {mode === "login" ? t(copy.auth.submitLogin) : t(copy.auth.submitSignup)}
       </button>
-      <p className="text-sm text-mute">{t(copy.auth.demo)}</p>
+      {null}
       {mode === "login" ? (
         <p className="text-sm">
           {t(copy.auth.noAccount)}{" "}

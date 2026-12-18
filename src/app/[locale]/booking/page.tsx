@@ -29,7 +29,8 @@ export default async function BookingPage({
   const query = await searchParams;
   if (!isLocale(locale)) notFound();
   // Reservations passive: show the polite notice instead (code below stays intact).
-  if (!RESERVATIONS_ENABLED) return <ReservationsPaused locale={locale} />;
+  const contentCheck = await getContent();
+  if (!contentCheck.settings.reservationsEnabled) return <ReservationsPaused locale={locale} />;
   const [services, practitioners, session, content] = await Promise.all([
     prisma.service.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } }),
     prisma.practitioner.findMany({

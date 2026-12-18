@@ -6,7 +6,7 @@ import { getContent } from "@/lib/content";
 import { isLocale, l3 } from "@/lib/i18n";
 import { padIndex } from "@/lib/menu";
 import { prisma } from "@/lib/prisma";
-import { RESERVATIONS_ENABLED, reservationsPausedCopy } from "@/lib/features";
+import { reservationsPausedCopy } from "@/lib/features";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -31,6 +31,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
     shownImage.set(service.id, !dup);
   }
 
+  const reservationsOn = content.settings.reservationsEnabled;
   return (
     <div className="mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6 md:pt-20">
       <p className="eyebrow">{content.copy.meta.services[locale]}</p>
@@ -85,7 +86,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
                     </p>
                     <p className="mt-4 text-[11px] uppercase tracking-[0.18em]">{content.copy.servicesPage.consult[locale]}</p>
                   </div>
-                  {RESERVATIONS_ENABLED ? (
+                  {reservationsOn ? (
                   <Link href={`/${locale}/booking?service=${service.id}`} className="btn w-full sm:w-auto">
                     {content.copy.servicesPage.book[locale]}
                   </Link>

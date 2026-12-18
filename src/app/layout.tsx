@@ -33,13 +33,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={`${display.variable} ${sans.variable}`}>
-      <body className="min-h-screen bg-paper font-sans text-ink antialiased">
-        {/* Soft, pale, blurred studio photo as full-site atmosphere (fixed, behind all content). */}
-        <div className="site-bg" aria-hidden="true">
-          <img src="/media/studio-bg.jpg" alt="" decoding="async" />
-        </div>
-        <div className="site-shell">{children}</div>
-      </body>
+      <body className="min-h-screen bg-paper font-sans text-ink antialiased">{children}</body>
     </html>
   );
 }

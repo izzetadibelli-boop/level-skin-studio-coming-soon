@@ -118,25 +118,47 @@ export function ContactForm({ locale }: { locale: Locale }) {
     if (get("_honey")) return; // bot
     setStatus("sending");
     try {
-      const res = await fetch("https://formsubmit.co/ajax/" + TO, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: SUBJECT[locale],
-          _template: "table",
-          _captcha: "false",
-          _honey: "",
-          "Prénom": data.prenom,
-          "Nom": data.nom,
-          "Téléphone": data.telephone,
-          "Adresse": data.adresse,
-          email: data.email,
-          "Message": data.message,
-          _replyto: data.email,
-        }),
-      });
-      const json = (await res.json().catch(() => ({}))) as { success?: unknown };
-      const ok = res.ok && (json.success === true || json.success === "true");
+      let ok = false;
+      try {
+        const apiRes = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            firstName: data.prenom,
+            lastName: data.nom,
+            phone: data.telephone,
+            address: data.adresse,
+            email: data.email,
+            message: data.message,
+            locale,
+            _honey: "",
+          }),
+        });
+        if (apiRes.ok) ok = true;
+      } catch {
+        /* fallback to FormSubmit */
+      }
+      if (!ok) {
+        const res = await fetch("https://formsubmit.co/ajax/" + TO, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            _subject: SUBJECT[locale],
+            _template: "table",
+            _captcha: "false",
+            _honey: "",
+            "Prénom": data.prenom,
+            "Nom": data.nom,
+            "Téléphone": data.telephone,
+            "Adresse": data.adresse,
+            email: data.email,
+            "Message": data.message,
+            _replyto: data.email,
+          }),
+        });
+        const json = (await res.json().catch(() => ({}))) as { success?: unknown };
+        ok = res.ok && (json.success === true || json.success === "true");
+      }
       if (!ok) throw new Error("send failed");
       setStatus("success");
       form.reset();

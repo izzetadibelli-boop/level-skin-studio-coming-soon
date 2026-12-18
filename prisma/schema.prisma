@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -181,4 +181,28 @@ model EmailLog {
   createdAt DateTime @default(now())
 
   @@index([createdAt])
+}
+
+model MediaAsset {
+  id        String   @id @default(cuid())
+  mimeType  String
+  filename  String   @default("")
+  data      Bytes
+  size      Int
+  createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  firstName String
+  lastName  String
+  phone     String
+  address   String   @default("")
+  email     String
+  message   String
+  locale    String   @default("fr")
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([read, createdAt])
 }

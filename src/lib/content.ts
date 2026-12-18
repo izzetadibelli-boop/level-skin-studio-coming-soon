@@ -33,6 +33,7 @@ export function sanitizeBundle(input: unknown): SiteBundle {
   const about = (raw.about ?? {}) as Record<string, unknown>;
   const contact = (raw.contact ?? {}) as Record<string, unknown>;
   const notice = (raw.notice ?? {}) as Record<string, unknown>;
+  const background = (raw.background ?? {}) as Record<string, unknown>;
   const settings = (raw.settings ?? {}) as Record<string, unknown>;
   const soon = (raw.comingSoon ?? {}) as Record<string, unknown>;
   const testimonials = Array.isArray(raw.testimonials) ? raw.testimonials : defaults.testimonials;
@@ -48,6 +49,11 @@ export function sanitizeBundle(input: unknown): SiteBundle {
   });
 
   return {
+    background: {
+      image: String(background.image ?? defaults.background.image).slice(0, 400) || defaults.background.image,
+      opacity: Math.max(0.05, Math.min(0.9, asNum(background.opacity, defaults.background.opacity))),
+      blur: Math.max(0, Math.min(20, asNum(background.blur, defaults.background.blur))),
+    },
     notice: {
       enabled: notice.enabled !== false,
       text: asL10n(notice.text, defaults.notice.text),
@@ -130,6 +136,7 @@ export function sanitizeBundle(input: unknown): SiteBundle {
       slotStepMin: Math.min(120, Math.max(5, asNum(settings.slotStepMin, defaults.settings.slotStepMin))),
       horizonDays: Math.min(365, Math.max(7, asNum(settings.horizonDays, defaults.settings.horizonDays))),
       studioName: String(settings.studioName ?? defaults.settings.studioName).slice(0, 80),
+      reservationsEnabled: typeof settings.reservationsEnabled === "boolean" ? settings.reservationsEnabled : defaults.settings.reservationsEnabled,
     },
     comingSoon: {
       enabled: typeof soon.enabled === "boolean" ? soon.enabled : defaults.comingSoon.enabled,
@@ -145,7 +152,12 @@ export function sanitizeBundle(input: unknown): SiteBundle {
 }
 
 async function readBundle(): Promise<SiteBundle> {
-  const rows = await prisma.siteContent.findMany();
+  let rows: { key: string; value: string }[] = [];
+  try {
+    rows = await prisma.siteContent.findMany();
+  } catch {
+    return defaults;
+  }
   if (rows.length === 0) return defaults;
   const merged: Record<string, unknown> = {};
   for (const row of rows) {

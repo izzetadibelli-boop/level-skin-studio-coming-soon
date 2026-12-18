@@ -34,12 +34,26 @@ export default async function LocaleLayout({
   const [hours, session] = await Promise.all([HIDE_DEMO_CONTENT ? Promise.resolve([]) : prisma.openingHour.findMany(), getSession()]);
   const user = session ? await prisma.user.findUnique({ where: { id: session.uid }, select: { name: true, role: true } }) : null;
   const viewer = user && (user.role === "ADMIN" || user.role === "CUSTOMER") ? { name: user.name, role: user.role as "ADMIN" | "CUSTOMER" } : null;
+  const reservationsEnabled = content.settings.reservationsEnabled;
   return (
     <>
       <SetLang locale={locale} />
+      <div className="site-bg" aria-hidden="true">
+        <img
+          src={content.background.image || "/media/studio-bg.jpg"}
+          alt=""
+          decoding="async"
+          style={{
+            opacity: content.background.opacity,
+            filter: `blur(${content.background.blur}px) saturate(0.88) brightness(1.03)`,
+          }}
+        />
+      </div>
+      <div className="site-shell">
       <CopyProvider copy={content.copy}>
       <SiteHeader
         locale={locale}
+        reservationsEnabled={reservationsEnabled}
         notice={content.notice.enabled ? content.notice.text[locale] : null}
         viewer={viewer}
         labels={{
@@ -60,6 +74,7 @@ export default async function LocaleLayout({
       <main>{children}</main>
       <SiteFooter
         locale={locale}
+        reservationsEnabled={reservationsEnabled}
         address={content.contact.address}
         postalCity={content.contact.postalCity}
         phoneDisplay={content.contact.phoneDisplay}
@@ -83,6 +98,7 @@ export default async function LocaleLayout({
       />
       <CookieBanner locale={locale} />
       </CopyProvider>
+      </div>
     </>
   );
 }

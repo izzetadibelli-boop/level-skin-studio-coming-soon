@@ -14,11 +14,13 @@ export function SiteHeader({
   locale,
   notice,
   viewer,
+  reservationsEnabled = RESERVATIONS_ENABLED,
   labels,
 }: {
   locale: Locale;
   notice: string | null;
   viewer: HeaderViewer;
+  reservationsEnabled?: boolean;
   labels: {
     home: string;
     services: string;
@@ -114,20 +116,18 @@ export function SiteHeader({
         </nav>
         <div className="flex items-center gap-1 sm:gap-2">
           <div className="hidden sm:block">{langs}</div>
-          {RESERVATIONS_ENABLED ? (
           <Link
             href={viewer ? accountHref : `/${locale}/account/login`}
-            className={`btn-ghost btn hidden px-3 md:inline-flex ${active("/account/login") && !viewer ? "bg-ink text-paper" : ""}`}
+            className={`hidden min-h-11 items-center px-2 text-[13px] font-medium uppercase tracking-[0.14em] md:inline-flex ${active("/account/login") && !viewer ? "text-ink underline underline-offset-4" : "text-ink/85 hover:text-ink"}`}
           >
             {accountLabel}
           </Link>
-          ) : null}
           {viewer ? (
-            <button type="button" className="hidden min-h-11 px-2 text-[11px] uppercase tracking-[0.14em] text-mute hover:text-ink xl:inline" onClick={() => void logout()}>
+            <button type="button" className="hidden min-h-11 px-2 text-[12px] font-medium uppercase tracking-[0.14em] text-ink/75 hover:text-ink xl:inline" onClick={() => void logout()}>
               {labels.logout}
             </button>
           ) : null}
-          {RESERVATIONS_ENABLED ? (
+          {reservationsEnabled ? (
           <Link href={`/${locale}/booking`} className="btn hidden px-3 md:inline-flex">
             {labels.book}
           </Link>
@@ -162,11 +162,9 @@ export function SiteHeader({
           </div>
           <div className="mt-6 sm:hidden">{langs}</div>
           <nav className="mt-8 flex flex-col">
-            {RESERVATIONS_ENABLED ? (
             <Link href={viewer ? accountHref : `/${locale}/account/login`} onClick={() => setOpen(false)} className="inline-flex min-h-14 items-center font-serif text-4xl">
               {accountLabel}
             </Link>
-            ) : null}
             <Link href={`/${locale}`} onClick={() => setOpen(false)} className="inline-flex min-h-14 items-center font-serif text-4xl">
               {labels.home}
             </Link>
@@ -177,7 +175,7 @@ export function SiteHeader({
             ))}
           </nav>
           <div className="mt-8 flex flex-col gap-3">
-            {RESERVATIONS_ENABLED ? (
+            {reservationsEnabled ? (
             <Link href={`/${locale}/booking`} onClick={() => setOpen(false)} className="btn w-full">
               {labels.book}
             </Link>

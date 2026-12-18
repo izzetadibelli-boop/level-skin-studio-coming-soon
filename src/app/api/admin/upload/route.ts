@@ -1,14 +1,8 @@
-import { randomBytes } from "crypto";
-import { mkdir, writeFile } from "fs/promises";
 import { NextResponse } from "next/server";
-import path from "path";
 import { requireAdmin, sameOrigin } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
 
-const types: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-};
+const allowed = new Set(["image/jpeg", "image/png", "image/webp"]);
 
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 });
@@ -17,12 +11,16 @@ export async function POST(req: Request) {
   const form = await req.formData();
   const file = form.get("file");
   if (!(file instanceof File)) return NextResponse.json({ error: "INVALID" }, { status: 400 });
-  const ext = types[file.type];
-  if (!ext) return NextResponse.json({ error: "INVALID" }, { status: 400 });
-  if (file.size > 4_000_000) return NextResponse.json({ error: "INVALID" }, { status: 400 });
-  const name = `${randomBytes(8).toString("hex")}.${ext}`;
-  const dir = path.join(process.cwd(), "public", "uploads");
-  await mkdir(dir, { recursive: true });
-  await writeFile(path.join(dir, name), Buffer.from(await file.arrayBuffer()));
-  return NextResponse.json({ url: `/uploads/${name}` });
+  if (!allowed.has(file.type)) return NextResponse.json({ error: "INVALID" }, { status: 400 });
+  if (file.size > 5_000_000) return NextResponse.json({ error: "INVALID" }, { status: 400 });
+  const buf = Buffer.from(await file.arrayBuffer());
+  const asset = await prisma.mediaAsset.create({
+    data: {
+      mimeType: file.type,
+      filename: file.name.slice(0, 120),
+      data: buf,
+      size: buf.length,
+    },
+  });
+  return NextResponse.json({ url: "/api/media/" + asset.id });
 }

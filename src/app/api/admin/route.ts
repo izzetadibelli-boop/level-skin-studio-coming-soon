@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { fail } from "@/lib/api";
 import { cancelAppointment, createAppointment, rescheduleAppointment } from "@/lib/appointments";
@@ -172,6 +173,17 @@ export async function POST(req: Request) {
 
     if (action === "saveContent") {
       await saveBundle(body.content);
+      revalidatePath("/", "layout");
+      return NextResponse.json({ ok: true });
+    }
+
+    if (action === "markMessageRead") {
+      await prisma.contactMessage.update({ where: { id: str(body.id, 40) }, data: { read: Boolean(body.read) } });
+      return NextResponse.json({ ok: true });
+    }
+
+    if (action === "deleteMessage") {
+      await prisma.contactMessage.delete({ where: { id: str(body.id, 40) } });
       return NextResponse.json({ ok: true });
     }
 

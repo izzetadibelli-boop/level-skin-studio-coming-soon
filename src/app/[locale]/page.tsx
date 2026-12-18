@@ -6,7 +6,7 @@ import { getContent } from "@/lib/content";
 import { isLocale, l3 } from "@/lib/i18n";
 import { padIndex } from "@/lib/menu";
 import { prisma } from "@/lib/prisma";
-import { HIDE_DEMO_CONTENT, RESERVATIONS_ENABLED, reservationsPausedCopy } from "@/lib/features";
+import { HIDE_DEMO_CONTENT, reservationsPausedCopy } from "@/lib/features";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -49,6 +49,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     },
   };
 
+  const reservationsOn = content.settings.reservationsEnabled;
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -62,7 +63,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             {content.hero.subtitle[locale]}
           </p>
           <div className="hero-cta mt-10 flex flex-wrap gap-3">
-            {RESERVATIONS_ENABLED ? (
+            {reservationsOn ? (
             <>
             <Link href={`/${locale}/booking`} className="btn">
               {content.copy.home.book[locale]}
@@ -120,7 +121,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <ol className="mt-6 divide-y divide-line border-y border-line">
                     {list.map((service, index) => (
                       <li key={service.id}>
-                        <ServiceRowLink enabled={RESERVATIONS_ENABLED} href={`/${locale}/booking?service=${service.id}`} className="grid min-h-11 grid-cols-[3.25rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1 py-4">
+                        <ServiceRowLink enabled={reservationsOn} href={`/${locale}/booking?service=${service.id}`} className="grid min-h-11 grid-cols-[3.25rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1 py-4">
                           <span className="text-[11px] tracking-[0.14em] text-mute">{padIndex(index)} —</span>
                           <span className="font-serif text-xl leading-tight sm:text-2xl">{l3(locale, service.nameFr, service.nameNl, service.nameEn)}</span>
                           <span className="col-start-2 text-[11px] uppercase tracking-[0.14em] text-mute">{content.copy.servicesPage.consult[locale]}</span>
@@ -204,7 +205,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <h2 className="font-serif text-4xl leading-[0.95] sm:text-5xl md:text-6xl">{content.copy.home.ctaTitle[locale]}</h2>
             <p className="mt-4 max-w-md text-mute">{content.copy.home.ctaText[locale]}</p>
           </div>
-          {RESERVATIONS_ENABLED ? (
+          {reservationsOn ? (
           <Link href={`/${locale}/booking`} className="btn">
             {content.copy.home.book[locale]}
           </Link>

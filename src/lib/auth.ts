@@ -7,7 +7,7 @@ const COOKIE = SESSION_COOKIE;
 export type Session = { uid: string; role: "ADMIN" | "CUSTOMER" };
 
 function secretKey() {
-  const secret = process.env.AUTH_SECRET || "dev-only-insecure-secret-change-me";
+  const secret = process.env.SESSION_SECRET || process.env.AUTH_SECRET || "dev-only-insecure-secret-change-me";
   return new TextEncoder().encode(secret);
 }
 
