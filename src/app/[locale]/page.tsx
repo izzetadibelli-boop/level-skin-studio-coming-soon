@@ -21,9 +21,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const [content, services, gallery] = await Promise.all([
     getContent(),
     prisma.service.findMany({ where: { active: true }, orderBy: { sortOrder: "asc" } }),
-    prisma.galleryImage.findMany({ orderBy: { sortOrder: "asc" }, take: 3 }),
+    prisma.galleryImage.findMany({ orderBy: { sortOrder: "asc" } }),
   ]);
   const categories = [...new Set(services.map((service) => service.categoryFr))];
+  // Keep every photo unique on the home page: skip brand/gallery images already shown above or repeated.
+  const shownOnHome = new Set<string>([content.hero.image, content.about.image]);
+  for (const categoryFr of categories) {
+    const first = services.find((service) => service.categoryFr === categoryFr);
+    if (first?.imageUrl) shownOnHome.add(first.imageUrl);
+  }
+  const brandImages = content.brands.images.filter((src) => (shownOnHome.has(src) ? false : (shownOnHome.add(src), true)));
+  const homeGallery = gallery
+    .filter((image) => (shownOnHome.has(image.url) ? false : (shownOnHome.add(image.url), true)))
+    .slice(0, 3);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BeautySalon",
@@ -149,7 +159,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <h2 className="mt-3 max-w-3xl font-serif text-4xl leading-[1] md:text-5xl xl:text-6xl">{content.brands.title[locale]}</h2>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-mute">{content.brands.text[locale]}</p>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {content.brands.images.map((src) => (
+          {brandImages.map((src) => (
             <SmartImage key={src} src={src} alt={content.brands.title[locale]} sizes="(min-width: 768px) 46vw, 100vw" />
           ))}
         </div>
@@ -172,7 +182,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
       ) : null}
 
-      {gallery.length > 0 ? (
+      {homeGallery.length > 0 ? (
         <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
           <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between">
             <h2 className="font-serif text-4xl md:text-5xl">{content.copy.home.gallery[locale]}</h2>
@@ -181,7 +191,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </Link>
           </div>
           <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {gallery.map((image) => (
+            {homeGallery.map((image) => (
               <SmartImage key={image.id} src={image.url} alt={l3(locale, image.altFr, image.altNl, image.altEn)} sizes="(min-width: 768px) 30vw, 100vw" />
             ))}
           </div>

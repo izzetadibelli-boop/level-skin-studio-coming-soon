@@ -23,6 +23,13 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
     getContent(),
   ]);
   const categories = [...new Set(services.map((service) => service.categoryFr))];
+  const seenImages = new Set<string>();
+  const shownImage = new Map<string, boolean>();
+  for (const service of services) {
+    const dup = !!service.imageUrl && seenImages.has(service.imageUrl);
+    if (service.imageUrl) seenImages.add(service.imageUrl);
+    shownImage.set(service.id, !dup);
+  }
 
   return (
     <div className="mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6 md:pt-20">
@@ -43,7 +50,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
             <div className="mt-8 divide-y divide-line border-y border-line">
               {list.map((service, index) => (
                 <article key={service.id} className="grid min-w-0 gap-6 py-8 lg:grid-cols-[minmax(0,200px)_minmax(0,1fr)_auto] lg:items-center">
-                  {service.imageUrl ? (
+                  {service.imageUrl && shownImage.get(service.id) ? (
                     <SmartImage
                       src={service.imageUrl}
                       alt={l3(locale, service.nameFr, service.nameNl, service.nameEn)}

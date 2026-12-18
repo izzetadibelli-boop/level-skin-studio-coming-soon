@@ -118,7 +118,7 @@ export type SiteBundle = {
 
 const privacyFr = `## Responsable du traitement
 Level Skin Studio.
-En plein cœur de Bruxelles, juste en face de la Place de la Monnaie, 1000 Bruxelles, Belgique.
+Rue de l'Écuyer 5, 1000 Bruxelles, Belgique.
 Contact : info@levelskinstudio.be
 
 ## Données collectées
@@ -143,7 +143,7 @@ Pour exercer vos droits : info@levelskinstudio.be.`;
 
 const privacyNl = `## Verwerkingsverantwoordelijke
 Level Skin Studio.
-In het hart van Brussel, recht tegenover het Muntplein, 1000 Brussel, België.
+Rue de l'Écuyer 5, 1000 Brussel, België.
 Contact: info@levelskinstudio.be
 
 ## Welke gegevens
@@ -168,7 +168,7 @@ Voor uw rechten: info@levelskinstudio.be.`;
 
 const privacyEn = `## Controller
 Level Skin Studio.
-In the heart of Brussels, right across from Place de la Monnaie, 1000 Brussels, Belgium.
+Rue de l'Écuyer 5, 1000 Brussels, Belgium.
 Contact: info@levelskinstudio.be
 
 ## Data we collect
@@ -252,11 +252,11 @@ export const defaults: SiteBundle = {
       nl: "Een atelier voor gezichtszorg, bedacht als een stille en precieze pauze. Op afspraak, in het hart van Brussel.",
       en: "A facial studio, conceived as a precise and quiet pause. By appointment, in the heart of Brussels.",
     },
-    image: "/media/meso/melan-130.jpg",
+    image: "/media/meso/melan-tran3x.jpg",
     imageAlt: {
-      fr: "mesoprotech melan 130 pigment control, tenu en main",
-      nl: "mesoprotech melan 130 pigment control, in de hand",
-      en: "mesoprotech melan 130 pigment control, held in hand",
+      fr: "melan tran3x gel cream et concentrate mesoestetic",
+      nl: "melan tran3x gel cream en concentrate mesoestetic",
+      en: "melan tran3x gel cream and concentrate mesoestetic",
     },
   },
   about: {
@@ -279,10 +279,14 @@ export const defaults: SiteBundle = {
     },
   },
   contact: {
-    address: "En plein cœur de Bruxelles",
-    postalCity: "Juste en face de la Place de la Monnaie",
+    address: "Rue de l'Écuyer 5",
+    postalCity: "1000 Bruxelles",
     country: "Belgique",
-    addressNote: { fr: "", nl: "", en: "" },
+    addressNote: {
+      fr: "Juste en face de la Place de la Monnaie.",
+      nl: "Recht tegenover het Muntplein.",
+      en: "Right across from Place de la Monnaie.",
+    },
     // No phone, WhatsApp or Instagram details have been supplied yet: left empty so the site does not show placeholder contacts.
     phoneDisplay: "",
     phoneTel: "",
@@ -291,12 +295,8 @@ export const defaults: SiteBundle = {
     instagram: "",
     instagramHandle: "",
     mapEmbed:
-      "https://www.openstreetmap.org/export/embed.html?bbox=4.3460%2C50.8465%2C4.3600%2C50.8540&layer=mapnik&marker=50.8503%2C4.3530",
-    accessNote: {
-      fr: "En plein cœur de Bruxelles, juste en face de la Place de la Monnaie.",
-      nl: "In het hart van Brussel, recht tegenover het Muntplein.",
-      en: "In the heart of Brussels, right across from Place de la Monnaie.",
-    },
+      "https://www.openstreetmap.org/export/embed.html?bbox=4.3462%2C50.8458%2C4.3602%2C50.8533&layer=mapnik&marker=50.8495%2C4.3532",
+    accessNote: { fr: "", nl: "", en: "" },
   },
   testimonials: [
     {
@@ -333,7 +333,7 @@ export const defaults: SiteBundle = {
     eyebrow: ui.home.brandsEyebrow,
     title: ui.home.brandsTitle,
     text: ui.home.brandsText,
-    images: ["/media/meso/sun-pouch.jpg", "/media/meso/ha-densimatrix.jpg", "/media/meso/exopeptide.jpg", "/media/meso/skin-balance.jpg"],
+    images: ["/media/meso/exopeptide.jpg", "/media/meso/blemiderm.jpg", "/media/meso/purifying-mousse.jpg", "/media/meso/skin-balance.jpg"],
   },
   categoryBlocks: Object.entries(categoryNotes).map(([matchFr, note]) => ({
     matchFr,

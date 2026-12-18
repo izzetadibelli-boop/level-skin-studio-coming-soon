@@ -124,7 +124,7 @@ export const ui = {
     email: { fr: "E-mail", nl: "E-mail", en: "Email" },
     whatsapp: { fr: "Écrire sur WhatsApp", nl: "Schrijven via WhatsApp", en: "Message on WhatsApp" },
     instagram: { fr: "Instagram", nl: "Instagram", en: "Instagram" },
-    map: { fr: "Carte — Place de la Monnaie, Bruxelles", nl: "Kaart — Muntplein, Brussel", en: "Map — Place de la Monnaie, Brussels" },
+    map: { fr: "Carte — Rue de l'Écuyer 5, Bruxelles", nl: "Kaart — Rue de l'Écuyer 5, Brussel", en: "Map — Rue de l'Écuyer 5, Brussels" },
     hours: { fr: "Ouverture", nl: "Openingsuren", en: "Opening hours" },
     closed: { fr: "Fermé", nl: "Gesloten", en: "Closed" },
   },

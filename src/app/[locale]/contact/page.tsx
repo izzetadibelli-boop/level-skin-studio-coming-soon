@@ -67,7 +67,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           ) : null}
         </div>
         ) : null}
-        <p className="mt-8 max-w-md text-sm leading-relaxed text-mute">{contact.accessNote[locale]}</p>
+        {contact.accessNote[locale] ? <p className="mt-8 max-w-md text-sm leading-relaxed text-mute">{contact.accessNote[locale]}</p> : null}
         {ordered.length > 0 ? (
         <>
         <h2 className="mt-12 font-serif text-3xl">{content.copy.contactPage.hours[locale]}</h2>

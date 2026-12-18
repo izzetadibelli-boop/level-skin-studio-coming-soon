@@ -19,14 +19,16 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
     prisma.galleryImage.findMany({ orderBy: { sortOrder: "asc" } }),
     getContent(),
   ]);
+  const seen = new Set<string>();
+  const uniqueImages = images.filter((image) => (seen.has(image.url) ? false : (seen.add(image.url), true)));
   return (
     <div className="mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6 md:pt-20">
       <p className="eyebrow">{content.copy.nav.gallery[locale]}</p>
       <h1 className="mt-3 font-serif text-4xl sm:text-5xl xl:text-7xl">{content.copy.home.gallery[locale]}</h1>
       <p className="mt-6 max-w-xl text-mute">{content.copy.galleryPage.lede[locale]}</p>
-      {images.length === 0 ? <p className="mt-12">{content.copy.galleryPage.empty[locale]}</p> : null}
+      {uniqueImages.length === 0 ? <p className="mt-12">{content.copy.galleryPage.empty[locale]}</p> : null}
       <div className="mt-12 grid gap-6 md:grid-cols-2">
-        {images.map((image) => (
+        {uniqueImages.map((image) => (
           <SmartImage key={image.id} src={image.url} alt={l3(locale, image.altFr, image.altNl, image.altEn)} sizes="(min-width: 768px) 46vw, 100vw" />
         ))}
       </div>
