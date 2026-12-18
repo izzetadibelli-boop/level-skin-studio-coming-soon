@@ -76,7 +76,11 @@ export function SiteHeader({
           href={hrefFor(item)}
           hrefLang={item}
           onClick={() => {
-            document.cookie = `lss_locale=${item};path=/;max-age=31536000;samesite=lax`;
+            try {
+              document.cookie = `lss_locale=${item};path=/;max-age=31536000;samesite=lax`;
+            } catch {
+              /* cookies blocked */
+            }
             setOpen(false);
           }}
           className={`inline-flex h-11 w-11 items-center justify-center ${item === locale ? "text-ink" : "text-mute hover:text-ink"}`}
