@@ -1,5 +1,5 @@
 import { ui, type L10n } from "./i18n";
-import { categoryNotes } from "./menu";
+import { officialCategoryBlocks, officialServicesCopy } from "./official-catalog";
 
 export type Testimonial = { name: string; role: L10n; quote: L10n };
 
@@ -31,7 +31,7 @@ export type SiteBundle = {
     nav: Record<"home" | "services" | "about" | "gallery" | "contact" | "book" | "signIn" | "myAccount" | "adminLink" | "logout" | "menu" | "close", L10n>;
     footer: Record<"visit" | "hours" | "legal" | "rights" | "note" | "privacy", L10n>;
     home: Record<"book" | "discover" | "servicesEyebrow" | "servicesTitle" | "allServices" | "stories" | "gallery" | "seeGallery" | "ctaTitle" | "ctaText", L10n>;
-    servicesPage: Record<"lede" | "book" | "consult" | "empty" | "concerns", L10n>;
+    servicesPage: Record<"brand" | "tagline" | "lede" | "book" | "consult" | "empty" | "concerns" | "closing1" | "closing2", L10n>;
     aboutPage: Record<"team" | "teamLede", L10n>;
     galleryPage: Record<"lede" | "empty", L10n>;
     contactPage: Record<"lede" | "phone" | "email" | "whatsapp" | "hours" | "closed" | "map", L10n>;
@@ -338,12 +338,7 @@ export const defaults: SiteBundle = {
     text: ui.home.brandsText,
     images: ["/media/meso/exopeptide.jpg", "/media/meso/blemiderm.jpg", "/media/meso/purifying-mousse.jpg", "/media/meso/skin-balance.jpg"],
   },
-  categoryBlocks: Object.entries(categoryNotes).map(([matchFr, note]) => ({
-    matchFr,
-    kicker: note.kicker ?? { fr: "", nl: "", en: "" },
-    intro: note.intro ?? { fr: "", nl: "", en: "" },
-    note: note.note ?? { fr: "", nl: "", en: "" },
-  })),
+  categoryBlocks: officialCategoryBlocks.map((block) => ({ ...block })),
   copy: {
     nav: {
       home: ui.nav.home,
@@ -380,7 +375,9 @@ export const defaults: SiteBundle = {
       ctaText: ui.home.ctaText,
     },
     servicesPage: {
-      lede: ui.services.lede,
+      brand: officialServicesCopy.brand,
+      tagline: officialServicesCopy.tagline,
+      lede: officialServicesCopy.lede,
       book: ui.services.book,
       consult: ui.services.consult,
       empty: ui.services.empty,
@@ -389,6 +386,8 @@ export const defaults: SiteBundle = {
         nl: "Voor huiden die het volgende vertonen:",
         en: "For skin that presents:",
       },
+      closing1: officialServicesCopy.closing1,
+      closing2: officialServicesCopy.closing2,
     },
     aboutPage: { team: ui.about.team, teamLede: ui.about.teamLede },
     galleryPage: { lede: ui.gallery.lede, empty: ui.gallery.empty },

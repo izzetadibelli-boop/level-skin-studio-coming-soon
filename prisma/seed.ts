@@ -1,4 +1,5 @@
 import { applyPreviewAccounts } from "../src/lib/preview-accounts";
+import { syncOfficialCatalog } from "../src/lib/official-sync";
 import { prisma } from "../src/lib/prisma";
 import { seed } from "../src/lib/seed";
 
@@ -11,6 +12,8 @@ async function main() {
     await applyPreviewAccounts();
     console.log("Level Skin Studio already seeded; ensured owner admin.");
   }
+  const sync = await syncOfficialCatalog();
+  console.log("Official services sync:", JSON.stringify(sync));
 }
 
 main()

@@ -115,9 +115,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   <span />
                 )}
                 <div>
-                  {note?.kicker ? <p className="eyebrow">{note.kicker[locale]}</p> : null}
+                  {note?.kicker?.[locale] ? <p className="eyebrow">{note.kicker[locale]}</p> : null}
                   <h3 className="mt-2 font-serif text-2xl leading-tight sm:text-3xl md:text-4xl">{l3(locale, first.categoryFr, first.categoryNl, first.categoryEn)}</h3>
-                  {note?.intro ? <p className="mt-4 max-w-xl text-sm leading-relaxed text-mute">{note.intro[locale]}</p> : null}
+                  {note?.intro?.[locale] ? <p className="mt-4 max-w-xl text-sm leading-relaxed text-mute">{note.intro[locale]}</p> : null}
                   <ol className="mt-6 divide-y divide-line border-y border-line">
                     {list.map((service, index) => (
                       <li key={service.id}>
@@ -129,7 +129,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                       </li>
                     ))}
                   </ol>
-                  {note?.note ? <p className="mt-4 text-sm text-mute">{note.note[locale]}</p> : null}
+                  {note?.note?.[locale] ? <p className="mt-4 text-sm text-mute">{note.note[locale]}</p> : null}
                 </div>
               </article>
             );

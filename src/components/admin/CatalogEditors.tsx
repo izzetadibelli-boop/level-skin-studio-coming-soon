@@ -99,7 +99,7 @@ export function ServicesAdmin({
               <button type="button" className="text-left" onClick={() => edit(service.id)}>
                 <span className="block font-serif text-2xl">{service.nameFr}</span>
                 <span className="text-sm text-mute">
-                  {(service.priceCents / 100).toFixed(0)} € · {service.durationMin} min {!service.active ? "· inactif" : ""}
+                  {service.priceCents > 0 ? `${(service.priceCents / 100).toFixed(0)} € · ${service.durationMin} min` : "Sur consultation"} {!service.active ? "· inactif" : ""}
                 </span>
               </button>
               <button

@@ -1,0 +1,190 @@
+// Official Level Skin Studio treatment menu (owner's text, December 2026).
+// French copy is verbatim from the studio. NL/EN are translations.
+// priceCents 0 = no price published (the site shows "Sur consultation").
+// durationMin is an internal booking default only; it is not displayed publicly while no price is set.
+
+export type OfficialService = {
+  slug: string;
+  categoryFr: string; categoryNl: string; categoryEn: string;
+  nameFr: string; nameNl: string; nameEn: string;
+  descriptionFr: string; descriptionNl: string; descriptionEn: string;
+  pointsFr: string; pointsNl: string; pointsEn: string;
+  priceCents: number; durationMin: number; imageUrl: string; featured: boolean; sortOrder: number;
+};
+
+export const officialServices: OfficialService[] = [
+  {
+    slug: "purification-profonde",
+    categoryFr: "01. Soins du visage", categoryNl: "01. Gezichtsbehandelingen", categoryEn: "01. Facial treatments",
+    nameFr: "Purification profonde",
+    nameNl: "Diepe zuivering",
+    nameEn: "Deep purification",
+    descriptionFr: "Un soin complet associant l’hydradermabrasion, le vapozone et l’extraction manuelle des comédons. Il permet de nettoyer la peau en profondeur, de désobstruer les pores, d’éliminer les impuretés et d’affiner le grain de peau.",
+    descriptionNl: "Een complete behandeling die hydradermabrasie, vapozone en manuele extractie van comedonen combineert. Ze reinigt de huid in de diepte, ontstopt de poriën, verwijdert onzuiverheden en verfijnt de huidtextuur.",
+    descriptionEn: "A complete treatment combining hydradermabrasion, vapozone and manual comedone extraction. It cleanses the skin in depth, unclogs the pores, removes impurities and refines the skin’s texture.",
+    pointsFr: "", pointsNl: "", pointsEn: "",
+    priceCents: 0,
+    durationMin: 60,
+    imageUrl: "/media/meso/purifying-mousse.jpg",
+    featured: true,
+    sortOrder: 1,
+  },
+  {
+    slug: "glass-skin",
+    categoryFr: "01. Soins du visage", categoryNl: "01. Gezichtsbehandelingen", categoryEn: "01. Facial treatments",
+    nameFr: "Glass Skin – Hydratation & éclat intense",
+    nameNl: "Glass Skin – Intense hydratatie & glans",
+    nameEn: "Glass Skin – Intense hydration & radiance",
+    descriptionFr: "Un soin haute performance associant la technologie EsthéSkin®, le Jet Air Peel à la vitamine C 20 %, l’acide hyaluronique et un masque hydratant intensif.\n\nUn véritable concentré d’hydratation et de luminosité pour une peau visiblement repulpée, lisse et éclatante, avec un effet « peau de verre ».",
+    descriptionNl: "Een high-performance behandeling die de EsthéSkin®-technologie, de Jet Air Peel met 20 % vitamine C, hyaluronzuur en een intensief hydraterend masker combineert.\n\nEen echt concentraat van hydratatie en luminositeit voor een zichtbaar vollere, gladde en stralende huid, met een “glass skin”-effect.",
+    descriptionEn: "A high-performance treatment combining EsthéSkin® technology, the Jet Air Peel with 20% vitamin C, hyaluronic acid and an intensive hydrating mask.\n\nA true concentrate of hydration and luminosity for visibly plumper, smoother and more radiant skin, with a “glass skin” effect.",
+    pointsFr: "", pointsNl: "", pointsEn: "",
+    priceCents: 0,
+    durationMin: 60,
+    imageUrl: "/media/meso/ha-densimatrix.jpg",
+    featured: true,
+    sortOrder: 2,
+  },
+  {
+    slug: "soin-signature-level",
+    categoryFr: "01. Soins du visage", categoryNl: "01. Gezichtsbehandelingen", categoryEn: "01. Facial treatments",
+    nameFr: "Soin Signature Level",
+    nameNl: "Signature Level-behandeling",
+    nameEn: "Level Signature Treatment",
+    descriptionFr: "Notre soin premium entièrement personnalisé, associant la technologie EsthéSkin®, les actifs professionnels Mesoestetic® et la thérapie LED.\n\nUne expérience complète et sur mesure, ciblant les préoccupations spécifiques de votre peau : déshydratation, imperfections, manque d’éclat, signes de l’âge ou perte de fermeté.",
+    descriptionNl: "Onze premiumbehandeling, volledig op maat, die de EsthéSkin®-technologie, de professionele werkstoffen van Mesoestetic® en ledtherapie combineert.\n\nEen complete ervaring op maat, gericht op de specifieke behoeften van uw huid: uitdroging, onzuiverheden, gebrek aan uitstraling, tekenen van veroudering of verlies van stevigheid.",
+    descriptionEn: "Our premium treatment, fully personalised, combining EsthéSkin® technology, professional Mesoestetic® actives and LED therapy.\n\nA complete, tailor-made experience targeting your skin’s specific concerns: dehydration, blemishes, lack of radiance, signs of ageing or loss of firmness.",
+    pointsFr: "", pointsNl: "", pointsEn: "",
+    priceCents: 0,
+    durationMin: 60,
+    imageUrl: "/media/meso/exopeptide.jpg",
+    featured: true,
+    sortOrder: 3,
+  },
+  {
+    slug: "soin-anti-imperfections",
+    categoryFr: "02. Peelings professionnels", categoryNl: "02. Professionele peelings", categoryEn: "02. Professional peels",
+    nameFr: "Soin anti-imperfections",
+    nameNl: "Behandeling tegen onzuiverheden",
+    nameEn: "Blemish-control treatment",
+    descriptionFr: "Un peeling associé à la thérapie LED, ciblant les imperfections, les excès de sébum, les pores obstrués et les irrégularités du grain de peau. Idéal pour les peaux à tendance acnéique.",
+    descriptionNl: "Een peeling in combinatie met ledtherapie, gericht op onzuiverheden, overtollig talg, verstopte poriën en een onregelmatige huidtextuur. Ideaal voor een huid met neiging tot acne.",
+    descriptionEn: "A peel combined with LED therapy, targeting blemishes, excess sebum, clogged pores and uneven skin texture. Ideal for acne-prone skin.",
+    pointsFr: "", pointsNl: "", pointsEn: "",
+    priceCents: 0,
+    durationMin: 60,
+    imageUrl: "/media/meso/blemiderm.jpg",
+    featured: false,
+    sortOrder: 4,
+  },
+  {
+    slug: "soin-anti-taches-uniformite",
+    categoryFr: "02. Peelings professionnels", categoryNl: "02. Professionele peelings", categoryEn: "02. Professional peels",
+    nameFr: "Soin anti-taches & uniformité",
+    nameNl: "Behandeling tegen pigmentvlekken & egale teint",
+    nameEn: "Dark spot & even tone treatment",
+    descriptionFr: "Un peeling associé à la thérapie LED, conçu pour atténuer l’apparence des taches pigmentaires, uniformiser le teint et raviver sa luminosité.",
+    descriptionNl: "Een peeling in combinatie met ledtherapie, ontwikkeld om pigmentvlekken zichtbaar te verminderen, de teint egaler te maken en de uitstraling nieuw leven in te blazen.",
+    descriptionEn: "A peel combined with LED therapy, designed to reduce the appearance of pigmentation spots, even out the complexion and restore its radiance.",
+    pointsFr: "", pointsNl: "", pointsEn: "",
+    priceCents: 0,
+    durationMin: 60,
+    imageUrl: "/media/meso/melan-tran3x.jpg",
+    featured: false,
+    sortOrder: 5,
+  },
+  {
+    slug: "soin-anti-age-fermete",
+    categoryFr: "02. Peelings professionnels", categoryNl: "02. Professionele peelings", categoryEn: "02. Professional peels",
+    nameFr: "Soin anti-âge & fermeté",
+    nameNl: "Anti-agingbehandeling & stevigheid",
+    nameEn: "Anti-ageing & firmness treatment",
+    descriptionFr: "Un peeling associé à la thérapie LED, ciblant les rides, les ridules et la perte de fermeté pour une peau visiblement plus lisse, tonique et revitalisée.",
+    descriptionNl: "Een peeling in combinatie met ledtherapie, gericht op rimpels, fijne lijntjes en verlies van stevigheid, voor een zichtbaar gladdere, stevigere en gerevitaliseerde huid.",
+    descriptionEn: "A peel combined with LED therapy, targeting wrinkles, fine lines and loss of firmness for visibly smoother, firmer and revitalised skin.",
+    pointsFr: "", pointsNl: "", pointsEn: "",
+    priceCents: 0,
+    durationMin: 60,
+    imageUrl: "/media/meso/sun-pouch.jpg",
+    featured: false,
+    sortOrder: 6,
+  },
+  {
+    slug: "soin-renouvellement-cutane",
+    categoryFr: "02. Peelings professionnels", categoryNl: "02. Professionele peelings", categoryEn: "02. Professional peels",
+    nameFr: "Soin renouvellement cutané",
+    nameNl: "Huidvernieuwende behandeling",
+    nameEn: "Skin renewal treatment",
+    descriptionFr: "Un peeling associé à la thérapie LED, favorisant le renouvellement cutané et l’amélioration de la texture de la peau, de son éclat et de l’uniformité du teint.",
+    descriptionNl: "Een peeling in combinatie met ledtherapie die de huidvernieuwing stimuleert en de textuur, de uitstraling en de egaliteit van de teint verbetert.",
+    descriptionEn: "A peel combined with LED therapy, promoting skin renewal and improving the skin’s texture, radiance and evenness of tone.",
+    pointsFr: "", pointsNl: "", pointsEn: "",
+    priceCents: 0,
+    durationMin: 60,
+    imageUrl: "/media/meso/cleansing-range.jpg",
+    featured: false,
+    sortOrder: 7,
+  },
+  {
+    slug: "soin-regeneration-cutanee",
+    categoryFr: "03. Microneedling", categoryNl: "03. Microneedling", categoryEn: "03. Microneedling",
+    nameFr: "Soin régénération cutanée",
+    nameNl: "Huidregenererende behandeling",
+    nameEn: "Skin regeneration treatment",
+    descriptionFr: "Un traitement associant le microneedling, les actifs professionnels Mesoestetic® et la thérapie LED pour améliorer la qualité, la texture et l’apparence générale de la peau.\n\nTrois protocoles personnalisés sont proposés selon vos préoccupations cutanées :\n- Anti-âge : cible les rides, les ridules et les signes du vieillissement cutané.\n- Anti-taches : cible les taches pigmentaires, l’hyperpigmentation et les irrégularités du teint.\n- Fermeté : cible la perte de tonicité, de fermeté et d’élasticité.\n\nLe protocole et les actifs sont sélectionnés par votre spécialiste après une analyse de votre peau.",
+    descriptionNl: "Een behandeling die microneedling, de professionele werkstoffen van Mesoestetic® en ledtherapie combineert om de kwaliteit, de textuur en het algemene uitzicht van de huid te verbeteren.\n\nEr worden drie persoonlijke protocollen aangeboden, afhankelijk van uw huidbehoeften:\n- Anti-aging: gericht op rimpels, fijne lijntjes en tekenen van huidveroudering.\n- Pigmentvlekken: gericht op pigmentvlekken, hyperpigmentatie en een ongelijkmatige teint.\n- Stevigheid: gericht op verlies van toniciteit, stevigheid en elasticiteit.\n\nHet protocol en de werkstoffen worden door uw specialist gekozen na een analyse van uw huid.",
+    descriptionEn: "A treatment combining microneedling, professional Mesoestetic® actives and LED therapy to improve the quality, texture and overall appearance of the skin.\n\nThree personalised protocols are offered depending on your skin concerns:\n- Anti-ageing: targets wrinkles, fine lines and signs of skin ageing.\n- Dark spots: targets pigmentation spots, hyperpigmentation and uneven skin tone.\n- Firmness: targets loss of tone, firmness and elasticity.\n\nThe protocol and actives are selected by your specialist after an analysis of your skin.",
+    pointsFr: "", pointsNl: "", pointsEn: "",
+    priceCents: 0,
+    durationMin: 60,
+    imageUrl: "/media/meso/melan-130.jpg",
+    featured: false,
+    sortOrder: 8,
+  },
+  {
+    slug: "diagnostic-peau-personnalise",
+    categoryFr: "04. Analyse & consultation cutanée", categoryNl: "04. Huidanalyse & consultatie", categoryEn: "04. Skin analysis & consultation",
+    nameFr: "Diagnostic de peau personnalisé",
+    nameNl: "Persoonlijke huiddiagnose",
+    nameEn: "Personalised skin diagnosis",
+    descriptionFr: "Une analyse approfondie de votre peau permettant d’identifier ses besoins, de comprendre vos préoccupations et de vous orienter vers les soins et les produits les plus adaptés.\n\nUn accompagnement personnalisé pour construire une routine de soins adaptée à votre peau et à vos objectifs.",
+    descriptionNl: "Een grondige analyse van uw huid om haar behoeften te bepalen, uw huidzorgen te begrijpen en u te begeleiden naar de meest geschikte behandelingen en producten.\n\nPersoonlijke begeleiding bij het opbouwen van een verzorgingsroutine die past bij uw huid en uw doelen.",
+    descriptionEn: "An in-depth analysis of your skin to identify its needs, understand your concerns and guide you towards the most suitable treatments and products.\n\nPersonalised guidance to build a skincare routine adapted to your skin and your goals.",
+    pointsFr: "", pointsNl: "", pointsEn: "",
+    priceCents: 0,
+    durationMin: 60,
+    imageUrl: "/media/service-consult.jpg",
+    featured: false,
+    sortOrder: 9,
+  },
+];
+
+export const officialCategoryBlocks = [
+  { matchFr: "01. Soins du visage", kicker: { fr: "Technologie EsthéSkin® by Corpoderm", nl: "EsthéSkin®-technologie by Corpoderm", en: "EsthéSkin® technology by Corpoderm" }, intro: { fr: "", nl: "", en: "" }, note: { fr: "", nl: "", en: "" } },
+  { matchFr: "02. Peelings professionnels", kicker: { fr: "Expertise Mesoestetic®", nl: "Expertise Mesoestetic®", en: "Mesoestetic® expertise" }, intro: { fr: "", nl: "", en: "" }, note: { fr: "", nl: "", en: "" } },
+  { matchFr: "03. Microneedling", kicker: { fr: "Expertise Mesoestetic®", nl: "Expertise Mesoestetic®", en: "Mesoestetic® expertise" }, intro: { fr: "", nl: "", en: "" }, note: { fr: "", nl: "", en: "" } },
+  { matchFr: "04. Analyse & consultation cutanée", kicker: { fr: "", nl: "", en: "" }, intro: { fr: "", nl: "", en: "" }, note: { fr: "", nl: "", en: "" } },
+];
+
+export const officialServicesCopy = {
+  brand: { fr: "LEVEL SKIN STUDIO", nl: "LEVEL SKIN STUDIO", en: "LEVEL SKIN STUDIO" },
+  tagline: { fr: "Take your skin to the next level.", nl: "Take your skin to the next level.", en: "Take your skin to the next level." },
+  lede: {
+    fr: "Chaque peau est unique. Votre soin aussi. Chez Level Skin Studio, nous associons technologies esthétiques et expertise cutanée pour vous proposer des soins personnalisés, adaptés aux besoins de votre peau.",
+    nl: "Elke huid is uniek. Uw behandeling ook. Bij Level Skin Studio combineren we esthetische technologieën met huidspecialisatie om u behandelingen op maat aan te bieden, afgestemd op de behoeften van uw huid.",
+    en: "Every skin is unique. So is your treatment. At Level Skin Studio, we combine aesthetic technologies with skin expertise to offer you personalised treatments, tailored to the needs of your skin.",
+  },
+  closing1: {
+    fr: "Tous nos soins sont adaptés aux besoins et à la sensibilité de votre peau. La thérapie LED est intégrée aux prestations concernées lorsque le protocole le permet.",
+    nl: "Al onze behandelingen worden afgestemd op de behoeften en de gevoeligheid van uw huid. Ledtherapie wordt in de betreffende behandelingen opgenomen wanneer het protocol dat toelaat.",
+    en: "All our treatments are adapted to the needs and sensitivity of your skin. LED therapy is included in the relevant treatments whenever the protocol allows.",
+  },
+  closing2: {
+    fr: "Vous ne savez pas quel soin choisir ? Nous vous accompagnons dans le choix du traitement le plus adapté à votre peau.",
+    nl: "Weet u niet welke behandeling u moet kiezen? Wij helpen u graag bij het kiezen van de behandeling die het best bij uw huid past.",
+    en: "Not sure which treatment to choose? We will help you choose the treatment best suited to your skin.",
+  },
+};
+
+/** Bump when the official menu changes and must be re-applied once to existing databases. */
+export const OFFICIAL_CATALOG_VERSION = "official-services-2026-12-24";
