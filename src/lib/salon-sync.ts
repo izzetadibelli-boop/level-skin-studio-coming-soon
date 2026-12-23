@@ -85,3 +85,29 @@ export async function syncAboutMe() {
   });
   return { applied: true, created: !row };
 }
+
+const GALLERY_CLEAN_KEY = "galleryCleanupVersion";
+const GALLERY_CLEAN_VERSION = "gallery-no-portraits-2026-12-24-v5";
+
+/** Gallery rows removed once (owner: gallery = salon / product photos only). Files stay in public/media. */
+const GALLERY_REMOVE = [
+  "/media/salon-rituel-vapeur.jpg",
+  "/media/studio/portrait.jpg",
+  "/media/le-studio-portrait.jpg",
+  "/media/le-studio.jpg",
+  "/media/busra-portrait.jpg",
+  "/media/meso/melan-130.jpg",
+  "/media/meso/sun-mist.jpg",
+];
+
+export async function syncGalleryCleanup() {
+  const marker = await prisma.siteContent.findUnique({ where: { key: GALLERY_CLEAN_KEY } });
+  if (marker?.value === JSON.stringify(GALLERY_CLEAN_VERSION)) return { applied: false };
+  const res = await prisma.galleryImage.deleteMany({ where: { url: { in: GALLERY_REMOVE } } });
+  await prisma.siteContent.upsert({
+    where: { key: GALLERY_CLEAN_KEY },
+    update: { value: JSON.stringify(GALLERY_CLEAN_VERSION) },
+    create: { key: GALLERY_CLEAN_KEY, value: JSON.stringify(GALLERY_CLEAN_VERSION) },
+  });
+  return { applied: true, removed: res.count };
+}

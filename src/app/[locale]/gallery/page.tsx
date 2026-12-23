@@ -51,17 +51,24 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
     getContent(),
   ]);
   const labels = LABELS[locale];
-  // Display mapping only (gallery rows stay editable in /admin/gallery):
-  // the earlier studio portrait row shows the new vertical Le Studio portrait.
-  const studioPortrait = "/media/le-studio-portrait.jpg";
+  // Owner request: the gallery shows only salon / interior / equipment / product photos,
+  // never photos of Büşra. The portrait rows stay in the DB (admin-managed) but are not displayed.
+  const EXCLUDED = new Set([
+    "/media/studio/portrait.jpg",
+    "/media/le-studio-portrait.jpg",
+    "/media/le-studio.jpg",
+    "/media/salon-rituel-vapeur.jpg",
+    "/media/busra-portrait.jpg",
+    "/media/meso/melan-130.jpg",
+    "/media/meso/sun-mist.jpg",
+  ]);
   const seen = new Set<string>();
   const items: GalleryItem[] = [];
   for (const image of images) {
-    const url = image.url === "/media/studio/portrait.jpg" ? studioPortrait : image.url;
-    if (seen.has(url)) continue;
+    const url = image.url;
+    if (EXCLUDED.has(url) || seen.has(url)) continue;
     seen.add(url);
-    const isStudio =
-      url === studioPortrait || url.startsWith("/media/studio/") || url.startsWith("/media/salon-") || url === "/media/studio-bg.jpg" || url === "/media/le-studio.jpg";
+    const isStudio = url.startsWith("/media/salon-") || url.startsWith("/media/studio/") || url === "/media/studio-bg.jpg";
     const isMeso = url.includes("/media/meso/");
     const group = isStudio ? "studio" : isMeso ? "meso" : "soins";
     const [w, h] = DIMS[url] ?? [1200, 1200];
@@ -76,15 +83,8 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
       groupLabel: group === "studio" ? labels.studio : group === "meso" ? labels.meso : labels.soins,
     });
   }
-  // Feature the wide studio shot (LEVEL Skin Studio wall & mesoestetic shelves) when not already present.
-  if (!seen.has("/media/le-studio.jpg")) {
-    seen.add("/media/le-studio.jpg");
-    const cap = { fr: "Level Skin Studio, Bruxelles", nl: "Level Skin Studio, Brussel", en: "Level Skin Studio, Brussels" }[locale];
-    items.push({ id: "studio-wide", src: "/media/le-studio.jpg", alt: cap, caption: cap, w: 1800, h: 1200, group: "studio", groupLabel: labels.studio });
-  }
-  // Editorial rhythm: studio photographs first (portrait, wide studio shot, salon photos), then products.
-  const rank = (item: GalleryItem) =>
-    item.src === studioPortrait ? 0 : item.src === "/media/le-studio.jpg" ? 1 : item.src.startsWith("/media/salon-") ? 2 : item.group === "studio" ? 3 : 4;
+  // Salon photograph first, then the product photographs.
+  const rank = (item: GalleryItem) => (item.src.startsWith("/media/salon-") ? 0 : item.group === "studio" ? 1 : 2);
   items.sort((a, b) => rank(a) - rank(b));
 
   return (

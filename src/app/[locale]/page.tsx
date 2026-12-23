@@ -45,7 +45,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     if (first?.imageUrl) shownOnHome.add(first.imageUrl);
   }
   const brandImages = content.brands.images.filter((src) => (shownOnHome.has(src) ? false : (shownOnHome.add(src), true)));
+  const portraitUrls = new Set([
+    "/media/studio/portrait.jpg",
+    "/media/le-studio-portrait.jpg",
+    "/media/le-studio.jpg",
+    "/media/salon-rituel-vapeur.jpg",
+    "/media/busra-portrait.jpg",
+    "/media/meso/melan-130.jpg",
+    "/media/meso/sun-mist.jpg",
+  ]);
   const homeGallery = gallery
+    .filter((image) => !portraitUrls.has(image.url))
     .filter((image) => (shownOnHome.has(image.url) ? false : (shownOnHome.add(image.url), true)))
     .slice(0, 3);
   const jsonLd = {
@@ -273,7 +283,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {homeGallery.map((image) => (
               <Link key={image.id} href={"/" + locale + "/gallery"} className="lss-reveal lux-frame group block">
-                <SmartImage src={image.url === "/media/studio/portrait.jpg" ? "/media/le-studio.jpg" : image.url} alt={l3(locale, image.altFr, image.altNl, image.altEn)} sizes="(min-width: 768px) 30vw, 100vw" />
+                <SmartImage src={image.url} alt={l3(locale, image.altFr, image.altNl, image.altEn)} sizes="(min-width: 768px) 30vw, 100vw" />
               </Link>
             ))}
           </div>

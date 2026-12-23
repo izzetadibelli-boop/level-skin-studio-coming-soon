@@ -4,13 +4,8 @@ const LOCALES = ["fr", "nl", "en"];
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
-  if (pathname === "/") {
-    const preferred = req.cookies.get("lss_locale")?.value;
-    const locale = preferred === "nl" || preferred === "en" ? preferred : "fr";
-    const url = req.nextUrl.clone();
-    url.pathname = `/${locale}`;
-    return NextResponse.redirect(url);
-  }
+  // "/" renders the luxury welcome page (no locale redirect).
+  if (pathname === "/") return NextResponse.next();
   const seg = pathname.split("/")[1];
   if (!LOCALES.includes(seg)) {
     const url = req.nextUrl.clone();

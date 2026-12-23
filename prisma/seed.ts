@@ -4,7 +4,7 @@ import { syncAboutText } from "../src/lib/about-sync";
 import { syncOfficialPrices } from "../src/lib/prices-sync";
 import { syncLedTherapy } from "../src/lib/led-sync";
 import { syncAboutTitle } from "../src/lib/about-title-sync";
-import { syncGallerySalon, syncAboutMe } from "../src/lib/salon-sync";
+import { syncGallerySalon, syncAboutMe, syncGalleryCleanup } from "../src/lib/salon-sync";
 import { prisma } from "../src/lib/prisma";
 import { seed } from "../src/lib/seed";
 
@@ -29,6 +29,7 @@ async function main() {
   console.log("About title sync:", JSON.stringify(titleSync));
   console.log("Gallery salon sync:", JSON.stringify(await syncGallerySalon()));
   console.log("About me sync:", JSON.stringify(await syncAboutMe()));
+  console.log("Gallery cleanup:", JSON.stringify(await syncGalleryCleanup()));
 }
 
 main()
