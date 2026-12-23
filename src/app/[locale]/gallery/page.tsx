@@ -88,7 +88,7 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
   items.sort((a, b) => rank(a) - rank(b));
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-24 pt-12 sm:px-6 md:pt-20">
+    <div className="mx-auto max-w-6xl px-4 pb-28 pt-12 sm:px-6 md:pt-20">
       <p className="rise eyebrow eyebrow-dash">{content.copy.nav.gallery[locale]}</p>
       <h1 className="rise rise-delay mt-5 font-serif text-4xl sm:text-5xl xl:text-7xl">{content.copy.home.gallery[locale]}</h1>
       <span className="lux-rule mt-7" aria-hidden="true" />

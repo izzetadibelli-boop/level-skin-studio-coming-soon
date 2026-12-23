@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { IconChevronLeft, IconChevronRight, IconClose, IconExpand } from "@/components/public/LuxuryIcons";
 
@@ -36,6 +36,35 @@ export function GalleryShowcase({ items, labels }: { items: GalleryItem[]; label
   const touchX = useRef<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  // Safari-safe masonry: CSS Grid with 1px auto-rows; each card spans as many rows as its
+  // natural height (+ gap), so columns pack tightly without CSS multi-column layout.
+  useLayoutEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const items = Array.from(grid.children) as HTMLElement[];
+    const layout = () => {
+      for (const item of items) {
+        const mb = parseFloat(getComputedStyle(item).marginBottom) || 0;
+        item.style.gridRowEnd = `span ${Math.ceil(item.getBoundingClientRect().height + mb)}`;
+      }
+    };
+    layout();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(layout) : null;
+    if (ro) {
+      ro.observe(grid);
+      for (const item of items) ro.observe(item);
+    }
+    const imgs = Array.from(grid.querySelectorAll("img"));
+    for (const img of imgs) img.addEventListener("load", layout);
+    window.addEventListener("resize", layout);
+    return () => {
+      ro?.disconnect();
+      for (const img of imgs) img.removeEventListener("load", layout);
+      window.removeEventListener("resize", layout);
+    };
+  }, [visible]);
 
   const show = (index: number) => {
     lastFocus.current = document.activeElement as HTMLElement;
@@ -58,14 +87,17 @@ export function GalleryShowcase({ items, labels }: { items: GalleryItem[]; label
       else if (e.key === "ArrowLeft") step(-1);
     };
     document.addEventListener("keydown", onKey);
-    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     closeRef.current?.focus();
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = "";
     };
   }, [open, close, step]);
+
+  useEffect(() => () => {
+    document.body.style.overflow = "";
+  }, []);
 
   const current = open === null ? null : visible[open];
 
@@ -90,7 +122,7 @@ export function GalleryShowcase({ items, labels }: { items: GalleryItem[]; label
         </div>
       ) : null}
 
-      <div className="gal-grid" key={filter}>
+      <div className="gal-grid" key={filter} ref={gridRef}>
         {visible.map((item, index) => (
           <figure key={item.id} className="gal-item lss-reveal" style={{ ["--lss-delay" as string]: `${(index % 3) * 90}ms` }}>
             <button type="button" className="gal-frame" onClick={() => show(index)} aria-label={`${labels.open} — ${item.caption || item.alt}`}>
@@ -99,7 +131,7 @@ export function GalleryShowcase({ items, labels }: { items: GalleryItem[]; label
                 alt={item.alt}
                 width={item.w}
                 height={item.h}
-                loading={index < 3 ? "eager" : "lazy"}
+                loading="eager"
                 decoding="async"
                 className="gal-img"
               />

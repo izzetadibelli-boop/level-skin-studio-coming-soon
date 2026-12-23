@@ -51,7 +51,6 @@ export default async function LocaleLayout({
         />
       </div>
       <LuxuryMotion />
-      <LuxuryMotion />
       <div className="site-shell">
       <CopyProvider copy={content.copy}>
       <SiteHeader
