@@ -8,6 +8,7 @@ export type SiteBundle = {
   background: { image: string; opacity: number; blur: number };
   hero: { eyebrow: L10n; title: L10n; subtitle: L10n; image: string; imageAlt: L10n };
   about: { eyebrow: L10n; title: L10n; body: L10n; image: string; imageAlt: L10n };
+  aboutMe: { eyebrow: L10n; title: L10n; body: L10n; image: string; imageAlt: L10n };
   contact: {
     address: string;
     postalCity: string;
@@ -265,14 +266,14 @@ export const defaults: SiteBundle = {
   about: {
     eyebrow: { fr: "Le studio", nl: "Het atelier", en: "The studio" },
     title: {
-      fr: "Moins de bruit. Plus de peau.",
-      nl: "Minder ruis. Meer huid.",
-      en: "Less noise. More skin.",
+      fr: "Le Studio",
+      nl: "Le Studio",
+      en: "Le Studio",
     },
     body: {
-      fr: "En plein cœur de Bruxelles, juste en face de la Place de la Monnaie, Level Skin Studio arrive bientôt !\n\nUn nouvel endroit où prendre soin de votre peau, découvrir des soins adaptés à vos besoins et profiter d’un vrai moment pour vous.\n\nOn a hâte de vous accueillir !\n\nTake your skin to the next level.",
-      nl: "In het hart van Brussel, recht tegenover het Muntplein, opent Level Skin Studio binnenkort!\n\nEen nieuwe plek om voor uw huid te zorgen, behandelingen te ontdekken die bij uw behoeften passen en te genieten van een echt moment voor uzelf.\n\nWe kijken ernaar uit u te verwelkomen!\n\nTake your skin to the next level.",
-      en: "In the heart of Brussels, right across from Place de la Monnaie, Level Skin Studio is coming soon!\n\nA new place to care for your skin, discover treatments tailored to your needs and enjoy a true moment for yourself.\n\nWe look forward to welcoming you!\n\nTake your skin to the next level.",
+      fr: "En plein cœur de Bruxelles, face à la Place de la Monnaie, Level Skin Studio vous accueille au premier étage, dans un espace privé et intimiste, à l’abri de l’agitation urbaine.\n\nUn véritable cocon dédié à votre peau, où expertise, soins personnalisés et bien-être se rencontrent pour vous offrir un moment rien qu’à vous.\n\nTake your skin to the next level.",
+      nl: "In het hart van Brussel, tegenover het Muntplein, ontvangt Level Skin Studio u op de eerste verdieping, in een private en intieme ruimte, beschut tegen de drukte van de stad.\n\nEen echte cocon gewijd aan uw huid, waar expertise, persoonlijke verzorging en welzijn samenkomen om u een moment helemaal voor uzelf te bieden.\n\nTake your skin to the next level.",
+      en: "In the heart of Brussels, facing Place de la Monnaie, Level Skin Studio welcomes you on the first floor, in a private and intimate space, away from the bustle of the city.\n\nA true cocoon dedicated to your skin, where expertise, personalised treatments and well-being come together to offer you a moment that is entirely yours.\n\nTake your skin to the next level.",
     },
     image: "/media/le-studio-portrait.jpg",
     imageAlt: {
@@ -280,6 +281,17 @@ export const defaults: SiteBundle = {
       nl: "Portret in het atelier, ivoorkleurige blazer",
       en: "Studio portrait, ivory blazer",
     },
+  },
+  aboutMe: {
+  eyebrow: { fr: "La fondatrice", nl: "De oprichtster", en: "The founder" },
+  title: { fr: "About me", nl: "Over mij", en: "About me" },
+  body: {
+    fr: "Je suis Büşra, maman d’un petit garçon, esthéticienne diplômée et une femme qui a toujours rêvé de créer quelque chose qui lui ressemble.\n\nLa vie m’a appris à avancer, à me dépasser et à croire en mes rêves. Aujourd’hui, à travers Level Skin Studio, j’ai enfin trouvé ma place.\n\nLevel n’est pas simplement un nom. Il représente mon histoire : grandir, évoluer et franchir chaque étape, à son rythme.\n\nCe studio, c’est un petit bout de moi que j’ai aujourd’hui le bonheur de partager avec vous.\n\nAvec tout mon cœur,\nBüşra",
+    nl: "Ik ben Büşra, mama van een kleine jongen, gediplomeerd schoonheidsspecialiste en een vrouw die er altijd van heeft gedroomd iets te creëren dat bij haar past.\n\nHet leven heeft me geleerd om vooruit te gaan, mezelf te overtreffen en in mijn dromen te geloven. Vandaag heb ik dankzij Level Skin Studio eindelijk mijn plek gevonden.\n\nLevel is niet zomaar een naam. Het staat voor mijn verhaal: groeien, evolueren en elke stap zetten, op mijn eigen ritme.\n\nDeze studio is een klein stukje van mezelf dat ik vandaag met veel vreugde met u deel.\n\nMet heel mijn hart,\nBüşra",
+    en: "I’m Büşra, a mum of a little boy, a qualified beautician and a woman who has always dreamed of creating something that reflects who she is.\n\nLife has taught me to keep moving forward, to push beyond my limits and to believe in my dreams. Today, through Level Skin Studio, I have finally found my place.\n\nLevel is not just a name. It represents my story: growing, evolving and moving through every stage, at my own pace.\n\nThis studio is a little piece of me that I am now so happy to share with you.\n\nWith all my heart,\nBüşra",
+  },
+  image: "/media/busra-portrait.jpg",
+  imageAlt: { fr: "Büşra, fondatrice de Level Skin Studio", nl: "Büşra, oprichtster van Level Skin Studio", en: "Büşra, founder of Level Skin Studio" },
   },
   contact: {
     address: "Rue de l'Écuyer 5",

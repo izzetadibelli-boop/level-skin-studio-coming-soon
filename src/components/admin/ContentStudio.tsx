@@ -323,6 +323,17 @@ export function ContentStudio({ initial, gallery }: { initial: SiteBundle; galle
       </details>
 
       <details open className="border border-line bg-cream p-5">
+        <summary className="cursor-pointer font-serif text-3xl">About me</summary>
+        <div className="mt-4 space-y-3">
+          <Field label="Surtitre" value={data.aboutMe.eyebrow[lang]} onChange={(value) => setData({ ...data, aboutMe: { ...data.aboutMe, eyebrow: { ...data.aboutMe.eyebrow, [lang]: value } } })} />
+          <Field label="Titre" value={data.aboutMe.title[lang]} onChange={(value) => setData({ ...data, aboutMe: { ...data.aboutMe, title: { ...data.aboutMe.title, [lang]: value } } })} />
+          <Field label="Texte" area value={data.aboutMe.body[lang]} onChange={(value) => setData({ ...data, aboutMe: { ...data.aboutMe, body: { ...data.aboutMe.body, [lang]: value } } })} />
+          <Field label="Description de l’image" value={data.aboutMe.imageAlt[lang]} onChange={(value) => setData({ ...data, aboutMe: { ...data.aboutMe, imageAlt: { ...data.aboutMe.imageAlt, [lang]: value } } })} />
+          <ImageSlot label="Portrait" value={data.aboutMe.image} gallery={gallery} onChange={(url) => setData({ ...data, aboutMe: { ...data.aboutMe, image: url } })} />
+        </div>
+      </details>
+
+      <details open className="border border-line bg-cream p-5">
         <summary className="cursor-pointer font-serif text-3xl">Nos marques</summary>
         <div className="mt-4 space-y-3">
           <Field label="Surtitre" value={data.brands.eyebrow[lang]} onChange={(value) => setData({ ...data, brands: { ...data.brands, eyebrow: { ...data.brands.eyebrow, [lang]: value } } })} />

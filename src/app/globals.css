@@ -1147,3 +1147,27 @@ html.lss-motion-ready .lss-reveal.is-pending:not(.is-in) {
 }
 .pillar-card:hover .pillar-bignum { -webkit-text-stroke-color: rgba(182, 147, 98, 0.7); }
 .pillar-card > *:not(.pillar-bignum) { position: relative; z-index: 1; }
+
+/* Official prices */
+.lux-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display), "Helvetica Neue", Arial, sans-serif;
+  font-weight: 300;
+  font-size: 1.45rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: #2a221c;
+  white-space: nowrap;
+}
+.lux-price-rule {
+  display: inline-block;
+  width: 1.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, #b69362, rgba(197, 168, 128, 0.3));
+}
+.lux-price-sm {
+  font-size: 1.1rem;
+  color: #6f5430;
+}

@@ -63,6 +63,15 @@ export const IconScan = (p: IconProps) => (
   </Base>
 );
 
+/** 04 — LED therapy: radiant light rays. */
+export const IconLed = (p: IconProps) => (
+  <Base {...p}>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2" />
+    <path d="m5.3 5.3 1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
+  </Base>
+);
+
 export const IconMapPin = (p: IconProps) => (
   <Base {...p}>
     <path d="M12 21s6.5-5.4 6.5-11a6.5 6.5 0 0 0-13 0c0 5.6 6.5 11 6.5 11Z" />
@@ -162,7 +171,7 @@ export const IconInstagram = (p: IconProps) => (
 
 /** Category icon by index (01..04), falling back to sparkles. */
 export function CategoryIcon({ index, size = 26, className }: { index: number; size?: number; className?: string }) {
-  const icons = [IconFacial, IconLayers, IconDiamond, IconScan];
+  const icons = [IconFacial, IconLayers, IconDiamond, IconLed, IconScan];
   const Icon = icons[index] ?? IconSparkles;
   return <Icon size={size} className={className} />;
 }

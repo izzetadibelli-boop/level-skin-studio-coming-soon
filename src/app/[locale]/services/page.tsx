@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ServiceText, techChips } from "@/components/public/ServiceText";
 import { ServicesNav } from "@/components/public/ServicesNav";
-import { CategoryIcon, IconArrowRight, IconArrowUpRight } from "@/components/public/LuxuryIcons";
+import { CategoryIcon, IconArrowRight, IconArrowUpRight, IconScan } from "@/components/public/LuxuryIcons";
 import { getContent } from "@/lib/content";
 import { isLocale, l3 } from "@/lib/i18n";
 import { padIndex } from "@/lib/menu";
@@ -82,6 +82,27 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
                   .filter(Boolean);
                 const desc = l3(locale, service.descriptionFr, service.descriptionNl, service.descriptionEn);
                 const chips = techChips([service.descriptionFr, service.descriptionNl, service.descriptionEn], locale);
+                if (service.slug === "diagnostic-peau-personnalise") {
+                  return (
+                    <article key={service.id} className="svc-info lux-glass-strong lss-reveal relative overflow-hidden p-6 sm:p-9 md:p-11">
+                      <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#c5a880]/80 to-transparent" aria-hidden="true" />
+                      <div className="flex flex-col gap-5 sm:flex-row sm:gap-7">
+                        <span className="lux-medallion lux-medallion-lg">
+                          <IconScan size={28} />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <h3 className="font-serif text-2xl leading-tight sm:text-3xl md:text-4xl">{l3(locale, service.nameFr, service.nameNl, service.nameEn)}</h3>
+                          <span className="lux-rule mt-5" aria-hidden="true" />
+                          <ServiceText text={desc} className="mt-5 max-w-2xl text-base leading-relaxed text-ink-soft" />
+                          <Link href={"/" + locale + "/contact"} className="lux-link group mt-6">
+                            <span>{reservationsPausedCopy.contact[locale]}</span>
+                            <IconArrowRight size={15} className="lux-arrow" />
+                          </Link>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                }
                 return (
                 <article
                   key={service.id}
@@ -111,10 +132,9 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
                       text={desc}
                       className="mt-4 max-w-2xl text-sm leading-relaxed text-mute"
                     />
-                    <p className="mt-5 inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] text-ink">
-                      <span className="h-1 w-1 rotate-45 bg-[#b69362]" aria-hidden="true" />
-                      {page.consult[locale]}
-                    </p>
+                    {service.priceCents > 0 ? (
+                    <p className="lux-price mt-5"><span className="lux-price-rule" aria-hidden="true" />{Math.round(service.priceCents / 100)} €</p>
+                    ) : null}
                   </div>
                   {reservationsOn ? (
                   <Link href={"/" + locale + "/booking?service=" + service.id} className="btn group w-full sm:w-auto">

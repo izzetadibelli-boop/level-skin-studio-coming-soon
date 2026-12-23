@@ -1,6 +1,10 @@
 import { applyPreviewAccounts } from "../src/lib/preview-accounts";
 import { syncOfficialCatalog } from "../src/lib/official-sync";
 import { syncAboutText } from "../src/lib/about-sync";
+import { syncOfficialPrices } from "../src/lib/prices-sync";
+import { syncLedTherapy } from "../src/lib/led-sync";
+import { syncAboutTitle } from "../src/lib/about-title-sync";
+import { syncGallerySalon, syncAboutMe } from "../src/lib/salon-sync";
 import { prisma } from "../src/lib/prisma";
 import { seed } from "../src/lib/seed";
 
@@ -17,6 +21,14 @@ async function main() {
   console.log("Official services sync:", JSON.stringify(sync));
   const aboutSync = await syncAboutText();
   console.log("About text sync:", JSON.stringify(aboutSync));
+  const pricesSync = await syncOfficialPrices();
+  console.log("Official prices sync:", JSON.stringify(pricesSync));
+  const ledSync = await syncLedTherapy();
+  console.log("LED therapy sync:", JSON.stringify(ledSync));
+  const titleSync = await syncAboutTitle();
+  console.log("About title sync:", JSON.stringify(titleSync));
+  console.log("Gallery salon sync:", JSON.stringify(await syncGallerySalon()));
+  console.log("About me sync:", JSON.stringify(await syncAboutMe()));
 }
 
 main()

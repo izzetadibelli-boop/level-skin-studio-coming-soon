@@ -1,13 +1,13 @@
 import { prisma } from "./prisma";
 
 const MARKER_KEY = "aboutTextVersion";
-const VERSION = "le-studio-opening-2026-12-24";
+const VERSION = "le-studio-final-2026-12-24";
 
 /** New "Le Studio" text approved by the owner (FR verbatim, NL/EN translated). */
 export const officialAboutBody = {
-  fr: "En plein cœur de Bruxelles, juste en face de la Place de la Monnaie, Level Skin Studio arrive bientôt !\n\nUn nouvel endroit où prendre soin de votre peau, découvrir des soins adaptés à vos besoins et profiter d’un vrai moment pour vous.\n\nOn a hâte de vous accueillir !\n\nTake your skin to the next level.",
-  nl: "In het hart van Brussel, recht tegenover het Muntplein, opent Level Skin Studio binnenkort!\n\nEen nieuwe plek om voor uw huid te zorgen, behandelingen te ontdekken die bij uw behoeften passen en te genieten van een echt moment voor uzelf.\n\nWe kijken ernaar uit u te verwelkomen!\n\nTake your skin to the next level.",
-  en: "In the heart of Brussels, right across from Place de la Monnaie, Level Skin Studio is coming soon!\n\nA new place to care for your skin, discover treatments tailored to your needs and enjoy a true moment for yourself.\n\nWe look forward to welcoming you!\n\nTake your skin to the next level.",
+  fr: "En plein cœur de Bruxelles, face à la Place de la Monnaie, Level Skin Studio vous accueille au premier étage, dans un espace privé et intimiste, à l’abri de l’agitation urbaine.\n\nUn véritable cocon dédié à votre peau, où expertise, soins personnalisés et bien-être se rencontrent pour vous offrir un moment rien qu’à vous.\n\nTake your skin to the next level.",
+  nl: "In het hart van Brussel, tegenover het Muntplein, ontvangt Level Skin Studio u op de eerste verdieping, in een private en intieme ruimte, beschut tegen de drukte van de stad.\n\nEen echte cocon gewijd aan uw huid, waar expertise, persoonlijke verzorging en welzijn samenkomen om u een moment helemaal voor uzelf te bieden.\n\nTake your skin to the next level.",
+  en: "In the heart of Brussels, facing Place de la Monnaie, Level Skin Studio welcomes you on the first floor, in a private and intimate space, away from the bustle of the city.\n\nA true cocoon dedicated to your skin, where expertise, personalised treatments and well-being come together to offer you a moment that is entirely yours.\n\nTake your skin to the next level.",
 };
 
 /**

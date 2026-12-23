@@ -8,7 +8,7 @@ import { isLocale, l3 } from "@/lib/i18n";
 import { padIndex } from "@/lib/menu";
 import { prisma } from "@/lib/prisma";
 import { HIDE_DEMO_CONTENT, reservationsPausedCopy } from "@/lib/features";
-import { CategoryIcon, IconArrowRight, IconArrowUpRight, IconMapPin } from "@/components/public/LuxuryIcons";
+import { CategoryIcon, IconArrowRight, IconArrowUpRight, IconMapPin, IconScan } from "@/components/public/LuxuryIcons";
 import { techChips } from "@/components/public/ServiceText";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -176,8 +176,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                     {list.map((service, index) => (
                       <li key={service.id}>
                         <ServiceRowLink enabled={reservationsOn} href={"/" + locale + "/booking?service=" + service.id} className="grid min-h-11 grid-cols-[2.4rem_minmax(0,1fr)] items-baseline gap-x-2 py-3">
-                          <span className="svc-index text-[0.8rem]">{padIndex(index)}</span>
-                          <span className="font-serif text-lg leading-tight sm:text-xl">{l3(locale, service.nameFr, service.nameNl, service.nameEn)}</span>
+                          {service.slug === "diagnostic-peau-personnalise" ? (
+                            <span className="inline-flex pt-0.5 text-[#9a7a4e]"><IconScan size={17} /></span>
+                          ) : (
+                            <span className="svc-index text-[0.8rem]">{padIndex(index)}</span>
+                          )}
+                          <span className="flex items-baseline justify-between gap-3">
+                            <span className="font-serif text-lg leading-tight sm:text-xl">{l3(locale, service.nameFr, service.nameNl, service.nameEn)}</span>
+                            {service.priceCents > 0 ? (
+                              <span className="lux-price lux-price-sm shrink-0">{Math.round(service.priceCents / 100)} €</span>
+                            ) : null}
+                          </span>
                         </ServiceRowLink>
                       </li>
                     ))}
@@ -208,7 +217,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </span>
           </div>
           <div className="lss-reveal">
-            <p className="eyebrow eyebrow-dash">{content.about.eyebrow[locale]}</p>
             <h2 className="mt-4 font-serif text-4xl leading-[1] md:text-5xl xl:text-6xl">{content.about.title[locale]}</h2>
             <span className="lux-rule mt-6" aria-hidden="true" />
             <AboutBody text={content.about.body[locale]} className="mt-6 text-base leading-relaxed text-ink-soft" />

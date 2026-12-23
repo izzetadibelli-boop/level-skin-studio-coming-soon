@@ -72,6 +72,16 @@ export function sanitizeBundle(input: unknown): SiteBundle {
       image: String(about.image ?? defaults.about.image).slice(0, 400),
       imageAlt: asL10n(about.imageAlt, defaults.about.imageAlt),
     },
+    aboutMe: (() => {
+      const me = (raw.aboutMe ?? {}) as Record<string, unknown>;
+      return {
+        eyebrow: asL10n(me.eyebrow, defaults.aboutMe.eyebrow),
+        title: asL10n(me.title, defaults.aboutMe.title),
+        body: asL10n(me.body, defaults.aboutMe.body),
+        image: String(me.image ?? defaults.aboutMe.image).slice(0, 400),
+        imageAlt: asL10n(me.imageAlt, defaults.aboutMe.imageAlt),
+      };
+    })(),
     contact: {
       address: String(contact.address ?? defaults.contact.address).slice(0, 160),
       postalCity: String(contact.postalCity ?? defaults.contact.postalCity).slice(0, 120),
