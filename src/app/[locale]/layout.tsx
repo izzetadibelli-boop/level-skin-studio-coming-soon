@@ -5,6 +5,7 @@ import { CookieBanner } from "@/components/public/CookieBanner";
 import { SetLang } from "@/components/public/SetLang";
 import { SiteFooter } from "@/components/public/SiteFooter";
 import { SiteHeader } from "@/components/public/SiteHeader";
+import { LuxuryMotion } from "@/components/public/LuxuryMotion";
 import { getSession } from "@/lib/auth";
 import { getContent } from "@/lib/content";
 import { isLocale } from "@/lib/i18n";
@@ -49,6 +50,8 @@ export default async function LocaleLayout({
           }}
         />
       </div>
+      <LuxuryMotion />
+      <LuxuryMotion />
       <div className="site-shell">
       <CopyProvider copy={content.copy}>
       <SiteHeader
@@ -71,7 +74,7 @@ export default async function LocaleLayout({
           close: content.copy.nav.close[locale],
         }}
       />
-      <main>{children}</main>
+      <main className="lss-page">{children}</main>
       <SiteFooter
         locale={locale}
         reservationsEnabled={reservationsEnabled}

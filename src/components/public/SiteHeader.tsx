@@ -95,20 +95,21 @@ export function SiteHeader({
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-md">
+    <header className="site-header sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-md">
       {notice ? (
         <p className="bg-ink px-4 py-2 text-center text-[11px] leading-relaxed text-paper">{notice}</p>
       ) : null}
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 sm:px-5">
         <Link href={`/${locale}`} className="shrink-0" aria-label="Level Skin Studio">
-          <Logo className="h-[6.5rem] w-[6.5rem] sm:h-[7.75rem] sm:w-[7.75rem] xl:h-36 xl:w-36" />
+          <Logo className="site-logo h-[6.5rem] w-[6.5rem] sm:h-[7.75rem] sm:w-[7.75rem] xl:h-36 xl:w-36" />
         </Link>
         <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 xl:flex" aria-label="Principale">
           {links.map(([path, label]) => (
             <Link
               key={path}
               href={`/${locale}/${path}`}
-              className={`inline-flex min-h-11 items-center text-[13px] font-medium uppercase tracking-[0.16em] ${active(`/${path}`) ? "text-ink" : "text-ink/85 hover:text-ink"}`}
+              className={`nav-link inline-flex min-h-11 items-center text-[13px] font-medium uppercase tracking-[0.16em] ${active(`/${path}`) ? "text-ink" : "text-ink/85 hover:text-ink"}`}
+              aria-current={active(`/${path}`) ? "page" : undefined}
             >
               {label}
             </Link>

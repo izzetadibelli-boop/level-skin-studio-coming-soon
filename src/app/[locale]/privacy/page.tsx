@@ -18,11 +18,13 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
   const content = await getContent();
   return (
     <div className="mx-auto max-w-3xl px-4 pb-24 pt-12 sm:px-6 md:pt-20">
-      <p className="eyebrow">{content.copy.legal.eyebrow[locale]}</p>
+      <div className="lux-glass-strong px-5 py-10 sm:px-10 md:py-14">
+      <p className="eyebrow eyebrow-dash">{content.copy.legal.eyebrow[locale]}</p>
       <h1 className="mt-3 font-serif text-5xl md:text-6xl">{content.copy.legal.privacyTitle[locale]}</h1>
       {HIDE_DEMO_CONTENT ? null : <p className="mt-6 border border-line bg-cream p-4 text-sm">{content.copy.legal.note[locale]}</p>}
       <div className="mt-8">
         <RichText text={content.privacy[locale]} />
+      </div>
       </div>
     </div>
   );

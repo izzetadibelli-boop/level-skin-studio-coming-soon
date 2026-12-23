@@ -1,5 +1,6 @@
 import { applyPreviewAccounts } from "../src/lib/preview-accounts";
 import { syncOfficialCatalog } from "../src/lib/official-sync";
+import { syncAboutText } from "../src/lib/about-sync";
 import { prisma } from "../src/lib/prisma";
 import { seed } from "../src/lib/seed";
 
@@ -14,6 +15,8 @@ async function main() {
   }
   const sync = await syncOfficialCatalog();
   console.log("Official services sync:", JSON.stringify(sync));
+  const aboutSync = await syncAboutText();
+  console.log("About text sync:", JSON.stringify(aboutSync));
 }
 
 main()

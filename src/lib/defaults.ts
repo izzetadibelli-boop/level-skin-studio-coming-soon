@@ -270,11 +270,11 @@ export const defaults: SiteBundle = {
       en: "Less noise. More skin.",
     },
     body: {
-      fr: "Level Skin Studio est un atelier de soins visage à Bruxelles. Le temps s'y pose : lumière basse, gestes lents, formules choisies pour votre peau et rien qui ne serve.\n\nOn y vient pour un éclat, un confort, un regard, ou simplement une heure sans écran. Chaque rendez-vous commence par regarder la peau du jour, pas un protocole figé.\n\nEn plein cœur de Bruxelles, juste en face de la Place de la Monnaie.",
-      nl: "Level Skin Studio is een atelier voor gezichtszorg in Brussel. De tijd vertraagt er: laag licht, trage gebaren, formules gekozen voor uw huid en niets wat niet dient.\n\nU komt voor een gloed, comfort, een blik, of gewoon een uur zonder scherm. Elke afspraak begint bij de huid van die dag, niet bij een vast protocol.\n\nIn het hart van Brussel, recht tegenover het Muntplein.",
-      en: "Level Skin Studio is a facial atelier in Brussels. Time slows here: low light, unhurried hands, formulas chosen for your skin and nothing that does not earn its place.\n\nCome for glow, comfort, the eye area, or simply an hour away from a screen. Each appointment begins with the skin of that day, not a fixed protocol.\n\nIn the heart of Brussels, right across from Place de la Monnaie.",
+      fr: "En plein cœur de Bruxelles, juste en face de la Place de la Monnaie, Level Skin Studio arrive bientôt !\n\nUn nouvel endroit où prendre soin de votre peau, découvrir des soins adaptés à vos besoins et profiter d’un vrai moment pour vous.\n\nOn a hâte de vous accueillir !\n\nTake your skin to the next level.",
+      nl: "In het hart van Brussel, recht tegenover het Muntplein, opent Level Skin Studio binnenkort!\n\nEen nieuwe plek om voor uw huid te zorgen, behandelingen te ontdekken die bij uw behoeften passen en te genieten van een echt moment voor uzelf.\n\nWe kijken ernaar uit u te verwelkomen!\n\nTake your skin to the next level.",
+      en: "In the heart of Brussels, right across from Place de la Monnaie, Level Skin Studio is coming soon!\n\nA new place to care for your skin, discover treatments tailored to your needs and enjoy a true moment for yourself.\n\nWe look forward to welcoming you!\n\nTake your skin to the next level.",
     },
-    image: "/media/le-studio.jpg",
+    image: "/media/le-studio-portrait.jpg",
     imageAlt: {
       fr: "Portrait au studio, veste ivoire",
       nl: "Portret in het atelier, ivoorkleurige blazer",

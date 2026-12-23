@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SmartImage } from "@/components/StudioImage";
+import { AboutBody } from "@/components/public/AboutBody";
 import { getContent } from "@/lib/content";
 import { isLocale, l3 } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
-import { HIDE_DEMO_CONTENT } from "@/lib/features";
+import { HIDE_DEMO_CONTENT, reservationsPausedCopy } from "@/lib/features";
+import { IconArrowRight, IconMapPin } from "@/components/public/LuxuryIcons";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -22,17 +25,32 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   ]);
   return (
     <div className="pb-24">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-8 pt-12 sm:px-6 md:grid-cols-2 md:pt-20">
-        <div>
-          <p className="eyebrow">{content.about.eyebrow[locale]}</p>
-          <h1 className="mt-3 font-serif text-4xl leading-[0.95] sm:text-5xl xl:text-7xl">{content.about.title[locale]}</h1>
-          <div className="mt-6 space-y-4 text-base leading-relaxed">
-            {content.about.body[locale].split(/\n\n+/).map((paragraph) => (
-              <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-            ))}
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-8 pt-12 sm:px-6 md:grid-cols-2 md:pt-20">
+        <div className="min-w-0">
+          <p className="rise eyebrow eyebrow-dash">{content.about.eyebrow[locale]}</p>
+          <h1 className="rise rise-delay mt-5 font-serif text-4xl leading-[0.95] sm:text-5xl xl:text-7xl">{content.about.title[locale]}</h1>
+          <span className="lux-rule mt-7" aria-hidden="true" />
+          <AboutBody text={content.about.body[locale]} className="rise rise-delay-2 mt-6 space-y-0 text-base leading-relaxed text-ink-soft" />
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <span className="lux-chip">
+              <IconMapPin size={13} className="-ml-0.5 text-[#9a7a4e]" />
+              {content.contact.address}, {content.contact.postalCity}
+            </span>
           </div>
+          <Link href={"/" + locale + "/contact"} className="btn group mt-8">
+            {reservationsPausedCopy.contact[locale]}
+            <IconArrowRight size={15} className="btn-arrow" />
+          </Link>
         </div>
-        <SmartImage src={content.about.image} alt={content.about.imageAlt[locale]} sizes="(min-width: 768px) 46vw, 100vw" className="aspect-[3/2] object-cover object-[center_20%]" />
+        <div className="lux-hero-media lux-portrait mx-auto w-full max-w-md">
+          <div className="lux-frame">
+            <SmartImage src={content.about.image} alt={content.about.imageAlt[locale]} priority sizes="(min-width: 768px) 46vw, 100vw" className="aspect-[2/3] object-cover object-[center_12%]" />
+          </div>
+          <span className="lux-badge">
+            <IconMapPin size={14} className="text-[#9a7a4e]" />
+            {content.contact.address}
+          </span>
+        </div>
       </div>
       {people.length > 0 ? (
       <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">

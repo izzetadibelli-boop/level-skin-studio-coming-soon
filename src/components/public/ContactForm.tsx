@@ -168,18 +168,19 @@ export function ContactForm({ locale }: { locale: Locale }) {
   }
 
   const field =
-    "mt-2 block w-full border border-line bg-cream/70 px-3 py-3 text-[15px] text-ink outline-none transition placeholder:text-mute/60 focus:border-ink focus:bg-cream/90";
+    "lux-field mt-2 block w-full border border-[#c5a880]/45 bg-cream/70 px-3.5 py-3 text-[15px] text-ink outline-none placeholder:text-mute/60";
   const label = "eyebrow block text-ink-soft";
 
   return (
-    <section aria-labelledby="contact-form-title" className="border border-line bg-cream/70 p-5 backdrop-blur-[2px] sm:p-8">
+    <section aria-labelledby="contact-form-title" className="lux-glass-strong relative overflow-hidden p-5 sm:p-9 md:sticky md:top-[calc(var(--lss-header-h)+1.25rem)]">
+      <span className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#c5a880]/80 to-transparent" aria-hidden="true" />
       <h2 id="contact-form-title" className="font-serif text-3xl sm:text-4xl">
         {t.title}
       </h2>
       <p className="mt-3 text-sm leading-relaxed text-mute">{t.lede}</p>
 
       {status === "success" ? (
-        <p role="status" className="mt-8 border border-line bg-cream/80 p-5 font-serif text-xl leading-snug text-ink">
+        <p role="status" className="lux-status mt-8 border border-[#c5a880]/50 bg-cream/80 p-5 font-serif text-xl leading-snug text-ink">
           {t.success}
         </p>
       ) : (
@@ -222,7 +223,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
             <span className="text-xs text-mute">{t.required}</span>
           </div>
           {status === "error" ? (
-            <p role="alert" className="mt-5 border border-line bg-cream/80 p-4 text-sm leading-relaxed text-ink">
+            <p role="alert" className="lux-status mt-5 border border-[#c5a880]/50 bg-cream/80 p-4 text-sm leading-relaxed text-ink">
               {t.error}{" "}
               <a className="underline" href={mailto}>
                 {t.fallback}
