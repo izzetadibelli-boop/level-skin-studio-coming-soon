@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SlotPicker } from "@/components/booking/SlotPicker";
-import { SmartImage } from "@/components/StudioImage";
 import { usePhrase } from "@/components/public/CopyProvider";
 import { errorText, type Locale } from "@/lib/i18n";
 
@@ -118,9 +117,8 @@ export function BookingWizard({
                   setSlot(null);
                   setStep(1);
                 }}
-                className={`border p-4 text-left ${serviceId === item.id ? "border-ink" : "border-line bg-cream"}`}
+                className={`border p-6 text-left ${serviceId === item.id ? "border-ink" : "border-line bg-cream"}`}
               >
-                {item.imageUrl ? <SmartImage src={item.imageUrl} alt="" sizes="(min-width: 768px) 40vw, 100vw" className="mb-4 bg-cream" /> : null}
                 <p className="eyebrow">{item.category}</p>
                 <h2 className="mt-2 font-serif text-3xl">{item.name}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-mute">{item.description}</p>
