@@ -27,7 +27,7 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
   const user = await prisma.user.findUnique({ where: { id: session.uid } });
   if (!user) redirect(`/${locale}/account/login`);
   const appointments = await prisma.appointment.findMany({
-    where: { OR: [{ customerId: user.id }, { customerEmail: user.email }] },
+    where: { OR: [{ customerId: user.id }, { customerEmail: { equals: user.email, mode: "insensitive" } }] },
     include: { service: true, practitioner: true },
     orderBy: [{ date: "asc" }, { startMin: "asc" }],
   });
@@ -65,8 +65,11 @@ export default async function AccountPage({ params }: { params: Promise<{ locale
                   <span className="block font-serif text-2xl">{l3(locale, item.service.nameFr, item.service.nameNl, item.service.nameEn)}</span>
                   <span className="text-sm text-mute">{item.practitioner?.name ?? content.copy.confirm.studio[locale]}</span>
                 </span>
-                <span className="text-sm">
-                  {formatDateLong(item.date, locale)} · {formatTime(item.startMin)}
+                <span className="text-right">
+                  <span className="block text-sm">{formatDateLong(item.date, locale)} · {formatTime(item.startMin)}</span>
+                  <span className="mt-1 inline-block text-[11px] uppercase tracking-[0.16em] text-mute underline underline-offset-4">
+                    {l3(locale, "Gérer / Annuler", "Beheren / Annuleren", "Manage / Cancel")}
+                  </span>
                 </span>
               </Link>
             </li>

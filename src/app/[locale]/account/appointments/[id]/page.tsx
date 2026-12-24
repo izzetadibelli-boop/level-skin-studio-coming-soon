@@ -29,7 +29,7 @@ export default async function AppointmentPage({ params }: { params: Promise<{ lo
   if (!user) redirect(`/${locale}/account/login`);
   const appointment = await prisma.appointment.findUnique({ where: { id }, include: { service: true, practitioner: true } });
   if (!appointment) notFound();
-  const owns = appointment.customerId === user.id || appointment.customerEmail === user.email;
+  const owns = appointment.customerId === user.id || appointment.customerEmail.toLowerCase() === user.email.toLowerCase();
   if (!owns && session.role !== "ADMIN") notFound();
   const content = await getContent();
   const allowed = appointment.status === "CONFIRMED" && canModify(appointment.date, appointment.startMin, content.settings.cancellationHours);

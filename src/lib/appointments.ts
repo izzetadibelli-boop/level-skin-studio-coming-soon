@@ -189,6 +189,6 @@ export async function ownedAppointment(opts: { token?: string; id?: string; user
   const appointment = await prisma.appointment.findUnique({ where: { id: opts.id }, include });
   if (!appointment) return null;
   if (appointment.customerId === opts.userId) return appointment;
-  if (opts.email && appointment.customerEmail === opts.email.toLowerCase()) return appointment;
+  if (opts.email && appointment.customerEmail.toLowerCase() === opts.email.toLowerCase()) return appointment;
   return null;
 }
