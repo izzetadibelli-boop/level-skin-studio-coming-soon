@@ -21,7 +21,7 @@ const LED = {
   pointsNl: "",
   pointsEn: "",
   priceCents: 6000,
-  durationMin: 30, // internal booking default only; never displayed publicly
+  durationMin: 40,
   imageUrl: "",
   featured: false,
   sortOrder: 9,

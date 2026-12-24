@@ -16,6 +16,12 @@ export async function register() {
   } catch (err) {
     console.error("syncBusraPractitioner failed:", err);
   }
+  try {
+    const { syncLedDuration } = await import("./lib/duration-sync");
+    await syncLedDuration();
+  } catch (err) {
+    console.error("syncLedDuration failed:", err);
+  }
   const { startReminderLoop } = await import("./lib/reminders");
   startReminderLoop();
 }
