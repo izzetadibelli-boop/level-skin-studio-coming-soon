@@ -104,6 +104,9 @@ type MailAppointment = {
   id: string;
   customerName: string;
   customerEmail: string;
+  customerPhone?: string | null;
+  notes?: string | null;
+  status?: string | null;
   date: string;
   startMin: number;
   endMin: number;
@@ -239,8 +242,20 @@ export async function sendAdminMail(appointment: MailAppointment, kind: "booking
   const content = await getContent();
   const locale = localeOf(appointment.locale);
   const to = process.env.ADMIN_EMAIL || content.contact.email;
-  const service = appointment.service.nameFr;
-  const when = `${formatDateLong(appointment.date, "fr")} · ${formatTime(appointment.startMin)}`;
+  const serviceLine =
+    appointment.service.priceCents > 0
+      ? `${appointment.service.nameFr} · ${formatDuration(appointment.service.durationMin, "fr")} · ${formatPrice(appointment.service.priceCents, "fr")}`
+      : `${appointment.service.nameFr} · ${formatDuration(appointment.service.durationMin, "fr")} · Sur consultation`;
+  const when = `${formatDateLong(appointment.date, "fr")} · ${formatTime(appointment.startMin)} – ${formatTime(appointment.endMin)}`;
+  const ref = appointment.id.slice(-8).toUpperCase();
+  const phone = (appointment.customerPhone ?? "").trim() || "—";
+  const notes = (appointment.notes ?? "").trim();
+  const statusLabel =
+    appointment.status === "CANCELLED"
+      ? "Annulé"
+      : appointment.status === "COMPLETED"
+        ? "Terminé"
+        : "Confirmé";
   const titles = {
     booking: "Nouveau rendez-vous",
     cancellation: "Rendez-vous annulé",
@@ -248,22 +263,39 @@ export async function sendAdminMail(appointment: MailAppointment, kind: "booking
     reminder: "Rappel envoyé à la cliente",
   } as const;
   const title = titles[kind];
-  const lines = [
-    ["Cliente", `${appointment.customerName} · ${appointment.customerEmail}`],
+  const lines: [string, string][] = [
+    ["Nom complet", appointment.customerName],
+    ["E-mail", appointment.customerEmail],
+    ["Téléphone", phone],
     ["Langue", languageName(locale)],
-    ["Soin", service],
+    ["Soin", serviceLine],
     ["Quand", when],
     ["Avec", appointment.practitioner?.name ?? "Non attribuée"],
+    ["Référence", ref],
+    ["Statut", statusLabel],
   ];
+  const notesHtml = notes
+    ? `<p style="margin:0 0 10px;"><span style="display:block;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6f6c66;">Notes</span><span style="white-space:pre-line;">${esc(notes)}</span></p>`
+    : rowHtml("Notes", "—");
+  const adminLink = `${siteUrl()}/admin/appointments/${appointment.id}`;
   const html = shell(
     title,
     lines.map(([label, value]) => rowHtml(label, value)).join("") +
-      `<p style="margin:22px 0 0;"><a href="${siteUrl()}/admin/appointments/${appointment.id}" style="color:#1a1a18;">Ouvrir dans l'administration</a></p>`,
+      notesHtml +
+      `<p style="margin:22px 0 0;"><a href="${adminLink}" style="color:#1a1a18;">Ouvrir dans l'administration</a></p>`,
     "fr",
   );
-  const text = [title, ...lines.map(([label, value]) => `${label}: ${value}`)].join("\n");
+  const text = [
+    title,
+    "",
+    ...lines.map(([label, value]) => `${label}: ${value}`),
+    `Notes: ${notes || "—"}`,
+    "",
+    adminLink,
+  ].join("\n");
   return deliver({
     to,
+    replyTo: appointment.customerEmail,
     subject: `${title} — ${appointment.customerName}`,
     html,
     text,

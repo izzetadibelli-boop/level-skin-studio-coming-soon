@@ -6,6 +6,9 @@ type Notified = {
   id: string;
   customerName: string;
   customerEmail: string;
+  customerPhone?: string | null;
+  notes?: string | null;
+  status?: string | null;
   date: string;
   startMin: number;
   endMin: number;
@@ -29,7 +32,7 @@ export async function notifyAppointment(appointment: Notified, kind: "booking" |
     data: {
       type: kind.toUpperCase(),
       title: titles[kind],
-      body: `${appointment.customerName} · ${appointment.service.nameFr} · ${when}${appointment.practitioner ? ` · ${appointment.practitioner.name}` : ""}`,
+      body: `${appointment.customerName}${appointment.customerPhone ? ` · ${appointment.customerPhone}` : ""} · ${appointment.customerEmail} · ${appointment.service.nameFr} · ${when}${appointment.practitioner ? ` · ${appointment.practitioner.name}` : ""}`,
       appointmentId: appointment.id,
     },
   });
