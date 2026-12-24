@@ -247,14 +247,14 @@ export const defaults: SiteBundle = {
       en: "Skin care — Brussels",
     },
     title: {
-      fr: "La peau, dans sa lumière juste.",
-      nl: "De huid, in haar juiste licht.",
-      en: "Skin, in its truest light.",
+      fr: "Bienvenue chez Level Skin Studio.",
+      nl: "Welkom bij Level Skin Studio.",
+      en: "Welcome to Level Skin Studio.",
     },
     subtitle: {
-      fr: "Un atelier de soins visage, pensé comme une parenthèse précise et calme. Sur rendez-vous, au cœur de Bruxelles.",
-      nl: "Een atelier voor gezichtszorg, bedacht als een stille en precieze pauze. Op afspraak, in het hart van Brussel.",
-      en: "A facial studio, conceived as a precise and quiet pause. By appointment, in the heart of Brussels.",
+      fr: "Un lieu imaginé avec passion, où l'on prend soin de votre peau avec attention et douceur.",
+      nl: "Een plek bedacht met passie, waar we met aandacht en zachtheid voor uw huid zorgen.",
+      en: "A space created with passion, where your skin is cared for with attention and gentleness.",
     },
     image: "/media/meso/melan-tran3x.jpg",
     imageAlt: {
