@@ -31,7 +31,7 @@ export function AdminLogin({ showDemoHint = false }: { showDemoHint?: boolean })
   return (
     <main className="flex min-h-screen items-center justify-center bg-paper px-6">
       <form onSubmit={submit} className="w-full max-w-sm text-center">
-        <Logo className="mx-auto h-36 w-36" />
+        <Logo className="mx-auto h-48 w-48" />
         <h1 className="font-serif text-4xl">Administration</h1>
         <div className="mt-8 space-y-4 text-left">
           <label className="block">

@@ -26,7 +26,7 @@ export function ForgotForm({ locale }: { locale: Locale }) {
 
   return (
     <div className="mx-auto max-w-md px-4 pb-24 pt-8 text-center sm:px-6 md:pt-16">
-      <Logo className="mx-auto h-32 w-32" />
+      <Logo className="mx-auto h-44 w-44" />
       <h1 className="mt-3 font-serif text-5xl">{t(copy.auth.forgot)}</h1>
       <p className="mt-4 text-sm leading-relaxed text-mute">{t(copy.auth.forgotLede)}</p>
       {sent ? (

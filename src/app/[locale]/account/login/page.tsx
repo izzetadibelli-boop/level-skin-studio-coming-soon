@@ -30,7 +30,7 @@ export default async function LoginPage({
   if (session?.role === "CUSTOMER") redirect(`/${locale}/account`);
   return (
     <div className="mx-auto max-w-md px-4 pb-24 pt-8 text-center sm:px-6 md:pt-16">
-      <Logo className="mx-auto h-32 w-32" />
+      <Logo className="mx-auto h-44 w-44" />
       <p className="eyebrow mt-2">Level Skin Studio</p>
       <h1 className="mt-3 font-serif text-5xl md:text-6xl">{content.copy.auth.loginTitle[locale]}</h1>
       <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-mute">{content.copy.auth.loginLede[locale]}</p>

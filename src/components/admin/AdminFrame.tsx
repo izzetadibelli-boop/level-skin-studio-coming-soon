@@ -123,14 +123,14 @@ export function AdminFrame({ children, initialUnread }: { children: ReactNode; i
     <div className="min-h-screen bg-paper text-ink">
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line bg-cream lg:flex">
         <Link href="/admin" className="px-3 pt-2">
-          <Logo className="h-28 w-28" />
+          <Logo className="h-40 w-40" />
         </Link>
         {nav}
       </aside>
       {open ? (
         <div className="fixed inset-0 z-40 bg-paper lg:hidden">
           <div className="flex items-center justify-between px-4">
-            <Logo className="h-24 w-24" />
+            <Logo className="h-32 w-32" />
             <button type="button" onClick={() => setOpen(false)} className="inline-flex h-11 items-center px-3 text-[11px] uppercase tracking-[0.18em]">
               Fermer
             </button>

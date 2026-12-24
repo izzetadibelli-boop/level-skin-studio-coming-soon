@@ -20,13 +20,13 @@ function siteUrl() {
 }
 
 function shell(title: string, body: string) {
-  const logo = `${siteUrl()}/brand/logo.png`;
+  const logo = `${siteUrl()}/brand/logo.png?v=brown2`;
   return `<!doctype html><html><body style="margin:0;background:#f6f4f1;color:#1a1a18;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f4f1;padding:32px 12px;">
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fbfaf8;border:1px solid #ddd8d0;">
         <tr><td style="padding:28px 32px 0;text-align:center;">
-          <img src="${logo}" width="140" height="140" alt="LeVEL Skin Studio" style="display:block;margin:0 auto;border:0;" />
+          <img src="${logo}" width="180" height="180" alt="LeVEL Skin Studio" style="display:block;margin:0 auto;border:0;" />
         </td></tr>
         <tr><td style="padding:8px 32px 36px;font-family:Helvetica,Arial,sans-serif;font-weight:300;font-size:15px;line-height:1.65;color:#1a1a18;">
           <h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:32px;line-height:1.1;">${title}</h1>

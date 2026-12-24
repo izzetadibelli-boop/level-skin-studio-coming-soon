@@ -37,7 +37,7 @@ export function ResetForm({ locale, token }: { locale: Locale; token: string }) 
 
   return (
     <div className="mx-auto max-w-md px-4 pb-24 pt-8 text-center sm:px-6 md:pt-16">
-      <Logo className="mx-auto h-32 w-32" />
+      <Logo className="mx-auto h-44 w-44" />
       <h1 className="mt-3 font-serif text-5xl">{t(copy.auth.resetTitle)}</h1>
       <p className="mt-4 text-sm text-mute">{t(copy.auth.short)}</p>
       <form onSubmit={submit} className="mt-8 space-y-4 text-left">
