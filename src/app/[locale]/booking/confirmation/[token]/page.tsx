@@ -32,9 +32,16 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ l
   return (
     <div className="mx-auto max-w-3xl px-4 pb-24 pt-12 sm:px-6 md:pt-20">
       <p className="eyebrow">{content.copy.booking.eyebrow[locale]}</p>
-      <h1 className="mt-3 font-serif text-5xl md:text-6xl">{content.copy.confirm.title[locale]}</h1>
-      <p className="mt-5 max-w-xl text-mute">{content.copy.confirm.text[locale]}</p>
-      {appointment.status === "CANCELLED" ? <p className="mt-6">{content.copy.confirm.cancelled[locale]}</p> : null}
+      <h1 className="mt-3 font-serif text-5xl md:text-6xl">
+        {appointment.status === "CANCELLED"
+          ? content.copy.confirm.cancelled[locale].split("\n\n")[0]
+          : content.copy.confirm.title[locale]}
+      </h1>
+      <p className="mt-5 max-w-xl whitespace-pre-line text-mute">
+        {appointment.status === "CANCELLED"
+          ? content.copy.confirm.cancelled[locale].split("\n\n").slice(1).join("\n\n")
+          : content.copy.confirm.text[locale]}
+      </p>
       {appointment.status === "COMPLETED" ? <p className="mt-6">{content.copy.confirm.completed[locale]}</p> : null}
       <dl className="mt-10 divide-y divide-line border-y border-line">
         <Row

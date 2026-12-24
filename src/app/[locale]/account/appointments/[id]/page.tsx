@@ -49,6 +49,9 @@ export default async function AppointmentPage({ params }: { params: Promise<{ lo
         {appointment.practitioner?.name ?? content.copy.confirm.studio[locale]}
       </p>
       <p className="mt-4 text-sm uppercase tracking-[0.16em]">{content.copy.status[appointment.status as "CONFIRMED" | "CANCELLED" | "COMPLETED"]?.[locale] ?? content.copy.status.CONFIRMED[locale]}</p>
+      {appointment.status === "CANCELLED" ? (
+        <p className="mt-6 max-w-xl whitespace-pre-line text-mute">{content.copy.confirm.cancelled[locale]}</p>
+      ) : null}
       <ManagePanel
         locale={locale}
         today={brusselsToday()}

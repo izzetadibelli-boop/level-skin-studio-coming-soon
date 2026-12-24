@@ -169,11 +169,15 @@ export const ui = {
     nonePract: { fr: "Aucune praticienne pour ce soin.", nl: "Geen specialist voor deze behandeling.", en: "No practitioner for this treatment." },
   },
   confirm: {
-    title: { fr: "C'est noté.", nl: "Genoteerd.", en: "You're booked." },
+    title: {
+      fr: "Votre rendez-vous est confirmé.",
+      nl: "Uw afspraak is bevestigd.",
+      en: "Your appointment is confirmed.",
+    },
     text: {
-      fr: "Un e-mail de confirmation vient de vous être envoyé ainsi qu’au studio.",
-      nl: "Er is een bevestigingsmail naar u en naar het atelier verstuurd.",
-      en: "A confirmation email has been sent to you and to the studio.",
+      fr: "Merci pour votre confiance.\n\nNous avons hâte de vous accueillir chez Level Skin Studio pour un moment dédié à votre peau.\n\nÀ très bientôt.",
+      nl: "Bedankt voor uw vertrouwen.\n\nWe kijken ernaar uit om u te verwelkomen bij Level Skin Studio voor een moment gewijd aan uw huid.\n\nTot heel binnenkort.",
+      en: "Thank you for your trust.\n\nWe look forward to welcoming you at Level Skin Studio for a moment dedicated to your skin.\n\nSee you very soon.",
     },
     spamNote: {
       fr: "Vous ne recevez pas l’e-mail ? Pensez à vérifier votre dossier spam ou courriers indésirables.",
@@ -185,7 +189,11 @@ export const ui = {
     with: { fr: "Avec", nl: "Bij", en: "With" },
     studio: { fr: "Le studio", nl: "Het atelier", en: "The studio" },
     ref: { fr: "Référence", nl: "Referentie", en: "Reference" },
-    cancelled: { fr: "Ce rendez-vous est annulé.", nl: "Deze afspraak is geannuleerd.", en: "This appointment is cancelled." },
+    cancelled: {
+      fr: "Votre rendez-vous a bien été annulé.\n\nVous pouvez réserver un nouveau rendez-vous à tout moment sur notre site.\n\nAu plaisir de vous accueillir prochainement chez Level Skin Studio.",
+      nl: "Uw afspraak is geannuleerd.\n\nU kunt op elk moment een nieuwe afspraak boeken via onze website.\n\nWe hopen u binnenkort weer te mogen verwelkomen bij Level Skin Studio.",
+      en: "Your appointment has been cancelled.\n\nYou can book a new appointment at any time on our website.\n\nWe look forward to welcoming you soon at Level Skin Studio.",
+    },
     completed: { fr: "Ce rendez-vous est passé.", nl: "Deze afspraak is voorbij.", en: "This appointment has passed." },
     addToAccount: { fr: "Créer un compte pour le retrouver", nl: "Maak een account om hem terug te vinden", en: "Create an account to find it again" },
     backHome: { fr: "Retour à l'accueil", nl: "Terug naar home", en: "Back home" },
@@ -206,7 +214,11 @@ export const ui = {
       nl: "De termijn voor online wijzigen is verstreken. Contacteer het atelier.",
       en: "The online change window has passed. Please contact the studio.",
     },
-    doneCancel: { fr: "Le rendez-vous est annulé.", nl: "De afspraak is geannuleerd.", en: "The appointment is cancelled." },
+    doneCancel: {
+      fr: "Votre rendez-vous a bien été annulé.\n\nVous pouvez réserver un nouveau rendez-vous à tout moment sur notre site.\n\nAu plaisir de vous accueillir prochainement chez Level Skin Studio.",
+      nl: "Uw afspraak is geannuleerd.\n\nU kunt op elk moment een nieuwe afspraak boeken via onze website.\n\nWe hopen u binnenkort weer te mogen verwelkomen bij Level Skin Studio.",
+      en: "Your appointment has been cancelled.\n\nYou can book a new appointment at any time on our website.\n\nWe look forward to welcoming you soon at Level Skin Studio.",
+    },
     doneMove: { fr: "Le rendez-vous est déplacé.", nl: "De afspraak is verplaatst.", en: "The appointment has been moved." },
   },
   account: {

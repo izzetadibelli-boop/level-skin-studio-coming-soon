@@ -65,7 +65,7 @@ export function ManagePanel({
   return (
     <section className="mt-10 border-t border-line pt-8">
       <p className="text-sm text-mute">{canModify ? policy : t(copy.manage.locked)}</p>
-      {message ? <p className="mt-4 text-sm">{message}</p> : null}
+      {message ? <p className="mt-4 max-w-xl whitespace-pre-line text-sm text-mute">{message}</p> : null}
       {error ? <p className="mt-4 text-sm">{error}</p> : null}
       {canModify && mode === "idle" ? (
         <div className="mt-6 flex flex-wrap gap-3">
