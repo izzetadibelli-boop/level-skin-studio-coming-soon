@@ -36,7 +36,7 @@ export function SiteFooter({
       <div className="mx-auto h-px max-w-6xl bg-gradient-to-r from-transparent via-[#c5a880]/70 to-transparent" aria-hidden="true" />
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 xl:grid-cols-4">
         <div>
-          <Logo className="h-[7.5rem] w-[7.5rem] sm:h-36 sm:w-36" />
+          <Logo className="h-[52px] w-auto sm:h-[60px]" />
           {labels.note ? <p className="mt-2 max-w-xs text-sm leading-relaxed text-mute">{labels.note}</p> : null}
         </div>
         <div>

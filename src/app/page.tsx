@@ -38,7 +38,7 @@ export default async function WelcomePage() {
         <img src={bg} alt="" loading="eager" decoding="sync" fetchPriority="high" />
       </div>
       <div className="welcome-inner">
-        <img src="/brand/logo.svg?v=brown2" alt="Level Skin Studio" className="welcome-logo welcome-in" />
+        <img src="/brand/logo.svg?v=brown3" alt="Level Skin Studio" className="welcome-logo welcome-in" />
         <span className="welcome-rule welcome-in welcome-in-2" aria-hidden="true" />
         <p className="welcome-place welcome-in welcome-in-2">Bruxelles · Place de la Monnaie</p>
         <h1 className="welcome-title welcome-in welcome-in-3">Take your skin to the next level.</h1>

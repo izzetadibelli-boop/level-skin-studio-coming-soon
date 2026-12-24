@@ -10,6 +10,12 @@ import { RESERVATIONS_ENABLED } from "@/lib/features";
 
 export type HeaderViewer = { name: string; role: "ADMIN" | "CUSTOMER" } | null;
 
+const LOCATION_WHISPER: Record<Locale, string> = {
+  fr: "Bruxelles · Place de la Monnaie",
+  nl: "Brussel · Muntplaats",
+  en: "Brussels · Place de la Monnaie",
+};
+
 export function SiteHeader({
   locale,
   notice,
@@ -47,6 +53,7 @@ export function SiteHeader({
       document.body.style.overflow = "";
     };
   }, [open]);
+
   const links = [
     ["services", labels.services],
     ["about", labels.about],
@@ -54,6 +61,7 @@ export function SiteHeader({
     ["gallery", labels.gallery],
     ["contact", labels.contact],
   ] as const;
+
   const accountHref = viewer?.role === "ADMIN" ? "/admin" : `/${locale}/account`;
   const accountLabel = viewer ? (viewer.role === "ADMIN" ? labels.adminLink : labels.myAccount) : labels.signIn;
 
@@ -72,126 +80,217 @@ export function SiteHeader({
     window.location.href = `/${locale}`;
   }
 
-  const langs = (
-    <div className="flex items-center gap-1 text-[13px] font-medium tracking-[0.14em]">
-      {locales.map((item) => (
-        <Link
-          key={item}
-          href={hrefFor(item)}
-          hrefLang={item}
-          onClick={() => {
-            try {
-              document.cookie = `lss_locale=${item};path=/;max-age=31536000;samesite=lax`;
-            } catch {
-              /* cookies blocked */
-            }
-            setOpen(false);
-          }}
-          className={`inline-flex h-11 w-11 items-center justify-center ${item === locale ? "text-ink underline underline-offset-4" : "text-ink/85 hover:text-ink"}`}
-          aria-current={item === locale ? "true" : undefined}
-        >
-          {item.toUpperCase()}
-        </Link>
-      ))}
-    </div>
-  );
+  function renderLangs(compact = false) {
+    return (
+      <div className="flex items-center" role="group" aria-label="Langue / Taal / Language">
+        {locales.map((item, idx) => (
+          <span key={item} className="inline-flex items-center">
+            {idx > 0 ? (
+              <span
+                className={compact ? "mx-1.5 text-[10px] text-[#b69362]/55" : "mx-2.5 text-[10px] text-[#b69362]/60"}
+                aria-hidden="true"
+              >
+                ·
+              </span>
+            ) : null}
+            <Link
+              href={hrefFor(item)}
+              hrefLang={item}
+              onClick={() => {
+                try {
+                  document.cookie = `lss_locale=${item};path=/;max-age=31536000;samesite=lax`;
+                } catch {
+                  /* cookies blocked */
+                }
+                setOpen(false);
+              }}
+              className={`inline-flex items-center whitespace-nowrap transition-colors ${
+                compact ? "min-h-10 px-1 text-[11px] tracking-[0.2em]" : "py-1 text-[10.5px] tracking-[0.22em]"
+              } ${
+                item === locale
+                  ? "border-b border-[#735334] font-semibold text-[#5b4027]"
+                  : "font-medium text-[#5c4c3c]/75 hover:text-[#2a2017]"
+              }`}
+              aria-current={item === locale ? "true" : undefined}
+            >
+              {item.toUpperCase()}
+            </Link>
+          </span>
+        ))}
+      </div>
+    );
+  }
 
   return (
-    <header className="site-header sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-md">
+    <header className="site-header sticky top-0 z-40">
       {notice ? (
-        <p className="bg-ink px-4 py-2 text-center text-[11px] leading-relaxed text-paper">{notice}</p>
+        <p className="bg-[#1e1711] px-4 py-2 text-center text-[11px] tracking-[0.06em] leading-relaxed text-[#f7f1e8]">
+          {notice}
+        </p>
       ) : null}
-      <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 sm:px-5">
-        <Link href={`/${locale}`} className="shrink-0" aria-label="Level Skin Studio">
-          <Logo className="site-logo h-[8rem] w-[8rem] sm:h-[9rem] sm:w-[9rem] xl:h-[11.5rem] xl:w-[11.5rem]" />
+
+      {/* Tier 1: Ultra-luxury utility micro-bar (desktop lg+) */}
+      <div className="hidden border-b border-[#b69362]/20 bg-[#f6efe5]/55 lg:block">
+        <div className="mx-auto flex h-10 max-w-7xl items-center justify-between gap-8 px-8 xl:px-10">
+          <div className="flex shrink-0 items-center">{renderLangs(false)}</div>
+
+          <p className="pointer-events-none hidden select-none whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.3em] text-[#6e5a44]/85 xl:block">
+            {LOCATION_WHISPER[locale]}
+          </p>
+
+          <div className="flex shrink-0 items-center gap-4">
+            <Link
+              href={viewer ? accountHref : `/${locale}/account/login`}
+              className={`whitespace-nowrap text-[10.5px] font-medium uppercase tracking-[0.22em] transition-colors ${
+                active("/account/login") && !viewer
+                  ? "border-b border-[#735334] pb-0.5 text-[#5b4027]"
+                  : "text-[#3d3126]/85 hover:text-[#735334]"
+              }`}
+            >
+              {accountLabel}
+            </Link>
+            {viewer ? (
+              <>
+                <span className="h-3 w-px bg-[#b69362]/45" aria-hidden="true" />
+                <button
+                  type="button"
+                  className="whitespace-nowrap text-[10.5px] font-medium uppercase tracking-[0.22em] text-[#5c4c3c]/75 transition-colors hover:text-[#2a2017]"
+                  onClick={() => void logout()}
+                >
+                  {labels.logout}
+                </button>
+              </>
+            ) : null}
+          </div>
+        </div>
+      </div>
+
+      {/* Tier 2: Main editorial navigation bar */}
+      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-6 px-4 sm:h-[82px] sm:px-6 lg:h-[84px] lg:gap-8 lg:px-8 xl:h-[90px] xl:px-10">
+        <Link href={`/${locale}`} className="site-logo-link shrink-0 py-1.5" aria-label="Level Skin Studio">
+          <Logo className="site-logo h-[44px] w-auto sm:h-[48px] lg:h-[52px] xl:h-[58px]" />
         </Link>
-        <nav className="hidden min-w-0 flex-1 items-center justify-center gap-4 px-3 xl:flex" aria-label="Principale">
+
+        <nav
+          className="hidden min-w-0 flex-1 items-center justify-center gap-6 lg:flex xl:gap-11"
+          aria-label="Principale"
+        >
           {links.map(([path, label]) => (
             <Link
               key={path}
               href={`/${locale}/${path}`}
-              className={`nav-link inline-flex min-h-11 items-center whitespace-nowrap text-[13px] font-medium uppercase tracking-[0.13em] ${active(`/${path}`) ? "text-ink" : "text-ink/85 hover:text-ink"}`}
+              className={`nav-link inline-flex min-h-11 shrink-0 items-center whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.2em] transition-colors xl:text-[11.5px] xl:tracking-[0.22em] ${
+                active(`/${path}`) ? "text-[#1e1711]" : "text-[#3a2f24]/80 hover:text-[#1e1711]"
+              }`}
               aria-current={active(`/${path}`) ? "page" : undefined}
             >
               {label}
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-1 sm:gap-2">
-          <div className="hidden sm:block">{langs}</div>
-          <Link
-            href={viewer ? accountHref : `/${locale}/account/login`}
-            className={`hidden min-h-11 items-center px-2 text-[13px] font-medium uppercase tracking-[0.14em] md:inline-flex ${active("/account/login") && !viewer ? "text-ink underline underline-offset-4" : "text-ink/85 hover:text-ink"}`}
-          >
-            {accountLabel}
-          </Link>
-          {viewer ? (
-            <button type="button" className="hidden min-h-11 px-2 text-[12px] font-medium uppercase tracking-[0.14em] text-ink/75 hover:text-ink xl:inline" onClick={() => void logout()}>
-              {labels.logout}
-            </button>
-          ) : null}
+
+        <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+          <div className="hidden sm:block lg:hidden">{renderLangs(true)}</div>
+
           {reservationsEnabled ? (
-          <Link href={`/${locale}/booking`} className="btn hidden px-3 md:inline-flex">
-            {labels.book}
-          </Link>
+            <Link
+              href={`/${locale}/booking`}
+              className="btn-lux-cta hidden shrink-0 whitespace-nowrap sm:inline-flex"
+            >
+              {labels.book}
+            </Link>
           ) : (
-          <Link href={`/${locale}/contact`} className="btn hidden px-3 md:inline-flex">
-            {labels.contact}
-          </Link>
+            <Link
+              href={`/${locale}/contact`}
+              className="btn-lux-cta hidden shrink-0 whitespace-nowrap sm:inline-flex"
+            >
+              {labels.contact}
+            </Link>
           )}
+
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center border border-line xl:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-[#b69362]/45 bg-[#fbf7f2]/70 transition-colors hover:border-[#735334] lg:hidden"
             aria-expanded={open}
             aria-label={open ? labels.close : labels.menu}
             onClick={() => setOpen((value) => !value)}
           >
-            <span className="flex w-4 flex-col gap-1.5" aria-hidden="true">
-              <span className="h-px bg-ink" />
-              <span className="h-px bg-ink" />
-              <span className="h-px bg-ink" />
+            <span className="flex w-[18px] flex-col gap-[5px]" aria-hidden="true">
+              <span className="h-px bg-[#2a2017]" />
+              <span className="h-px bg-[#2a2017]" />
+              <span className="h-px w-3 self-end bg-[#735334]" />
             </span>
           </button>
         </div>
       </div>
+
       {open && mounted
         ? createPortal(
-        <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-paper px-5 pb-12 pt-4 xl:hidden">
-          <div className="flex items-center justify-between">
-            <Logo className="h-[8rem] w-[8rem]" />
-            <button type="button" className="inline-flex h-11 items-center px-3 text-[13px] font-medium uppercase tracking-[0.18em]" onClick={() => setOpen(false)}>
-              {labels.close}
-            </button>
-          </div>
-          <div className="mt-6 sm:hidden">{langs}</div>
-          <nav className="mt-8 flex flex-col">
-            <Link href={viewer ? accountHref : `/${locale}/account/login`} onClick={() => setOpen(false)} className="inline-flex min-h-14 items-center font-serif text-4xl">
-              {accountLabel}
-            </Link>
-            <Link href={`/${locale}`} onClick={() => setOpen(false)} className="inline-flex min-h-14 items-center font-serif text-4xl">
-              {labels.home}
-            </Link>
-            {links.map(([path, label]) => (
-              <Link key={path} href={`/${locale}/${path}`} onClick={() => setOpen(false)} className="inline-flex min-h-14 items-center font-serif text-4xl">
-                {label}
-              </Link>
-            ))}
-          </nav>
-          <div className="mt-8 flex flex-col gap-3">
-            {reservationsEnabled ? (
-            <Link href={`/${locale}/booking`} onClick={() => setOpen(false)} className="btn w-full">
-              {labels.book}
-            </Link>
-            ) : null}
-            {viewer ? (
-              <button type="button" className="btn-ghost btn w-full" onClick={() => void logout()}>
-                {labels.logout}
-              </button>
-            ) : null}
-          </div>
-        </div>,
-        document.body,
-      )
+            <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-[#f8f3eb]/98 px-6 pb-12 pt-5 backdrop-blur-xl lg:hidden">
+              <div className="flex items-center justify-between border-b border-[#b69362]/25 pb-4">
+                <Link href={`/${locale}`} onClick={() => setOpen(false)} aria-label="Level Skin Studio">
+                  <Logo className="h-[46px] w-auto" />
+                </Link>
+                <button
+                  type="button"
+                  className="inline-flex h-11 items-center px-2 text-[11px] font-medium uppercase tracking-[0.22em] text-[#3a2f24]"
+                  onClick={() => setOpen(false)}
+                >
+                  {labels.close}
+                </button>
+              </div>
+
+              <div className="mt-5 flex items-center justify-between border-b border-[#b69362]/18 pb-4">
+                <span className="text-[10px] uppercase tracking-[0.24em] text-[#735334]/80">
+                  {LOCATION_WHISPER[locale]}
+                </span>
+                <div>{renderLangs(true)}</div>
+              </div>
+
+              <nav className="mt-4 flex flex-col divide-y divide-[#b69362]/18">
+                <Link
+                  href={`/${locale}`}
+                  onClick={() => setOpen(false)}
+                  className="inline-flex min-h-[3.5rem] items-center font-serif text-[2rem] tracking-[-0.01em] text-[#1e1711]"
+                >
+                  {labels.home}
+                </Link>
+                {links.map(([path, label]) => (
+                  <Link
+                    key={path}
+                    href={`/${locale}/${path}`}
+                    onClick={() => setOpen(false)}
+                    className={`inline-flex min-h-[3.5rem] items-center font-serif text-[2rem] tracking-[-0.01em] ${
+                      active(`/${path}`) ? "text-[#735334]" : "text-[#1e1711]"
+                    }`}
+                  >
+                    {label}
+                  </Link>
+                ))}
+                <Link
+                  href={viewer ? accountHref : `/${locale}/account/login`}
+                  onClick={() => setOpen(false)}
+                  className="inline-flex min-h-[3.5rem] items-center text-[12px] font-medium uppercase tracking-[0.24em] text-[#5b4027]"
+                >
+                  {accountLabel}
+                </Link>
+              </nav>
+
+              <div className="mt-8 flex flex-col gap-3">
+                {reservationsEnabled ? (
+                  <Link href={`/${locale}/booking`} onClick={() => setOpen(false)} className="btn w-full">
+                    {labels.book}
+                  </Link>
+                ) : null}
+                {viewer ? (
+                  <button type="button" className="btn-ghost btn w-full" onClick={() => void logout()}>
+                    {labels.logout}
+                  </button>
+                ) : null}
+              </div>
+            </div>,
+            document.body,
+          )
         : null}
     </header>
   );
