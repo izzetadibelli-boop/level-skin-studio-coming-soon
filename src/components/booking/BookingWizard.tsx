@@ -46,7 +46,9 @@ export function BookingWizard({
   const [serviceId, setServiceId] = useState(initialServiceId ?? "");
   const [practitionerId, setPractitionerId] = useState("any");
   const [slot, setSlot] = useState<{ date: string; startMin: number } | null>(null);
-  const [name, setName] = useState(me?.name ?? "");
+  const initialParts = (me?.name ?? "").trim().split(/\s+/).filter(Boolean);
+  const [firstName, setFirstName] = useState(initialParts[0] ?? "");
+  const [lastName, setLastName] = useState(initialParts.slice(1).join(" "));
   const [email, setEmail] = useState(me?.email ?? "");
   const [phone, setPhone] = useState(me?.phone ?? "");
   const [notes, setNotes] = useState("");
@@ -70,7 +72,7 @@ export function BookingWizard({
         practitionerId: practitionerId === "any" ? null : practitionerId,
         date: slot?.date,
         startMin: slot?.startMin,
-        name,
+        name: `${firstName.trim()} ${lastName.trim()}`.trim(),
         email,
         phone,
         notes,
@@ -207,10 +209,16 @@ export function BookingWizard({
                 {service.duration ? `${service.name} · ${service.price} · ${service.duration}` : `${service.name} · ${service.price}`}
               </p>
             ) : null}
-            <label className="block">
-              <span className="label">{t(copy.booking.name)}</span>
-              <input className="field" required minLength={2} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
-            </label>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="block">
+                <span className="label">{locale === "nl" ? "Achternaam" : locale === "en" ? "Last name" : "Nom"}</span>
+                <input className="field" required minLength={1} value={lastName} onChange={(e) => setLastName(e.target.value)} autoComplete="family-name" />
+              </label>
+              <label className="block">
+                <span className="label">{locale === "nl" ? "Voornaam" : locale === "en" ? "First name" : "Prénom"}</span>
+                <input className="field" required minLength={1} value={firstName} onChange={(e) => setFirstName(e.target.value)} autoComplete="given-name" />
+              </label>
+            </div>
             <label className="block">
               <span className="label">{t(copy.booking.email)}</span>
               <input className="field" required type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
