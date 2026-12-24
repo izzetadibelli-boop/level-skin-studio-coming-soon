@@ -10,7 +10,7 @@
  * Nothing else needs to change: booking pages, wizard, APIs, accounts and admin stay intact.
  */
 export const RESERVATIONS_ENABLED: boolean =
-  process.env.NEXT_PUBLIC_RESERVATIONS_ENABLED === "true" ? true : false;
+  process.env.NEXT_PUBLIC_RESERVATIONS_ENABLED === "false" ? false : true;
 
 /**
  * Footer link to /admin. The admin panel needs the Node server + database, which the

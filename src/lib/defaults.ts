@@ -451,7 +451,7 @@ export const defaults: SiteBundle = {
     slotStepMin: 15,
     horizonDays: 60,
     studioName: "Level Skin Studio",
-    reservationsEnabled: false,
+    reservationsEnabled: true,
   },
   comingSoon: {
     enabled: false,
