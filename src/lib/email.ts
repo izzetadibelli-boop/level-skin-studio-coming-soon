@@ -125,11 +125,15 @@ function copy(kind: "booking" | "cancellation" | "reschedule" | "reminder") {
         nl: "Uw afspraak — Level Skin Studio",
         en: "Your appointment — Level Skin Studio",
       },
-      title: { fr: "C'est réservé.", nl: "Gereserveerd.", en: "You're booked." },
+      title: {
+        fr: "Votre rendez-vous est confirmé.",
+        nl: "Uw afspraak is bevestigd.",
+        en: "Your appointment is confirmed.",
+      },
       lead: {
-        fr: "Nous vous attendons au studio. Un rappel part avant le rendez-vous.",
-        nl: "We verwachten u in het atelier. Een herinnering volgt voor de afspraak.",
-        en: "We will see you at the studio. A reminder is sent before the appointment.",
+        fr: "Merci pour votre confiance.\n\nNous avons hâte de vous accueillir chez Level Skin Studio pour un moment dédié à votre peau.\n\nÀ très bientôt.",
+        nl: "Bedankt voor uw vertrouwen.\n\nWe kijken ernaar uit om u te verwelkomen bij Level Skin Studio voor een moment gewijd aan uw huid.\n\nTot heel binnenkort.",
+        en: "Thank you for your trust.\n\nWe look forward to welcoming you at Level Skin Studio for a moment dedicated to your skin.\n\nSee you very soon.",
       },
     },
     cancellation: {
@@ -138,11 +142,15 @@ function copy(kind: "booking" | "cancellation" | "reschedule" | "reminder") {
         nl: "Annulering — Level Skin Studio",
         en: "Cancellation — Level Skin Studio",
       },
-      title: { fr: "Rendez-vous annulé.", nl: "Afspraak geannuleerd.", en: "Appointment cancelled." },
+      title: {
+        fr: "Votre rendez-vous a bien été annulé.",
+        nl: "Uw afspraak is geannuleerd.",
+        en: "Your appointment has been cancelled.",
+      },
       lead: {
-        fr: "Le créneau est libéré. Vous pouvez en choisir un autre quand vous voulez.",
-        nl: "Het uur is weer vrij. U kunt een nieuw moment kiezen wanneer u wilt.",
-        en: "The time has been released. You can choose another whenever you wish.",
+        fr: "Vous pouvez réserver un nouveau rendez-vous à tout moment sur notre site.\n\nAu plaisir de vous accueillir prochainement chez Level Skin Studio.",
+        nl: "U kunt op elk moment een nieuwe afspraak boeken via onze website.\n\nWe hopen u binnenkort weer te mogen verwelkomen bij Level Skin Studio.",
+        en: "You can book a new appointment at any time on our website.\n\nWe look forward to welcoming you soon at Level Skin Studio.",
       },
     },
     reschedule: {
@@ -205,12 +213,14 @@ export async function sendCustomerMail(appointment: MailAppointment, kind: "book
       : `<p style="margin:22px 0 0;"><a href="${link}" style="display:inline-block;background:#1a1a18;color:#f6f4f1;text-decoration:none;padding:12px 18px;letter-spacing:0.16em;font-size:11px;text-transform:uppercase;">${esc(l3(locale, "Voir le rendez-vous", "Afspraak bekijken", "View appointment"))}</a></p>`;
   const html = shell(
     text.title[locale],
-    `<p style="margin:0 0 18px;">${esc(text.lead[locale])}</p>${htmlRows}${button}<p style="margin:22px 0 0;color:#6f6c66;font-size:13px;">${esc(content.contact.addressNote[locale])}</p>`,
+    `${text.lead[locale].split("\n\n").map((para, i, arr) => `<p style="margin:0 0 ${i === arr.length - 1 ? 18 : 12}px;">${esc(para)}</p>`).join("")}${htmlRows}${button}<p style="margin:22px 0 0;color:#6f6c66;font-size:13px;">${esc(content.contact.addressNote[locale])}</p>`,
     locale,
   );
   const plain = [
     text.title[locale],
+    "",
     text.lead[locale],
+    "",
     ...rows.map(([label, value]) => `${label}: ${value}`),
     ...(kind === "cancellation" ? [] : [link]),
     content.contact.addressNote[locale],

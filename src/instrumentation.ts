@@ -34,6 +34,12 @@ export async function register() {
   } catch (err) {
     console.error("syncHorizonAndConfirmCopy failed:", err);
   }
+  try {
+    const { syncConfirmCancelCopy } = await import("./lib/confirm-copy-sync");
+    await syncConfirmCancelCopy();
+  } catch (err) {
+    console.error("syncConfirmCancelCopy failed:", err);
+  }
   const { startReminderLoop } = await import("./lib/reminders");
   startReminderLoop();
 }
