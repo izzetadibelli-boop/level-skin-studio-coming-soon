@@ -37,6 +37,7 @@ export const ui = {
     home: { fr: "Accueil", nl: "Home", en: "Home" },
     services: { fr: "Soins", nl: "Behandelingen", en: "Services" },
     about: { fr: "Le studio", nl: "Het atelier", en: "The studio" },
+    aboutMe: { fr: "About me", nl: "Over mij", en: "About me" },
     gallery: { fr: "Galerie", nl: "Galerij", en: "Gallery" },
     contact: { fr: "Contact", nl: "Contact", en: "Contact" },
     book: { fr: "Réserver", nl: "Reserveren", en: "Book" },

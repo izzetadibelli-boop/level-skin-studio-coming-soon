@@ -62,6 +62,7 @@ export default async function LocaleLayout({
           home: content.copy.nav.home[locale],
           services: content.copy.nav.services[locale],
           about: content.copy.nav.about[locale],
+          aboutMe: content.copy.nav.aboutMe[locale],
           gallery: content.copy.nav.gallery[locale],
           contact: content.copy.nav.contact[locale],
           book: content.copy.nav.book[locale],

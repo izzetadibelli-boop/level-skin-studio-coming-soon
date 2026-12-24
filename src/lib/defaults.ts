@@ -29,7 +29,7 @@ export type SiteBundle = {
   brands: { eyebrow: L10n; title: L10n; text: L10n; images: string[] };
   categoryBlocks: { matchFr: string; kicker: L10n; intro: L10n; note: L10n }[];
   copy: {
-    nav: Record<"home" | "services" | "about" | "gallery" | "contact" | "book" | "signIn" | "myAccount" | "adminLink" | "logout" | "menu" | "close", L10n>;
+    nav: Record<"home" | "services" | "about" | "aboutMe" | "gallery" | "contact" | "book" | "signIn" | "myAccount" | "adminLink" | "logout" | "menu" | "close", L10n>;
     footer: Record<"visit" | "hours" | "legal" | "rights" | "note" | "privacy", L10n>;
     home: Record<"book" | "discover" | "servicesEyebrow" | "servicesTitle" | "allServices" | "stories" | "gallery" | "seeGallery" | "ctaTitle" | "ctaText", L10n>;
     servicesPage: Record<"brand" | "tagline" | "lede" | "book" | "consult" | "empty" | "concerns" | "closing1" | "closing2", L10n>;
@@ -356,6 +356,7 @@ export const defaults: SiteBundle = {
       home: ui.nav.home,
       services: ui.nav.services,
       about: ui.nav.about,
+      aboutMe: ui.nav.aboutMe,
       gallery: ui.nav.gallery,
       contact: ui.nav.contact,
       book: ui.nav.book,

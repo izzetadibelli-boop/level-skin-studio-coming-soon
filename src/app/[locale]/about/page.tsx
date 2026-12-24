@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SmartImage } from "@/components/StudioImage";
 import { AboutBody } from "@/components/public/AboutBody";
-import { AboutMeBody } from "@/components/public/AboutMeBody";
 import { getContent } from "@/lib/content";
 import { isLocale, l3 } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
@@ -52,21 +51,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           </span>
         </div>
       </div>
-      <section id="about-me" className="mt-16 border-y border-[#c5a880]/25 bg-cream/45 backdrop-blur-[2px] md:mt-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-16 md:py-24">
-          <div className="lss-reveal lux-portrait mx-auto w-full max-w-sm md:max-w-md">
-            <div className="lux-frame">
-              <SmartImage src={content.aboutMe.image} alt={content.aboutMe.imageAlt[locale]} sizes="(min-width: 768px) 40vw, 100vw" className="aspect-[2/3] object-cover object-top" />
-            </div>
-          </div>
-          <div className="lss-reveal min-w-0">
-            {content.aboutMe.eyebrow[locale] ? <p className="eyebrow eyebrow-dash">{content.aboutMe.eyebrow[locale]}</p> : null}
-            <h2 className="mt-4 font-serif text-4xl leading-[1] md:text-5xl xl:text-6xl">{content.aboutMe.title[locale]}</h2>
-            <span className="lux-rule mt-6" aria-hidden="true" />
-            <AboutMeBody text={content.aboutMe.body[locale]} className="mt-6 text-base text-ink-soft" />
-          </div>
-        </div>
-      </section>
+      <div className="mx-auto mt-6 flex max-w-6xl justify-start px-4 sm:px-6 md:mt-10">
+        <Link href={"/" + locale + "/about-me"} className="group inline-flex min-h-11 items-center gap-3 text-[11px] font-medium uppercase tracking-[0.18em] text-ink-soft hover:text-ink">
+          <span className="h-px w-8 bg-[#c5a880]" aria-hidden="true" />
+          {content.copy.nav.aboutMe[locale]}
+          <IconArrowRight size={14} className="btn-arrow" />
+        </Link>
+      </div>
       {people.length > 0 ? (
       <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6">
         <p className="eyebrow">{content.copy.aboutPage.team[locale]}</p>

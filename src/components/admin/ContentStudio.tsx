@@ -15,6 +15,7 @@ const labels: Record<string, Record<string, string>> = {
     home: "Accueil",
     services: "Soins",
     about: "Le studio",
+    aboutMe: "About me",
     gallery: "Galerie",
     contact: "Contact",
     book: "Bouton réserver",

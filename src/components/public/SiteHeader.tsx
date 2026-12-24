@@ -25,6 +25,7 @@ export function SiteHeader({
     home: string;
     services: string;
     about: string;
+    aboutMe: string;
     gallery: string;
     contact: string;
     book: string;
@@ -49,6 +50,7 @@ export function SiteHeader({
   const links = [
     ["services", labels.services],
     ["about", labels.about],
+    ["about-me", labels.aboutMe],
     ["gallery", labels.gallery],
     ["contact", labels.contact],
   ] as const;
@@ -103,12 +105,12 @@ export function SiteHeader({
         <Link href={`/${locale}`} className="shrink-0" aria-label="Level Skin Studio">
           <Logo className="site-logo h-[8rem] w-[8rem] sm:h-[9rem] sm:w-[9rem] xl:h-[11.5rem] xl:w-[11.5rem]" />
         </Link>
-        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 xl:flex" aria-label="Principale">
+        <nav className="hidden min-w-0 flex-1 items-center justify-center gap-4 px-3 xl:flex" aria-label="Principale">
           {links.map(([path, label]) => (
             <Link
               key={path}
               href={`/${locale}/${path}`}
-              className={`nav-link inline-flex min-h-11 items-center text-[13px] font-medium uppercase tracking-[0.16em] ${active(`/${path}`) ? "text-ink" : "text-ink/85 hover:text-ink"}`}
+              className={`nav-link inline-flex min-h-11 items-center whitespace-nowrap text-[13px] font-medium uppercase tracking-[0.13em] ${active(`/${path}`) ? "text-ink" : "text-ink/85 hover:text-ink"}`}
               aria-current={active(`/${path}`) ? "page" : undefined}
             >
               {label}
