@@ -171,9 +171,14 @@ export const ui = {
   confirm: {
     title: { fr: "C'est noté.", nl: "Genoteerd.", en: "You're booked." },
     text: {
-      fr: "Un e-mail de confirmation part vers vous et vers le studio. Sans clé d'envoi configurée, le message est conservé dans le journal de l'administration.",
-      nl: "Een bevestiging gaat naar u en naar het atelier. Zonder ingestelde verzendsleutel blijft het bericht in het beheerslogboek.",
-      en: "A confirmation is sent to you and to the studio. Without an email key configured, the message is kept in the admin log.",
+      fr: "Un e-mail de confirmation vient de vous être envoyé ainsi qu’au studio.",
+      nl: "Er is een bevestigingsmail naar u en naar het atelier verstuurd.",
+      en: "A confirmation email has been sent to you and to the studio.",
+    },
+    spamNote: {
+      fr: "Vous ne recevez pas l’e-mail ? Pensez à vérifier votre dossier spam ou courriers indésirables.",
+      nl: "Geen e-mail ontvangen? Controleer dan ook uw map spam of ongewenste e-mail.",
+      en: "Didn't receive the email? Please check your spam or junk folder.",
     },
     when: { fr: "Quand", nl: "Wanneer", en: "When" },
     service: { fr: "Soin", nl: "Behandeling", en: "Service" },

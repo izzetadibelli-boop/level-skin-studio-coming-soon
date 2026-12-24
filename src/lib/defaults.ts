@@ -62,7 +62,7 @@ export type SiteBundle = {
       | "nonePract",
       L10n
     >;
-    confirm: Record<"title" | "text" | "when" | "service" | "with" | "studio" | "ref" | "cancelled" | "completed" | "addToAccount" | "backHome", L10n>;
+    confirm: Record<"title" | "text" | "when" | "service" | "with" | "studio" | "ref" | "cancelled" | "completed" | "addToAccount" | "backHome" | "spamNote", L10n>;
     manage: Record<"cancel" | "reschedule" | "keep" | "confirmCancel" | "saveMove" | "policy" | "locked" | "doneCancel" | "doneMove", L10n>;
     account: Record<
       "hello" | "upcoming" | "past" | "emptyUp" | "emptyPast" | "profile" | "logout" | "book" | "save" | "saved" | "password" | "currentPassword" | "language" | "detail",
@@ -449,7 +449,7 @@ export const defaults: SiteBundle = {
     reminderHours: 24,
     minLeadMinutes: 120,
     slotStepMin: 15,
-    horizonDays: 60,
+    horizonDays: 365,
     studioName: "Level Skin Studio",
     reservationsEnabled: true,
   },

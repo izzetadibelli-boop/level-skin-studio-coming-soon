@@ -28,6 +28,12 @@ export async function register() {
   } catch (err) {
     console.error("syncCancellationHours failed:", err);
   }
+  try {
+    const { syncHorizonAndConfirmCopy } = await import("./lib/horizon-and-copy-sync");
+    await syncHorizonAndConfirmCopy();
+  } catch (err) {
+    console.error("syncHorizonAndConfirmCopy failed:", err);
+  }
   const { startReminderLoop } = await import("./lib/reminders");
   startReminderLoop();
 }

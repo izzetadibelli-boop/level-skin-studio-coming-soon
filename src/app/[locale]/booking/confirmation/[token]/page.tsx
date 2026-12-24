@@ -60,7 +60,10 @@ export default async function ConfirmationPage({ params }: { params: Promise<{ l
         status={appointment.status}
         policy={content.copy.manage.policy[locale].replace("{hours}", String(content.settings.cancellationHours))}
       />
-      <div className="mt-10 flex flex-wrap gap-3">
+      <p className="mt-8 border-l-2 border-[#96734E] bg-cream/70 px-4 py-3 text-sm text-mute">
+        {content.copy.confirm.spamNote[locale]}
+      </p>
+      <div className="mt-8 flex flex-wrap gap-3">
         <Link href={`/${locale}`} className="btn-ghost btn">
           {content.copy.confirm.backHome[locale]}
         </Link>

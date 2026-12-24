@@ -60,7 +60,7 @@ export function computeDay(args: {
   const { date, duration, step, now } = args;
   if (args.closed.has(date)) return [];
   const ahead = diffDays(now.date, date);
-  const horizon = args.staff ? 180 : args.horizonDays;
+  const horizon = args.staff ? Math.max(365, args.horizonDays) : args.horizonDays;
   if (ahead < 0 || ahead > horizon) return [];
   const studioRow = args.opening.find((row) => row.weekday === weekdaySun0(date));
   if (!studioRow || studioRow.closed) return [];
