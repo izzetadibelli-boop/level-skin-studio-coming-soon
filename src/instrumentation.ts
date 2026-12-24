@@ -52,6 +52,12 @@ export async function register() {
   } catch (err) {
     console.error("syncServiceDurations failed:", err);
   }
+  try {
+    const { syncBusraOnlyFullWeek } = await import("./lib/admin-sync-fix");
+    await syncBusraOnlyFullWeek();
+  } catch (err) {
+    console.error("syncBusraOnlyFullWeek failed:", err);
+  }
   const { startReminderLoop } = await import("./lib/reminders");
   startReminderLoop();
 }

@@ -418,12 +418,17 @@ export function HoursAdmin({
         className="space-y-3"
         onSubmit={async (event) => {
           event.preventDefault();
-          await postAdmin({
-            action: "saveHours",
-            rows: rows.map((row) => ({ ...row, startMin: timeToMinutes(row.start), endMin: timeToMinutes(row.end) })),
-          });
-          setNote("Horaires enregistrés.");
-          router.refresh();
+          setNote("");
+          try {
+            await postAdmin({
+              action: "saveHours",
+              rows: rows.map((row) => ({ ...row, startMin: timeToMinutes(row.start), endMin: timeToMinutes(row.end) })),
+            });
+            setNote("Horaires enregistrés.");
+            router.refresh();
+          } catch (error) {
+            setNote(error instanceof Error ? error.message : "Erreur");
+          }
         }}
       >
         {rows.map((row, index) => (

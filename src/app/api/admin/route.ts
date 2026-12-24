@@ -8,6 +8,14 @@ import { saveBundle } from "@/lib/content";
 import { prisma } from "@/lib/prisma";
 import type { Locale } from "@/lib/i18n";
 
+function revalidateAll() {
+  revalidatePath("/", "layout");
+  revalidatePath("/admin", "layout");
+  revalidatePath("/fr", "layout");
+  revalidatePath("/nl", "layout");
+  revalidatePath("/en", "layout");
+}
+
 function str(value: unknown, max = 500) {
   return String(value ?? "").trim().slice(0, max);
 }
@@ -80,6 +88,7 @@ export async function POST(req: Request) {
           data: ids.map((practitionerId) => ({ practitionerId, serviceId: service.id })),
         });
       }
+      revalidateAll();
       return NextResponse.json({ ok: true, id: service.id });
     }
 
@@ -88,6 +97,7 @@ export async function POST(req: Request) {
       const count = await prisma.appointment.count({ where: { serviceId: id } });
       if (count > 0) await prisma.service.update({ where: { id }, data: { active: false } });
       else await prisma.service.delete({ where: { id } });
+      revalidateAll();
       return NextResponse.json({ ok: true });
     }
 
@@ -129,6 +139,7 @@ export async function POST(req: Request) {
           endMin: Number(hour.endMin),
         }));
       if (rows.length) await prisma.practitionerHour.createMany({ data: rows });
+      revalidateAll();
       return NextResponse.json({ ok: true, id: person.id });
     }
 
@@ -137,21 +148,47 @@ export async function POST(req: Request) {
       const count = await prisma.appointment.count({ where: { practitionerId: id } });
       if (count > 0) await prisma.practitioner.update({ where: { id }, data: { active: false } });
       else await prisma.practitioner.delete({ where: { id } });
+      revalidateAll();
       return NextResponse.json({ ok: true });
     }
 
     if (action === "saveHours") {
       const rows = Array.isArray(body.rows) ? body.rows : [];
+      const openRows: { weekday: number; startMin: number; endMin: number }[] = [];
       for (const row of rows) {
         const item = row as { weekday?: number; closed?: boolean; startMin?: number; endMin?: number };
         const weekday = Number(item.weekday);
         if (weekday < 0 || weekday > 6) continue;
+        const closed = Boolean(item.closed);
+        const startMin = num(item.startMin, 600);
+        const endMin = num(item.endMin, 1140);
         await prisma.openingHour.upsert({
           where: { weekday },
-          update: { closed: Boolean(item.closed), startMin: num(item.startMin, 600), endMin: num(item.endMin, 1140) },
-          create: { weekday, closed: Boolean(item.closed), startMin: num(item.startMin, 600), endMin: num(item.endMin, 1140) },
+          update: { closed, startMin, endMin },
+          create: { weekday, closed, startMin, endMin },
         });
+        if (!closed && endMin > startMin) openRows.push({ weekday, startMin, endMin });
       }
+      // When there is a single active practitioner, ensure her hours cover every open studio slot
+      // so Horaires changes in the Admin Panel immediately apply on the live booking calendar.
+      const activePracs = await prisma.practitioner.findMany({ where: { active: true }, include: { hours: true } });
+      if (activePracs.length === 1) {
+        const sole = activePracs[0];
+        for (const r of openRows) {
+          const existing = sole.hours.find((h) => h.weekday === r.weekday);
+          if (!existing) {
+            await prisma.practitionerHour.create({
+              data: { practitionerId: sole.id, weekday: r.weekday, startMin: r.startMin, endMin: r.endMin },
+            });
+          } else if (existing.startMin > r.startMin || existing.endMin < r.endMin) {
+            await prisma.practitionerHour.update({
+              where: { id: existing.id },
+              data: { startMin: Math.min(existing.startMin, r.startMin), endMin: Math.max(existing.endMin, r.endMin) },
+            });
+          }
+        }
+      }
+      revalidateAll();
       return NextResponse.json({ ok: true });
     }
 
@@ -163,27 +200,31 @@ export async function POST(req: Request) {
         update: { reason: str(body.reason, 160) },
         create: { date, reason: str(body.reason, 160) },
       });
+      revalidateAll();
       return NextResponse.json({ ok: true });
     }
 
     if (action === "deleteClosedDay") {
       await prisma.closedDay.delete({ where: { id: str(body.id, 40) } });
+      revalidateAll();
       return NextResponse.json({ ok: true });
     }
 
     if (action === "saveContent") {
       await saveBundle(body.content);
-      revalidatePath("/", "layout");
+      revalidateAll();
       return NextResponse.json({ ok: true });
     }
 
     if (action === "markMessageRead") {
       await prisma.contactMessage.update({ where: { id: str(body.id, 40) }, data: { read: Boolean(body.read) } });
+      revalidateAll();
       return NextResponse.json({ ok: true });
     }
 
     if (action === "deleteMessage") {
       await prisma.contactMessage.delete({ where: { id: str(body.id, 40) } });
+      revalidateAll();
       return NextResponse.json({ ok: true });
     }
 
@@ -200,21 +241,25 @@ export async function POST(req: Request) {
       const image = id
         ? await prisma.galleryImage.update({ where: { id }, data })
         : await prisma.galleryImage.create({ data });
+      revalidateAll();
       return NextResponse.json({ ok: true, id: image.id });
     }
 
     if (action === "deleteGallery") {
       await prisma.galleryImage.delete({ where: { id: str(body.id, 40) } });
+      revalidateAll();
       return NextResponse.json({ ok: true });
     }
 
     if (action === "markRead") {
       await prisma.notification.update({ where: { id: str(body.id, 40) }, data: { read: true } });
+      revalidateAll();
       return NextResponse.json({ ok: true });
     }
 
     if (action === "markAllRead") {
       await prisma.notification.updateMany({ where: { read: false }, data: { read: true } });
+      revalidateAll();
       return NextResponse.json({ ok: true });
     }
 
@@ -244,7 +289,8 @@ export async function POST(req: Request) {
         );
         if (status === "CANCELLED") await cancelAppointment(created.id, { staff: true });
         else if (status === "COMPLETED") await prisma.appointment.update({ where: { id: created.id }, data: { status } });
-        return NextResponse.json({ ok: true, id: created.id });
+        revalidateAll();
+      return NextResponse.json({ ok: true, id: created.id });
       }
       const current = await prisma.appointment.findUnique({ where: { id } });
       if (!current) throw new AppError("NOT_FOUND");
@@ -279,6 +325,7 @@ export async function POST(req: Request) {
       } else if (status !== current.status && current.status !== "CANCELLED") {
         await prisma.appointment.update({ where: { id }, data: { status } });
       }
+      revalidateAll();
       return NextResponse.json({ ok: true, id });
     }
 
