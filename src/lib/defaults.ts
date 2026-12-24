@@ -445,7 +445,7 @@ export const defaults: SiteBundle = {
     },
   },
   settings: {
-    cancellationHours: 24,
+    cancellationHours: 12,
     reminderHours: 24,
     minLeadMinutes: 120,
     slotStepMin: 15,

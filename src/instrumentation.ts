@@ -22,6 +22,12 @@ export async function register() {
   } catch (err) {
     console.error("syncLedDuration failed:", err);
   }
+  try {
+    const { syncCancellationHours } = await import("./lib/cancellation-policy-sync");
+    await syncCancellationHours();
+  } catch (err) {
+    console.error("syncCancellationHours failed:", err);
+  }
   const { startReminderLoop } = await import("./lib/reminders");
   startReminderLoop();
 }
