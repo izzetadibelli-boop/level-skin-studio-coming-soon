@@ -25,8 +25,17 @@ export default async function WelcomePage() {
   const bg = content.background?.image || "/media/studio-bg.jpg";
   return (
     <div className="welcome">
-      <div className="welcome-bg" aria-hidden="true">
-        <img src={bg} alt="" decoding="async" />
+      <div
+        className="welcome-bg"
+        aria-hidden="true"
+        style={
+          {
+            "--welcome-bg-opacity": String(content.background?.opacity ?? 0.42),
+            "--welcome-bg-blur": `${content.background?.blur ?? 3}px`,
+          } as React.CSSProperties
+        }
+      >
+        <img src={bg} alt="" loading="eager" decoding="sync" fetchPriority="high" />
       </div>
       <div className="welcome-inner">
         <img src="/brand/logo.svg?v=brown2" alt="Level Skin Studio" className="welcome-logo welcome-in" />

@@ -39,15 +39,22 @@ export default async function LocaleLayout({
   return (
     <>
       <SetLang locale={locale} />
-      <div className="site-bg" aria-hidden="true">
+      <div
+        className="site-bg"
+        aria-hidden="true"
+        style={
+          {
+            "--site-bg-opacity": String(content.background.opacity),
+            "--site-bg-blur": `${content.background.blur}px`,
+          } as React.CSSProperties
+        }
+      >
         <img
           src={content.background.image || "/media/studio-bg.jpg"}
           alt=""
-          decoding="async"
-          style={{
-            opacity: content.background.opacity,
-            filter: `blur(${content.background.blur}px) saturate(0.88) brightness(1.03)`,
-          }}
+          loading="eager"
+          decoding="sync"
+          fetchPriority="high"
         />
       </div>
       <LuxuryMotion />
