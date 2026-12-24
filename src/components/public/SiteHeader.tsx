@@ -101,7 +101,7 @@ export function SiteHeader({
       ) : null}
       <div className="relative mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 sm:px-5">
         <Link href={`/${locale}`} className="shrink-0" aria-label="Level Skin Studio">
-          <Logo className="site-logo h-[6.5rem] w-[6.5rem] sm:h-[7.75rem] sm:w-[7.75rem] xl:h-36 xl:w-36" />
+          <Logo className="site-logo h-[8rem] w-[8rem] sm:h-[9rem] sm:w-[9rem] xl:h-[11.5rem] xl:w-[11.5rem]" />
         </Link>
         <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-6 xl:flex" aria-label="Principale">
           {links.map(([path, label]) => (
@@ -156,7 +156,7 @@ export function SiteHeader({
         ? createPortal(
         <div className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-paper px-5 pb-12 pt-4 xl:hidden">
           <div className="flex items-center justify-between">
-            <Logo className="h-[6.5rem] w-[6.5rem]" />
+            <Logo className="h-[8rem] w-[8rem]" />
             <button type="button" className="inline-flex h-11 items-center px-3 text-[13px] font-medium uppercase tracking-[0.18em]" onClick={() => setOpen(false)}>
               {labels.close}
             </button>

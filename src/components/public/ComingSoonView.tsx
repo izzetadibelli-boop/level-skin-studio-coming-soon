@@ -9,7 +9,7 @@ export function ComingSoonView({ locale, soon }: { locale: Locale; soon: SiteBun
     <div className="min-h-screen overflow-x-clip bg-paper text-ink">
       <div className="mx-auto grid min-h-screen max-w-6xl items-center gap-6 px-5 py-6 sm:gap-10 sm:px-8 sm:py-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:py-10">
         <div className="min-w-0">
-          <img src="/brand/logo.svg" alt="LeVEL Skin Studio" className="h-16 w-16 sm:h-24 sm:w-24" />
+          <img src="/brand/logo.svg?v=brown2" alt="LeVEL Skin Studio" className="h-16 w-16 sm:h-24 sm:w-24" />
           <nav className="mt-4 flex gap-1 sm:mt-6" aria-label="Langue">
             {locales.map((item) => (
               <Link

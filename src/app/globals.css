@@ -308,11 +308,11 @@ h1.font-serif {
 :root {
   --lss-gold: #b69362;
   --lss-gold-soft: #c5a880;
-  --lss-header-h: 7rem;
+  --lss-header-h: 8.0625rem;
   --lss-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
-@media (min-width: 640px) { :root { --lss-header-h: 8.25rem; } }
-@media (min-width: 1280px) { :root { --lss-header-h: 9.5rem; } }
+@media (min-width: 640px) { :root { --lss-header-h: 9.0625rem; } }
+@media (min-width: 1280px) { :root { --lss-header-h: 11.5625rem; } }
 
 /* Scroll progress hairline */
 .lss-progress {
@@ -1205,7 +1205,7 @@ html.lss-motion-ready .lss-reveal.is-pending:not(.is-in) {
   display: flex; flex-direction: column; align-items: center;
   width: 100%; max-width: 44rem;
 }
-.welcome-logo { width: clamp(9rem, 7rem + 8vw, 14rem); height: auto; }
+.welcome-logo { width: clamp(12rem, 8.5rem + 9vw, 18.5rem); height: auto; }
 .welcome-rule {
   display: block; width: 5.5rem; height: 1px; margin-top: 0.5rem;
   background: linear-gradient(90deg, transparent, #c5a880, transparent);
@@ -1244,7 +1244,7 @@ html.lss-motion-ready .lss-reveal.is-pending:not(.is-in) {
 .welcome-in-3 { animation-delay: 0.3s; }
 .welcome-in-4 { animation-delay: 0.45s; }
 @media (max-height: 700px) {
-  .welcome-logo { width: clamp(7rem, 6rem + 6vw, 10rem); }
+  .welcome-logo { width: clamp(9rem, 7.5rem + 6vw, 13rem); }
   .welcome-actions { margin-top: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
