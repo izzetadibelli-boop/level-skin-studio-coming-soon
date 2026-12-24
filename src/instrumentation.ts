@@ -40,6 +40,12 @@ export async function register() {
   } catch (err) {
     console.error("syncConfirmCancelCopy failed:", err);
   }
+  try {
+    const { syncHourlySchedule } = await import("./lib/schedule-sync");
+    await syncHourlySchedule();
+  } catch (err) {
+    console.error("syncHourlySchedule failed:", err);
+  }
   const { startReminderLoop } = await import("./lib/reminders");
   startReminderLoop();
 }

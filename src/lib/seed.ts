@@ -6,7 +6,7 @@ import { prisma } from "./prisma";
 import { treatmentCatalog } from "./treatment-catalog";
 import { addDays, brusselsToday } from "./time";
 
-const weekdayHours = (endSat = 1080) => [
+const weekdayHours = (endSat = 1140) => [
   ...[2, 3, 4, 5].map((weekday) => ({ weekday, startMin: 600, endMin: 1140 })),
   { weekday: 6, startMin: 600, endMin: endSat },
 ];
@@ -73,7 +73,7 @@ export async function seed(opts: { reset?: boolean } = {}) {
       bioEn: "Hydration and back. She makes time for comfort. Example profile.",
       imageUrl: "/media/staff-2.jpg",
       sortOrder: 2,
-      hours: { create: weekdayHours(1080) },
+      hours: { create: weekdayHours(1140) },
     },
   });
 
@@ -98,7 +98,7 @@ export async function seed(opts: { reset?: boolean } = {}) {
   for (let weekday = 0; weekday < 7; weekday++) {
     const closed = weekday === 0 || weekday === 1;
     await prisma.openingHour.create({
-      data: { weekday, closed, startMin: 600, endMin: weekday === 6 ? 1080 : 1140 },
+      data: { weekday, closed, startMin: 600, endMin: 1140 },
     });
   }
 

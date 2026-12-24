@@ -228,7 +228,7 @@ export function StaffAdmin({
       weekday,
       closed: weekday === 0 || weekday === 1,
       start: "10:00",
-      end: weekday === 6 ? "18:00" : "19:00",
+      end: "19:00",
     }));
   }
   const blank = {

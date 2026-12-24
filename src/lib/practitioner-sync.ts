@@ -100,7 +100,7 @@ export async function syncBusraPractitioner() {
           }))
         : [
             ...[2, 3, 4, 5].map((weekday) => ({ practitionerId: busra!.id, weekday, startMin: 600, endMin: 1140 })),
-            { practitionerId: busra!.id, weekday: 6, startMin: 600, endMin: 1080 },
+            { practitionerId: busra!.id, weekday: 6, startMin: 600, endMin: 1140 },
           ];
     await prisma.practitionerHour.createMany({ data: rows });
   }

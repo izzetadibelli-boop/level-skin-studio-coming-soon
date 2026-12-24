@@ -448,7 +448,7 @@ export const defaults: SiteBundle = {
     cancellationHours: 12,
     reminderHours: 24,
     minLeadMinutes: 120,
-    slotStepMin: 15,
+    slotStepMin: 60,
     horizonDays: 365,
     studioName: "Level Skin Studio",
     reservationsEnabled: true,
