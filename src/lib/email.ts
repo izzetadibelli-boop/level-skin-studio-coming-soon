@@ -4,10 +4,11 @@ import { formatDateLong, formatDuration, formatPrice, formatTime } from "./forma
 import { l3, type Locale } from "./i18n";
 import { prisma } from "./prisma";
 
-export type MailKind = "booking" | "cancellation" | "reschedule" | "reminder" | "admin" | "reset";
+export type MailKind = "booking" | "cancellation" | "reschedule" | "reminder" | "admin" | "reset" | "contact" | "contact_admin";
 
 type Outbound = {
   to: string;
+  replyTo?: string;
   subject: string;
   html: string;
   text: string;
@@ -19,9 +20,28 @@ function siteUrl() {
   return (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 }
 
-function shell(title: string, body: string) {
+function fromAddress() {
+  return process.env.EMAIL_FROM || process.env.MAIL_FROM || "Level Skin Studio <onboarding@resend.dev>";
+}
+
+function esc(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function languageName(locale: Locale) {
+  if (locale === "nl") return "Nederlands";
+  if (locale === "en") return "English";
+  return "Français";
+}
+
+function shell(title: string, body: string, locale: Locale = "fr") {
   const logo = `${siteUrl()}/brand/logo.png?v=brown2`;
-  return `<!doctype html><html><body style="margin:0;background:#f6f4f1;color:#1a1a18;">
+  return `<!doctype html><html lang="${locale}"><body style="margin:0;background:#f6f4f1;color:#1a1a18;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f4f1;padding:32px 12px;">
     <tr><td align="center">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fbfaf8;border:1px solid #ddd8d0;">
@@ -29,7 +49,7 @@ function shell(title: string, body: string) {
           <img src="${logo}" width="180" height="180" alt="LeVEL Skin Studio" style="display:block;margin:0 auto;border:0;" />
         </td></tr>
         <tr><td style="padding:8px 32px 36px;font-family:Helvetica,Arial,sans-serif;font-weight:300;font-size:15px;line-height:1.65;color:#1a1a18;">
-          <h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:32px;line-height:1.1;">${title}</h1>
+          <h1 style="margin:0 0 16px;font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:32px;line-height:1.1;">${esc(title)}</h1>
           ${body}
         </td></tr>
       </table>
@@ -46,8 +66,9 @@ async function deliver(message: Outbound) {
       const resend = new Resend(key);
       const { data, error } = await resend.emails.send(
         {
-          from: process.env.EMAIL_FROM || "Level Skin Studio <onboarding@resend.dev>",
+          from: fromAddress(),
           to: [message.to],
+          ...(message.replyTo ? { replyTo: message.replyTo } : {}),
           subject: message.subject,
           html: message.html,
           text: message.text,
@@ -154,39 +175,45 @@ function copy(kind: "booking" | "cancellation" | "reschedule" | "reminder") {
   return map[kind];
 }
 
+function rowHtml(label: string, value: string) {
+  return `<p style="margin:0 0 10px;"><span style="display:block;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6f6c66;">${esc(label)}</span>${esc(value)}</p>`;
+}
+
 export async function sendCustomerMail(appointment: MailAppointment, kind: "booking" | "cancellation" | "reschedule" | "reminder", nonce: string) {
   const locale = localeOf(appointment.locale);
   const content = await getContent();
   const text = copy(kind);
   const service = l3(locale, appointment.service.nameFr, appointment.service.nameNl, appointment.service.nameEn);
+  const serviceLine =
+    appointment.service.priceCents > 0
+      ? `${service} · ${formatDuration(appointment.service.durationMin, locale)} · ${formatPrice(appointment.service.priceCents, locale)}`
+      : `${service} · ${content.copy.servicesPage.consult[locale]}`;
   const when = `${formatDateLong(appointment.date, locale)} · ${formatTime(appointment.startMin)}`;
   const who = appointment.practitioner?.name ?? l3(locale, "Le studio", "Het atelier", "The studio");
-  const price = formatPrice(appointment.service.priceCents, locale);
-  const duration = formatDuration(appointment.service.durationMin, locale);
   const link = `${siteUrl()}/${locale}/booking/confirmation/${appointment.manageToken}`;
   const address = `${content.contact.address}, ${content.contact.postalCity}`;
   const rows = [
-    [l3(locale, "Soin", "Behandeling", "Service"), `${service} · ${duration} · ${price}`],
+    [l3(locale, "Soin", "Behandeling", "Service"), serviceLine],
     [l3(locale, "Quand", "Wanneer", "When"), when],
     [l3(locale, "Avec", "Bij", "With"), who],
     [l3(locale, "Où", "Waar", "Where"), address],
   ];
-  const htmlRows = rows
-    .map(
-      ([label, value]) =>
-        `<p style="margin:0 0 10px;"><span style="display:block;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6f6c66;">${label}</span>${value}</p>`,
-    )
-    .join("");
+  const htmlRows = rows.map(([label, value]) => rowHtml(label, value)).join("");
   const button =
     kind === "cancellation"
       ? ""
-      : `<p style="margin:22px 0 0;"><a href="${link}" style="display:inline-block;background:#1a1a18;color:#f6f4f1;text-decoration:none;padding:12px 18px;letter-spacing:0.16em;font-size:11px;text-transform:uppercase;">${l3(locale, "Voir le rendez-vous", "Afspraak bekijken", "View appointment")}</a></p>`;
-  const html = shell(text.title[locale], `<p style="margin:0 0 18px;">${text.lead[locale]}</p>${htmlRows}${button}<p style="margin:22px 0 0;color:#6f6c66;font-size:13px;">${content.contact.addressNote[locale]}</p>`);
+      : `<p style="margin:22px 0 0;"><a href="${link}" style="display:inline-block;background:#1a1a18;color:#f6f4f1;text-decoration:none;padding:12px 18px;letter-spacing:0.16em;font-size:11px;text-transform:uppercase;">${esc(l3(locale, "Voir le rendez-vous", "Afspraak bekijken", "View appointment"))}</a></p>`;
+  const html = shell(
+    text.title[locale],
+    `<p style="margin:0 0 18px;">${esc(text.lead[locale])}</p>${htmlRows}${button}<p style="margin:22px 0 0;color:#6f6c66;font-size:13px;">${esc(content.contact.addressNote[locale])}</p>`,
+    locale,
+  );
   const plain = [
     text.title[locale],
     text.lead[locale],
     ...rows.map(([label, value]) => `${label}: ${value}`),
-    link,
+    ...(kind === "cancellation" ? [] : [link]),
+    content.contact.addressNote[locale],
   ].join("\n");
   return deliver({
     to: appointment.customerEmail,
@@ -200,6 +227,7 @@ export async function sendCustomerMail(appointment: MailAppointment, kind: "book
 
 export async function sendAdminMail(appointment: MailAppointment, kind: "booking" | "cancellation" | "reschedule" | "reminder", nonce: string) {
   const content = await getContent();
+  const locale = localeOf(appointment.locale);
   const to = process.env.ADMIN_EMAIL || content.contact.email;
   const service = appointment.service.nameFr;
   const when = `${formatDateLong(appointment.date, "fr")} · ${formatTime(appointment.startMin)}`;
@@ -212,19 +240,16 @@ export async function sendAdminMail(appointment: MailAppointment, kind: "booking
   const title = titles[kind];
   const lines = [
     ["Cliente", `${appointment.customerName} · ${appointment.customerEmail}`],
+    ["Langue", languageName(locale)],
     ["Soin", service],
     ["Quand", when],
     ["Avec", appointment.practitioner?.name ?? "Non attribuée"],
   ];
   const html = shell(
     title,
-    lines
-      .map(
-        ([label, value]) =>
-          `<p style="margin:0 0 10px;"><span style="display:block;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6f6c66;">${label}</span>${value}</p>`,
-      )
-      .join("") +
+    lines.map(([label, value]) => rowHtml(label, value)).join("") +
       `<p style="margin:22px 0 0;"><a href="${siteUrl()}/admin/appointments/${appointment.id}" style="color:#1a1a18;">Ouvrir dans l'administration</a></p>`,
+    "fr",
   );
   const text = [title, ...lines.map(([label, value]) => `${label}: ${value}`)].join("\n");
   return deliver({
@@ -248,7 +273,8 @@ export async function sendPasswordReset(to: string, locale: Locale, link: string
   const label = l3(locale, "Choisir un mot de passe", "Wachtwoord kiezen", "Choose a password");
   const html = shell(
     title,
-    `<p style="margin:0 0 18px;">${lead}</p><p style="margin:0;"><a href="${link}" style="display:inline-block;background:#1a1a18;color:#f6f4f1;text-decoration:none;padding:12px 18px;letter-spacing:0.16em;font-size:11px;text-transform:uppercase;">${label}</a></p>`,
+    `<p style="margin:0 0 18px;">${esc(lead)}</p><p style="margin:0;"><a href="${link}" style="display:inline-block;background:#1a1a18;color:#f6f4f1;text-decoration:none;padding:12px 18px;letter-spacing:0.16em;font-size:11px;text-transform:uppercase;">${esc(label)}</a></p>`,
+    locale,
   );
   return deliver({
     to,
@@ -258,4 +284,87 @@ export async function sendPasswordReset(to: string, locale: Locale, link: string
     idempotencyKey: `lss-reset-${tokenId}`.replace(/[^A-Za-z0-9_-]/g, ""),
     kind: "reset",
   });
+}
+
+type ContactPayload = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  address: string;
+  email: string;
+  message: string;
+  locale: Locale;
+};
+
+export async function sendContactEmails(input: ContactPayload) {
+  const content = await getContent();
+  const locale = input.locale;
+  const fullName = `${input.firstName} ${input.lastName}`.trim();
+  const adminTo = process.env.ADMIN_EMAIL || content.contact.email || "info@levelskinstudio.be";
+
+  // 1. Branded notification to the studio (French, tagged with the visitor's chosen language).
+  const adminRows = [
+    ["Nom", fullName],
+    ["Langue", languageName(locale)],
+    ["Téléphone", input.phone],
+    ["E-mail", input.email],
+    ["Adresse", input.address || "—"],
+  ];
+  const adminHtml = shell(
+    "Nouveau message",
+    adminRows.map(([label, value]) => rowHtml(label, value)).join("") +
+      `<p style="margin:14px 0 4px;"><span style="display:block;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6f6c66;">Message</span></p>` +
+      `<p style="margin:0;white-space:pre-line;">${esc(input.message)}</p>` +
+      `<p style="margin:22px 0 0;"><a href="${siteUrl()}/admin/messages" style="color:#1a1a18;">Ouvrir dans l'administration</a></p>`,
+    "fr",
+  );
+  const adminText = [...adminRows.map(([label, value]) => `${label}: ${value}`), "", input.message].join("\n");
+
+  // 2. Confirmation email to the visitor in their exact language (FR / NL / EN).
+  const cSubject = l3(
+    locale,
+    "Votre message — Level Skin Studio",
+    "Uw bericht — Level Skin Studio",
+    "Your message — Level Skin Studio",
+  );
+  const cTitle = l3(locale, "Message bien reçu.", "Bericht goed ontvangen.", "Message received.");
+  const cLead = l3(
+    locale,
+    `Merci ${input.firstName}, nous avons bien reçu votre message et nous vous répondrons dans les plus brefs délais.`,
+    `Bedankt ${input.firstName}, we hebben uw bericht goed ontvangen en antwoorden u zo snel mogelijk.`,
+    `Thank you ${input.firstName}, we have received your message and will reply as soon as possible.`,
+  );
+  const cMsgLabel = l3(locale, "Votre message", "Uw bericht", "Your message");
+  const cAddress = `${content.contact.address}, ${content.contact.postalCity}`;
+  const customerHtml = shell(
+    cTitle,
+    `<p style="margin:0 0 18px;">${esc(cLead)}</p>` +
+      `<p style="margin:0 0 4px;"><span style="display:block;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6f6c66;">${esc(cMsgLabel)}</span></p>` +
+      `<p style="margin:0 0 18px;white-space:pre-line;color:#4f4c46;">${esc(input.message)}</p>` +
+      `<p style="margin:22px 0 0;color:#6f6c66;font-size:13px;">${esc(cAddress)} · ${esc(content.contact.email)}</p>`,
+    locale,
+  );
+  const customerText = [cTitle, "", cLead, "", `${cMsgLabel}:`, input.message, "", `${cAddress} · ${content.contact.email}`].join("\n");
+
+  const [adminResult, customerResult] = await Promise.all([
+    deliver({
+      to: adminTo,
+      replyTo: input.email,
+      subject: `Nouveau message — ${fullName}`,
+      html: adminHtml,
+      text: adminText,
+      idempotencyKey: `lss-contact-admin-${input.id}`.replace(/[^A-Za-z0-9_-]/g, ""),
+      kind: "contact_admin",
+    }),
+    deliver({
+      to: input.email,
+      subject: cSubject,
+      html: customerHtml,
+      text: customerText,
+      idempotencyKey: `lss-contact-customer-${input.id}`.replace(/[^A-Za-z0-9_-]/g, ""),
+      kind: "contact",
+    }),
+  ]);
+  return { adminResult, customerResult };
 }

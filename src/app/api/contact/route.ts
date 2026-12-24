@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { sameOrigin } from "@/lib/auth";
-import { getContent } from "@/lib/content";
+import { sendContactEmails } from "@/lib/email";
 import { prisma } from "@/lib/prisma";
 
 function clean(v: unknown, max: number) {
@@ -33,32 +33,16 @@ export async function POST(req: Request) {
       },
     });
     try {
-      const apiKey = process.env.RESEND_API_KEY;
-      if (apiKey) {
-        const content = await getContent();
-        const to = content.contact.email || "info@levelskinstudio.be";
-        const from = process.env.MAIL_FROM || "Level Skin Studio <onboarding@resend.dev>";
-        const text = [
-          "Prénom : " + firstName,
-          "Nom : " + lastName,
-          "Téléphone : " + phone,
-          "Adresse : " + (address || "—"),
-          "E-mail : " + email,
-          "",
-          message,
-        ].join("\n");
-        await fetch("https://api.resend.com/emails", {
-          method: "POST",
-          headers: { Authorization: "Bearer " + apiKey, "Content-Type": "application/json" },
-          body: JSON.stringify({
-            from,
-            to: [to],
-            reply_to: email,
-            subject: "Nouveau message — " + firstName + " " + lastName,
-            text,
-          }),
-        });
-      }
+      await sendContactEmails({
+        id: saved.id,
+        firstName,
+        lastName,
+        phone,
+        address,
+        email,
+        message,
+        locale,
+      });
     } catch {
       /* ignore email failure */
     }
