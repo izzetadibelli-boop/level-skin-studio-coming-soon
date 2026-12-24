@@ -5,6 +5,7 @@ import { syncOfficialPrices } from "../src/lib/prices-sync";
 import { syncLedTherapy } from "../src/lib/led-sync";
 import { syncAboutTitle } from "../src/lib/about-title-sync";
 import { syncHeroWelcome } from "../src/lib/hero-sync";
+import { syncHeroImage } from "../src/lib/hero-image-sync";
 import { syncGallerySalon, syncAboutMe, syncGalleryCleanup } from "../src/lib/salon-sync";
 import { prisma } from "../src/lib/prisma";
 import { seed } from "../src/lib/seed";
@@ -31,6 +32,7 @@ async function main() {
   console.log("Gallery salon sync:", JSON.stringify(await syncGallerySalon()));
   console.log("About me sync:", JSON.stringify(await syncAboutMe()));
   console.log("Hero welcome sync:", JSON.stringify(await syncHeroWelcome()));
+  console.log("Hero image sync:", JSON.stringify(await syncHeroImage()));
   console.log("Gallery cleanup:", JSON.stringify(await syncGalleryCleanup()));
 }
 

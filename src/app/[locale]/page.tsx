@@ -39,7 +39,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   ]);
   const categories = [...new Set(services.map((service) => service.categoryFr))];
   // Keep every photo unique on the home page: skip brand/gallery images already shown above or repeated.
-  const shownOnHome = new Set<string>([content.hero.image, content.about.image]);
+  const shownOnHome = new Set<string>([content.hero.image, "/media/meso/melan-tran3x.jpg", content.about.image]);
   for (const categoryFr of categories) {
     const first = services.find((service) => service.categoryFr === categoryFr);
     if (first?.imageUrl) shownOnHome.add(first.imageUrl);

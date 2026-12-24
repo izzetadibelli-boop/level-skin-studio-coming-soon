@@ -256,11 +256,11 @@ export const defaults: SiteBundle = {
       nl: "Een plek bedacht met passie, waar we met aandacht en zachtheid voor uw huid zorgen.",
       en: "A space created with passion, where your skin is cared for with attention and gentleness.",
     },
-    image: "/media/meso/melan-tran3x.jpg",
+    image: "/media/hero-studio-mist.jpg",
     imageAlt: {
-      fr: "melan tran3x gel cream et concentrate mesoestetic",
-      nl: "melan tran3x gel cream en concentrate mesoestetic",
-      en: "melan tran3x gel cream and concentrate mesoestetic",
+      fr: "Cabine de soin Level Skin Studio sous la lampe LED et la vapeur douce",
+      nl: "Behandelruimte Level Skin Studio met LED-lamp en zachte stoom",
+      en: "Level Skin Studio treatment room with LED lamp and soft steam",
     },
   },
   about: {
