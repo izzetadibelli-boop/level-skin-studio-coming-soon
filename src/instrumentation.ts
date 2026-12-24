@@ -46,6 +46,12 @@ export async function register() {
   } catch (err) {
     console.error("syncHourlySchedule failed:", err);
   }
+  try {
+    const { syncServiceDurations } = await import("./lib/service-durations-sync");
+    await syncServiceDurations();
+  } catch (err) {
+    console.error("syncServiceDurations failed:", err);
+  }
   const { startReminderLoop } = await import("./lib/reminders");
   startReminderLoop();
 }

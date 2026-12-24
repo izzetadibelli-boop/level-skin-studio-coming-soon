@@ -56,7 +56,7 @@ export const officialServices: OfficialService[] = [
     descriptionEn: "Our premium treatment, fully personalised, combining EsthéSkin® technology, professional Mesoestetic® actives and LED therapy.\n\nA complete, tailor-made experience targeting your skin’s specific concerns: dehydration, blemishes, lack of radiance, signs of ageing or loss of firmness.",
     pointsFr: "", pointsNl: "", pointsEn: "",
     priceCents: 0,
-    durationMin: 60,
+    durationMin: 90,
     imageUrl: "/media/meso/exopeptide.jpg",
     featured: true,
     sortOrder: 3,
