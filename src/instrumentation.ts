@@ -10,6 +10,12 @@ export async function register() {
   } catch (err) {
     console.error("syncReservationsOpen failed:", err);
   }
+  try {
+    const { syncBusraPractitioner } = await import("./lib/practitioner-sync");
+    await syncBusraPractitioner();
+  } catch (err) {
+    console.error("syncBusraPractitioner failed:", err);
+  }
   const { startReminderLoop } = await import("./lib/reminders");
   startReminderLoop();
 }

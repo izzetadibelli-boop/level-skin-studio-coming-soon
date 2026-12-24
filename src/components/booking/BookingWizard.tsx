@@ -156,7 +156,7 @@ export function BookingWizard({
                 className={`flex w-full items-center gap-4 border p-4 text-left ${practitionerId === person.id ? "border-ink" : "border-line"}`}
               >
                 {person.imageUrl ? (
-                  <img src={person.imageUrl} alt="" className="h-16 w-16 object-cover" />
+                  <img src={person.imageUrl} alt="" className="h-16 w-16 object-cover object-top" />
                 ) : (
                   <span className="grid h-16 w-16 place-items-center bg-deep font-serif text-xl">{person.name.slice(0, 1)}</span>
                 )}
