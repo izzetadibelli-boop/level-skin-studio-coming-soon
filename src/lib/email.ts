@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { buildIcsFile, calendarLabels, googleCalendarUrl } from "./calendar";
 import { getContent } from "./content";
 import { formatDateLong, formatDuration, formatPrice, formatTime } from "./format";
 import { l3, type Locale } from "./i18n";
@@ -14,6 +15,7 @@ type Outbound = {
   text: string;
   idempotencyKey: string;
   kind: MailKind;
+  attachments?: { filename: string; content: Buffer; contentType?: string }[];
 };
 
 function siteUrl() {
@@ -72,6 +74,7 @@ async function deliver(message: Outbound) {
           subject: message.subject,
           html: message.html,
           text: message.text,
+          ...(message.attachments?.length ? { attachments: message.attachments } : {}),
         },
         { idempotencyKey: message.idempotencyKey.slice(0, 256) },
       );
@@ -210,13 +213,46 @@ export async function sendCustomerMail(appointment: MailAppointment, kind: "book
     [l3(locale, "Où", "Waar", "Where"), address],
   ];
   const htmlRows = rows.map(([label, value]) => rowHtml(label, value)).join("");
+  const studio = content.settings.studioName || "Level Skin Studio";
+  const calEvent = {
+    id: appointment.id,
+    date: appointment.date,
+    startMin: appointment.startMin,
+    endMin: appointment.endMin,
+    title: `${service} — ${studio}`,
+    description: `${serviceLine}\n${l3(locale, "Avec", "Bij", "With")}: ${who}\n${l3(locale, "Référence", "Referentie", "Reference")}: ${appointment.id.slice(-8).toUpperCase()}\n${content.contact.addressNote[locale]}\n\n${link}`,
+    location: address,
+    url: link,
+  };
+  const icsUrl = `${siteUrl()}/api/appointments/calendar/${appointment.manageToken}`;
+  const gcalUrl = googleCalendarUrl(calEvent);
+  const calLbl = calendarLabels(locale);
+  const appleIcon = `${siteUrl()}/brand/icon-apple-cal.png`;
+  const googleIcon = `${siteUrl()}/brand/icon-google-cal.png`;
+  const calendarButtons =
+    kind === "cancellation"
+      ? ""
+      : `<div style="margin:22px 0 0;padding-top:18px;border-top:1px solid #e6dfd4;">` +
+        `<p style="margin:0 0 10px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6f6c66;">${esc(calLbl.heading)}</p>` +
+        `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr>` +
+        `<td style="padding:0 10px 8px 0;">` +
+        `<a href="${esc(icsUrl)}" style="display:inline-block;background:#ffffff;border:1px solid #d5cdc1;border-radius:6px;padding:9px 14px;color:#1a1a18;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:0.04em;line-height:1;">` +
+        `<img src="${appleIcon}" width="15" height="15" alt="" style="display:inline-block;vertical-align:middle;margin-right:7px;border:0;" />` +
+        `<span style="vertical-align:middle;">${esc(calLbl.apple)}</span></a>` +
+        `</td>` +
+        `<td style="padding:0 0 8px 0;">` +
+        `<a href="${esc(gcalUrl)}" target="_blank" rel="noopener" style="display:inline-block;background:#ffffff;border:1px solid #d5cdc1;border-radius:6px;padding:9px 14px;color:#1a1a18;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:0.04em;line-height:1;">` +
+        `<img src="${googleIcon}" width="15" height="15" alt="" style="display:inline-block;vertical-align:middle;margin-right:7px;border:0;" />` +
+        `<span style="vertical-align:middle;">${esc(calLbl.google)}</span></a>` +
+        `</td>` +
+        `</tr></table></div>`;
   const button =
     kind === "cancellation"
       ? ""
       : `<p style="margin:22px 0 0;"><a href="${link}" style="display:inline-block;background:#1a1a18;color:#f6f4f1;text-decoration:none;padding:12px 18px;letter-spacing:0.16em;font-size:11px;text-transform:uppercase;">${esc(l3(locale, "Voir le rendez-vous", "Afspraak bekijken", "View appointment"))}</a></p>`;
   const html = shell(
     text.title[locale],
-    `${text.lead[locale].split("\n\n").map((para, i, arr) => `<p style="margin:0 0 ${i === arr.length - 1 ? 18 : 12}px;">${esc(para)}</p>`).join("")}${htmlRows}${button}<p style="margin:22px 0 0;color:#6f6c66;font-size:13px;">${esc(content.contact.addressNote[locale])}</p>`,
+    `${text.lead[locale].split("\n\n").map((para, i, arr) => `<p style="margin:0 0 ${i === arr.length - 1 ? 18 : 12}px;">${esc(para)}</p>`).join("")}${htmlRows}${button}${calendarButtons}<p style="margin:22px 0 0;color:#6f6c66;font-size:13px;">${esc(content.contact.addressNote[locale])}</p>`,
     locale,
   );
   const plain = [
@@ -225,9 +261,20 @@ export async function sendCustomerMail(appointment: MailAppointment, kind: "book
     text.lead[locale],
     "",
     ...rows.map(([label, value]) => `${label}: ${value}`),
-    ...(kind === "cancellation" ? [] : [link]),
+    ...(kind === "cancellation" ? [] : ["", link, "", `${calLbl.apple}: ${icsUrl}`, `${calLbl.google}: ${gcalUrl}`]),
+    "",
     content.contact.addressNote[locale],
   ].join("\n");
+  const attachments =
+    kind === "booking" || kind === "reschedule"
+      ? [
+          {
+            filename: `level-skin-studio-${appointment.date}.ics`,
+            content: Buffer.from(buildIcsFile(calEvent), "utf-8"),
+            contentType: "text/calendar; charset=utf-8",
+          },
+        ]
+      : undefined;
   return deliver({
     to: appointment.customerEmail,
     subject: text.subject[locale],
@@ -235,6 +282,7 @@ export async function sendCustomerMail(appointment: MailAppointment, kind: "book
     text: plain,
     idempotencyKey: `lss-${kind}-${appointment.id}-${nonce}`.replace(/[^A-Za-z0-9_-]/g, ""),
     kind,
+    attachments,
   });
 }
 
