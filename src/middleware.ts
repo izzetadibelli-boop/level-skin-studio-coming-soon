@@ -2,8 +2,17 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const LOCALES = ["fr", "nl", "en"];
 
+const CANONICAL = "https://www.levelskinstudio.be";
+const SKIP = /^\/(?:_next\/static|_next\/image|brand|media|uploads)(?:\/|$)|^\/(?:api|admin)(?:\/|$)|\.[^/]+$/;
+
 export function middleware(req: NextRequest) {
-  const { pathname } = req.nextUrl;
+  const { pathname, search } = req.nextUrl;
+  // Old Render address (e.g. bookmarked admin link) -> official domain. Keep the health check reachable.
+  const host = (req.headers.get("x-forwarded-host") || req.headers.get("host") || "").toLowerCase();
+  if (host.endsWith(".onrender.com") && pathname !== "/api/health") {
+    return NextResponse.redirect(`${CANONICAL}${pathname}${search}`, 308);
+  }
+  if (SKIP.test(pathname)) return NextResponse.next();
   // "/" renders the luxury welcome page (no locale redirect).
   if (pathname === "/") return NextResponse.next();
   // Redirect legacy GoDaddy parking path (used by printed QR code) straight to Welcome page.
@@ -23,5 +32,5 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|brand|media|uploads|admin|.*\\..*).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };
