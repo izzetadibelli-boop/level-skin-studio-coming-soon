@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { blockedMessages } from "./blocked-slots";
 import { AppError } from "./booking";
 
 export function fail(error: unknown) {
@@ -13,6 +14,10 @@ export function fail(error: unknown) {
             : error.code === "UNAUTHORIZED"
               ? 401
               : 400;
+    if (error.code === "SLOT_BLOCKED") {
+      const message = blockedMessages[error.locale];
+      return NextResponse.json({ error: error.code, message }, { status: 409 });
+    }
     return NextResponse.json({ error: error.code }, { status });
   }
   console.error(error);

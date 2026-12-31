@@ -1,3 +1,5 @@
+import type { Prisma } from "@prisma/client";
+import { blockOverlap } from "./blocked-slots";
 import { randomBytes } from "crypto";
 import { AppError, orderHolders, slotsForDate } from "./booking";
 import { getSettings } from "./content";
@@ -21,8 +23,30 @@ export type BookingInput = {
   customerId: string | null;
 };
 
+async function assertNotBlocked(input: { serviceId: string; date: string; startMin: number; locale?: string }) {
+  const blocks = await prisma.blockedSlot.findMany({ where: { date: input.date } });
+  if (!blocks.length) return;
+  const service = await prisma.service.findUnique({ where: { id: input.serviceId }, select: { durationMin: true } });
+  if (!service) return;
+  if (blocks.some((block) => blockOverlap(input.startMin, input.startMin + service.durationMin, block))) {
+    const locale = input.locale === "nl" || input.locale === "en" ? input.locale : "fr";
+    throw new AppError("SLOT_BLOCKED", locale);
+  }
+}
+
+async function checkTransactionBlock(
+  tx: Prisma.TransactionClient, date: string, startMin: number, endMin: number, locale: string,
+) {
+  const block = await tx.blockedSlot.findFirst({
+    where: { date, startMin: { lt: endMin }, endMin: { gt: startMin } },
+    select: { id: true },
+  });
+  if (block) throw new AppError("SLOT_BLOCKED", locale === "nl" || locale === "en" ? locale : "fr");
+}
+
 async function place(input: BookingInput, staff: boolean | undefined, ignoreId?: string) {
   const email = input.email.trim().toLowerCase();
+  await assertNotBlocked(input);
   const slots = await slotsForDate({
     serviceId: input.serviceId,
     date: input.date,
@@ -70,6 +94,7 @@ export async function createAppointment(input: BookingInput, opts: { staff?: boo
           },
         });
         if (conflict) throw new AppError("SLOT_TAKEN");
+        await checkTransactionBlock(tx, input.date, plan.slot.startMin, plan.slot.endMin, input.locale);
         let customerId = input.customerId;
         if (!customerId) {
           const user = await tx.user.findUnique({ where: { email: plan.email } });
@@ -144,6 +169,7 @@ export async function rescheduleAppointment(
       },
     });
     if (conflict) throw new AppError("SLOT_TAKEN");
+    await checkTransactionBlock(tx, input.date, plan.slot.startMin, plan.slot.endMin, current.locale);
     return tx.appointment.update({
       where: { id },
       data: {

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { dayName, formatTime } from "@/lib/format";
+import { isFullDay } from "@/lib/blocked-slots";
 import { addDays, weekdaySun0 } from "@/lib/time";
 
 const START = 8 * 60;
@@ -9,8 +10,10 @@ const PPM = 0.7;
 export function WeekCalendar({
   weekStart,
   appointments,
+  blocks = [],
 }: {
   weekStart: string;
+  blocks?: { id: string; date: string; startMin: number; endMin: number; note: string | null }[];
   appointments: {
     id: string;
     date: string;
@@ -45,6 +48,29 @@ export function WeekCalendar({
             {Array.from({ length: (END - START) / 60 }, (_, index) => (
               <span key={index} className="absolute inset-x-0 border-t border-line/70" style={{ top: index * 60 * PPM }} />
             ))}
+            {blocks
+              .filter((block) => block.date === day && block.endMin > START && block.startMin < END)
+              .map((block) => {
+                const start = Math.max(START, block.startMin);
+                const end = Math.min(END, block.endMin);
+                const hours = isFullDay(block) ? "Toute la journée" : formatTime(block.startMin) + " – " + formatTime(block.endMin);
+                return (
+                  <Link
+                    key={block.id}
+                    href="/admin/closures"
+                    title={["Fermé", hours, block.note].filter(Boolean).join(" · ")}
+                    className="absolute inset-x-0 z-0 overflow-hidden border-y border-neutral-400 px-1.5 py-1 text-[11px] leading-tight text-neutral-700"
+                    style={{
+                      top: (start - START) * PPM,
+                      height: (end - start) * PPM,
+                      background: "repeating-linear-gradient(135deg, #e5e5e5 0, #e5e5e5 6px, #cccccc 6px, #cccccc 12px)",
+                    }}
+                  >
+                    <span className="block font-medium">Fermé</span>
+                    <span className="block">{hours}</span>
+                  </Link>
+                );
+              })}
             {appointments
               .filter((item) => item.date === day)
               .map((item) => {

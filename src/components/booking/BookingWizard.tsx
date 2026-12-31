@@ -83,7 +83,7 @@ export function BookingWizard({
     setPending(false);
     if (!res.ok || !data.token) {
       setError(errorText(locale, data.error ?? "GENERIC", copy.errors));
-      if (data.error === "SLOT_TAKEN") setStep(2);
+      if (data.error === "SLOT_TAKEN" || data.error === "SLOT_BLOCKED") setStep(2);
       return;
     }
     router.push(`/${locale}/booking/confirmation/${data.token}`);

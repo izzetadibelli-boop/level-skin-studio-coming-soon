@@ -1,3 +1,4 @@
+import { blockedMessages } from "./blocked-slots";
 export const locales = ["fr", "nl", "en"] as const;
 export type Locale = (typeof locales)[number];
 export type L10n = { fr: string; nl: string; en: string };
@@ -313,6 +314,7 @@ export const ui = {
 } as const;
 
 export function errorText(locale: Locale, code: string, errors?: Record<string, L10n>) {
+  if (code === "SLOT_BLOCKED") return blockedMessages[locale];
   const bag = errors ?? (ui.errors as Record<string, L10n>);
   return bag[code]?.[locale] ?? bag.GENERIC?.[locale] ?? ui.errors.GENERIC[locale];
 }

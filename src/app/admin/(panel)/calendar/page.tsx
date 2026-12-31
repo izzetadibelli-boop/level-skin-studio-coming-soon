@@ -14,6 +14,17 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
     include: { service: true },
     orderBy: [{ date: "asc" }, { startMin: "asc" }],
   });
+  const [weekBlocks, legacy] = await Promise.all([
+    prisma.blockedSlot.findMany({
+      where: { date: { gte: weekStart, lte: weekEnd } },
+      orderBy: [{ date: "asc" }, { startMin: "asc" }],
+    }),
+    prisma.closedDay.findMany({ where: { date: { gte: weekStart, lte: weekEnd } } }),
+  ]);
+  const blocks = [
+    ...weekBlocks.map((b) => ({ id: b.id, date: b.date, startMin: b.startMin, endMin: b.endMin, note: b.note })),
+    ...legacy.map((b) => ({ id: "legacy-" + b.id, date: b.date, startMin: 0, endMin: 1440, note: b.reason || null })),
+  ].sort((a, b) => a.date.localeCompare(b.date) || a.startMin - b.startMin);
   return (
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -36,6 +47,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
       <div className="mt-8">
         <WeekCalendar
           weekStart={weekStart}
+          blocks={blocks}
           appointments={rows.map((row) => ({
             id: row.id,
             date: row.date,
@@ -47,6 +59,22 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
           }))}
         />
       </div>
+      {blocks.length > 0 ? (
+        <div className="mt-6 border border-neutral-300 bg-neutral-100 p-4 text-sm text-neutral-700">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-medium">Fermetures de la semaine</p>
+            <Link href="/admin/closures" className="underline">Gérer les fermetures</Link>
+          </div>
+          <ul className="mt-3 space-y-2">
+            {blocks.map((b) => (
+              <li key={b.id} className="break-words">
+                {b.date} · {b.startMin === 0 && b.endMin === 1440 ? "Toute la journée" : formatTime(b.startMin) + " – " + formatTime(b.endMin)} · Fermé
+                {b.note ? " · " + b.note : ""}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       <ul className="mt-8 divide-y divide-line border-y border-line">
         {rows.map((row) => (
           <li key={row.id} className="flex flex-wrap justify-between gap-3 py-3 text-sm">

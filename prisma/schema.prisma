@@ -112,6 +112,17 @@ model ClosedDay {
   reason String @default("")
 }
 
+model BlockedSlot {
+  id        String   @id @default(cuid())
+  date      String
+  startMin  Int
+  endMin    Int
+  note      String?
+  createdAt DateTime @default(now())
+
+  @@index([date])
+}
+
 model Appointment {
   id             String         @id @default(cuid())
   serviceId      String

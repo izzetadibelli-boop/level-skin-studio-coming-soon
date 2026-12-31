@@ -12,6 +12,7 @@ const links = [
   ["/admin/services", "Soins"],
   ["/admin/staff", "Équipe"],
   ["/admin/hours", "Horaires"],
+  ["/admin/closures", "Fermetures & indisponibilités"],
   ["/admin/customers", "Clients"],
   ["/admin/messages", "Messages"],
   ["/admin/notifications", "Notifications"],

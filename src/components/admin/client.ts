@@ -7,7 +7,10 @@ export async function postAdmin(body: unknown) {
     body: JSON.stringify(body),
   });
   const data = (await res.json()) as { error?: string; id?: string };
-  if (!res.ok) throw new Error(data.error || "GENERIC");
+  if (!res.ok) {
+    const message = (data as { message?: string }).message;
+    throw new Error(data.error === "SLOT_BLOCKED" && message ? message : data.error || "GENERIC");
+  }
   return data;
 }
 

@@ -1,9 +1,11 @@
+import { blockOverlap, isFullDay, type TimeBlock } from "./blocked-slots";
+import type { Locale } from "./i18n";
 import { getSettings } from "./content";
 import { prisma } from "./prisma";
 import { addDays, brusselsNow, diffDays, weekdaySun0 } from "./time";
 
 export class AppError extends Error {
-  constructor(public code: string) {
+  constructor(public code: string, public locale: Locale = "fr") {
     super(code);
   }
 }
@@ -51,6 +53,7 @@ export function computeDay(args: {
   closed: Set<string>;
   practitioners: Prac[];
   appointments: Appt[];
+  blockedSlots?: TimeBlock[];
   practitionerId?: string | null;
   now: { date: string; minutes: number };
   minLeadMinutes: number;
@@ -59,6 +62,8 @@ export function computeDay(args: {
 }): Slot[] {
   const { date, duration, step, now } = args;
   if (args.closed.has(date)) return [];
+  const dayBlocks = (args.blockedSlots ?? []).filter((block) => block.date === date);
+  if (dayBlocks.some(isFullDay)) return [];
   const ahead = diffDays(now.date, date);
   const horizon = args.staff ? Math.max(365, args.horizonDays) : args.horizonDays;
   if (ahead < 0 || ahead > horizon) return [];
@@ -98,6 +103,7 @@ export function computeDay(args: {
       const offset = ahead * 1440 + start;
       if (offset < now.minutes + lead) continue;
       if (overlaps(start, end, taken)) continue;
+      if (dayBlocks.some((block) => blockOverlap(start, end, block))) continue;
       const existing = byStart.get(start);
       if (existing) existing.holders.push(holder);
       else byStart.set(start, { startMin: start, endMin: end, holders: [holder] });
@@ -128,7 +134,7 @@ async function loadService(serviceId: string, staff?: boolean) {
 }
 
 async function loadRange(from: string, to: string, ignoreId?: string) {
-  const [closedRows, appointments] = await Promise.all([
+  const [closedRows, appointments, blockedSlots] = await Promise.all([
     prisma.closedDay.findMany({ where: { date: { gte: from, lte: to } } }),
     prisma.appointment.findMany({
       where: {
@@ -138,8 +144,12 @@ async function loadRange(from: string, to: string, ignoreId?: string) {
       },
       select: { id: true, practitionerId: true, date: true, startMin: true, endMin: true },
     }),
+    prisma.blockedSlot.findMany({
+      where: { date: { gte: from, lte: to } },
+      select: { date: true, startMin: true, endMin: true },
+    }),
   ]);
-  return { closed: new Set(closedRows.map((row) => row.date)), appointments };
+  return { closed: new Set(closedRows.map((row) => row.date)), appointments, blockedSlots };
 }
 
 export async function slotsForDate(opts: {
@@ -151,13 +161,14 @@ export async function slotsForDate(opts: {
 }) {
   const loaded = await loadService(opts.serviceId, opts.staff);
   if (!loaded) return [];
-  const { closed, appointments } = await loadRange(opts.date, opts.date, opts.ignoreId);
+  const { closed, appointments, blockedSlots } = await loadRange(opts.date, opts.date, opts.ignoreId);
   return computeDay({
     date: opts.date,
     duration: loaded.service.durationMin,
     step: loaded.settings.slotStepMin,
     opening: loaded.opening,
     closed,
+    blockedSlots,
     practitioners: loaded.practitioners,
     appointments,
     practitionerId: opts.practitionerId,
@@ -183,7 +194,7 @@ export async function datesWithSlots(opts: {
   const from = opts.from < today ? today : opts.from;
   const to = opts.to > max ? max : opts.to;
   if (from > to) return [];
-  const { closed, appointments } = await loadRange(from, to, opts.ignoreId);
+  const { closed, appointments, blockedSlots } = await loadRange(from, to, opts.ignoreId);
   const days: string[] = [];
   for (let date = from; date <= to; date = addDays(date, 1)) {
     const slots = computeDay({
@@ -192,6 +203,7 @@ export async function datesWithSlots(opts: {
       step: loaded.settings.slotStepMin,
       opening: loaded.opening,
       closed,
+      blockedSlots,
       practitioners: loaded.practitioners,
       appointments,
       practitionerId: opts.practitionerId,

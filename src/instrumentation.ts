@@ -2,6 +2,13 @@ export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
   if (process.env.NEXT_PHASE === "phase-production-build") return;
   if (process.env.npm_lifecycle_event === "build") return;
+  try {
+    const { prisma } = await import("./lib/prisma");
+    await prisma.$executeRawUnsafe('CREATE TABLE IF NOT EXISTS "BlockedSlot" ("id" TEXT NOT NULL, "date" TEXT NOT NULL, "startMin" INTEGER NOT NULL, "endMin" INTEGER NOT NULL, "note" TEXT, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "BlockedSlot_pkey" PRIMARY KEY ("id"))');
+    await prisma.$executeRawUnsafe('CREATE INDEX IF NOT EXISTS "BlockedSlot_date_idx" ON "BlockedSlot"("date")');
+  } catch (err) {
+    console.error("ensure BlockedSlot table failed:", err);
+  }
   const { applyPreviewAccounts } = await import("./lib/preview-accounts");
   await applyPreviewAccounts();
   try {
